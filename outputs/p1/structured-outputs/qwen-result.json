@@ -1,0 +1,26 @@
+{
+  "relations": [
+    {
+      "subject": "t1",
+      "predicate": "t3",
+      "object": "t4",
+      "polarity": "肯定",
+      "modality": "计划",
+      "qualifiers": [
+        "t2"
+      ],
+      "conditions": []
+    },
+    {
+      "subject": "t1",
+      "predicate": "t3",
+      "object": "t6",
+      "polarity": "肯定",
+      "modality": "计划",
+      "qualifiers": [
+        "t2"
+      ],
+      "conditions": []
+    }
+  ]
+}

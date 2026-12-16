@@ -1,0 +1,26 @@
+{
+  "relations": [
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "心丝虫",
+      "predicate": "寄生于",
+      "object_type": "",
+      "object": "心脏",
+      "stance": "陈述",
+      "qualifiers": [
+        "主要"
+      ]
+    },
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "心丝虫",
+      "predicate": "寄生于",
+      "object_type": "",
+      "object": "肺动脉",
+      "stance": "陈述",
+      "qualifiers": [
+        "主要"
+      ]
+    }
+  ]
+}

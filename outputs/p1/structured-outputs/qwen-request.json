@@ -1,0 +1,115 @@
+{
+  "temperature": 0,
+  "max_tokens": 500,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "messages": [
+    {
+      "role": "user",
+      "content": "只返回抽取结果 JSON 实例，顶层仅有 relations 数组，禁止复述 schema。每个关系的 subject、predicate、object、qualifiers 和 conditions 只引用相应原文片段编号。并列宾语逐一拆分，允许复用主语及谓词编号。拟、计划等语气标记放入 qualifiers。polarity 为肯定或否定，modality 为陈述、计划、条件、观察或测量，拟办或计划须用计划。无条件或限定就用空数组。标题或没有完整关系时输出 {\"relations\":[]}。原句为项目组计划安装水泵和阀门。编号表为{\"t1\": \"项目组\", \"t2\": \"计划\", \"t3\": \"安装\", \"t4\": \"水泵\", \"t5\": \"和\", \"t6\": \"阀门\"}"
+    }
+  ],
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "relations_test",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "relations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "enum": [
+                    "t1",
+                    "t4",
+                    "t6"
+                  ]
+                },
+                "predicate": {
+                  "type": "string",
+                  "enum": [
+                    "t3"
+                  ]
+                },
+                "object": {
+                  "type": "string",
+                  "enum": [
+                    "t1",
+                    "t4",
+                    "t6"
+                  ]
+                },
+                "polarity": {
+                  "type": "string",
+                  "enum": [
+                    "肯定",
+                    "否定"
+                  ]
+                },
+                "modality": {
+                  "type": "string",
+                  "enum": [
+                    "陈述",
+                    "计划",
+                    "条件",
+                    "观察",
+                    "测量"
+                  ]
+                },
+                "qualifiers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "t1",
+                      "t2",
+                      "t3",
+                      "t4",
+                      "t5",
+                      "t6"
+                    ]
+                  }
+                },
+                "conditions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "t1",
+                      "t2",
+                      "t3",
+                      "t4",
+                      "t5",
+                      "t6"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "subject",
+                "predicate",
+                "object",
+                "polarity",
+                "modality",
+                "qualifiers",
+                "conditions"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "relations"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "relations": [
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "心丝虫",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "肺动脉高压",
+      "stance": "陈述",
+      "qualifiers": []
+    },
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "心丝虫",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "血栓",
+      "stance": "陈述",
+      "qualifiers": []
+    }
+  ]
+}

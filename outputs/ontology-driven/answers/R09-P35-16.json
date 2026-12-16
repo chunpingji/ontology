@@ -1,0 +1,64 @@
+{
+  "relations": [
+    {
+      "subject_type": "疾病/病理概念",
+      "subject": "肠道寄生虫病",
+      "predicate": "病原包括",
+      "object_type": "病原/感染对象",
+      "object": "蛔虫",
+      "stance": "陈述",
+      "qualifiers": [
+        "主要",
+        "等"
+      ]
+    },
+    {
+      "subject_type": "疾病/病理概念",
+      "subject": "肠道寄生虫病",
+      "predicate": "病原包括",
+      "object_type": "病原/感染对象",
+      "object": "绦虫",
+      "stance": "陈述",
+      "qualifiers": [
+        "主要",
+        "等"
+      ]
+    },
+    {
+      "subject_type": "疾病/病理概念",
+      "subject": "肠道寄生虫病",
+      "predicate": "病原包括",
+      "object_type": "病原/感染对象",
+      "object": "钩虫",
+      "stance": "陈述",
+      "qualifiers": [
+        "主要",
+        "等"
+      ]
+    },
+    {
+      "subject_type": "疾病/病理概念",
+      "subject": "肠道寄生虫病",
+      "predicate": "病原包括",
+      "object_type": "病原/感染对象",
+      "object": "球虫",
+      "stance": "陈述",
+      "qualifiers": [
+        "主要",
+        "等"
+      ]
+    },
+    {
+      "subject_type": "疾病/病理概念",
+      "subject": "肠道寄生虫病",
+      "predicate": "病原包括",
+      "object_type": "病原/感染对象",
+      "object": "吸虫",
+      "stance": "陈述",
+      "qualifiers": [
+        "主要",
+        "等"
+      ]
+    }
+  ]
+}

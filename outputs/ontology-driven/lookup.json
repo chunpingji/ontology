@@ -1,0 +1,209 @@
+{
+  "体外寄生虫": [
+    {
+      "concept": "C-a5b50cdbe1c77d29",
+      "type_id": "ST-b522c87b208f4808",
+      "ontology_binding": null
+    }
+  ],
+  "便血": [
+    {
+      "concept": "C-64fcd365d237a9bd",
+      "type_id": "ST-e6d9c3f90fe146a7",
+      "ontology_binding": null
+    }
+  ],
+  "动物瘙痒": [],
+  "动物贫血": [],
+  "吸虫": [
+    {
+      "concept": "C-90643afe37fc8999",
+      "type_id": "ST-b522c87b208f4808",
+      "ontology_binding": {
+        "link": "class",
+        "resource_id": "",
+        "class_id": "ST-2c93fa4d1f0d48f9",
+        "class_name": "病原/感染对象",
+        "revision": 2,
+        "needs_review": false
+      }
+    }
+  ],
+  "寄生虫感染": [
+    {
+      "concept": "C-36d889b7c7e936a6",
+      "type_id": "ST-6d4eb70fe5954f5a",
+      "ontology_binding": null
+    },
+    {
+      "concept": "C-82a6db44bd409d03",
+      "type_id": "ST-b522c87b208f4808",
+      "ontology_binding": null
+    }
+  ],
+  "幼虫": [
+    {
+      "concept": "C-c05bdae42bf2556f",
+      "type_id": "ST-b522c87b208f4808",
+      "ontology_binding": null
+    }
+  ],
+  "心丝虫": [
+    {
+      "concept": "C-d1efc6fe8dff6aa3",
+      "type_id": "ST-b522c87b208f4808",
+      "ontology_binding": null
+    }
+  ],
+  "心脏": [],
+  "心脏衰竭": [
+    {
+      "concept": "C-b912e875348dffca",
+      "type_id": "ST-e6d9c3f90fe146a7",
+      "ontology_binding": null
+    }
+  ],
+  "新复方制剂": [],
+  "机械性刺激": [
+    {
+      "concept": "C-ed20b4e9b5d03aab",
+      "type_id": "ST-e6d9c3f90fe146a7",
+      "ontology_binding": null
+    }
+  ],
+  "死亡": [],
+  "球虫": [
+    {
+      "concept": "C-25efd78cf3b04907",
+      "type_id": "ST-b522c87b208f4808",
+      "ontology_binding": null
+    }
+  ],
+  "精神差": [
+    {
+      "concept": "C-0a8dab84dd426e8e",
+      "type_id": "ST-e6d9c3f90fe146a7",
+      "ontology_binding": null
+    }
+  ],
+  "绦虫": [
+    {
+      "concept": "C-7403ab4748765126",
+      "type_id": "ST-b522c87b208f4808",
+      "ontology_binding": null
+    }
+  ],
+  "肠道寄生虫": [
+    {
+      "concept": "C-faa4d4271d770b73",
+      "type_id": "ST-b522c87b208f4808",
+      "ontology_binding": null
+    }
+  ],
+  "肠道寄生虫病": [
+    {
+      "concept": "C-be7f3f9b977e46c3",
+      "type_id": "ST-b522c87b208f4808",
+      "ontology_binding": null
+    }
+  ],
+  "肺动脉": [
+    {
+      "concept": "C-08b2cfa0fab63644",
+      "type_id": "ST-4aa4081901b14685",
+      "ontology_binding": null
+    }
+  ],
+  "肺动脉高压": [
+    {
+      "concept": "C-e48548e518ca05b4",
+      "type_id": "ST-e6d9c3f90fe146a7",
+      "ontology_binding": null
+    }
+  ],
+  "肺部感染": [
+    {
+      "concept": "C-43f5794935cf274d",
+      "type_id": "ST-e6d9c3f90fe146a7",
+      "ontology_binding": null
+    }
+  ],
+  "腹水": [
+    {
+      "concept": "C-0b9aecfc0f651b9d",
+      "type_id": "ST-e6d9c3f90fe146a7",
+      "ontology_binding": null
+    }
+  ],
+  "腹泻": [
+    {
+      "concept": "C-32815496642642c8",
+      "type_id": "ST-e6d9c3f90fe146a7",
+      "ontology_binding": null
+    }
+  ],
+  "营养不良": [
+    {
+      "concept": "C-fb5d7992330951c5",
+      "type_id": "ST-e6d9c3f90fe146a7",
+      "ontology_binding": null
+    }
+  ],
+  "虱": [
+    {
+      "concept": "C-69d5ffd1d09316e1",
+      "type_id": "ST-b522c87b208f4808",
+      "ontology_binding": null
+    }
+  ],
+  "蚤": [
+    {
+      "concept": "C-9c6db10be0b9203e",
+      "type_id": "ST-b522c87b208f4808",
+      "ontology_binding": null
+    }
+  ],
+  "蛔虫": [
+    {
+      "concept": "C-17e2f76c5ff494d7",
+      "type_id": "ST-b522c87b208f4808",
+      "ontology_binding": null
+    }
+  ],
+  "蜱虫": [
+    {
+      "concept": "C-59495d3e683c0392",
+      "type_id": "ST-b522c87b208f4808",
+      "ontology_binding": null
+    }
+  ],
+  "血栓": [
+    {
+      "concept": "C-6a2953e44b01d853",
+      "type_id": "ST-e6d9c3f90fe146a7",
+      "ontology_binding": null
+    }
+  ],
+  "贫血": [
+    {
+      "concept": "C-4f3aaf267200c8c2",
+      "type_id": "ST-e6d9c3f90fe146a7",
+      "ontology_binding": null
+    }
+  ],
+  "钩虫": [
+    {
+      "concept": "C-a0db1c8df8652d52",
+      "type_id": "ST-b522c87b208f4808",
+      "ontology_binding": null
+    }
+  ],
+  "钩虫和吸虫": [],
+  "食欲下降": [
+    {
+      "concept": "C-391b5541d207d4e1",
+      "type_id": "ST-e6d9c3f90fe146a7",
+      "ontology_binding": null
+    }
+  ]
+}

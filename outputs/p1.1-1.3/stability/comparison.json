@@ -1,0 +1,113 @@
+{
+  "prompt": {
+    "calls": 12,
+    "attempts": 12,
+    "retries": 0,
+    "errors": {},
+    "failures": 0,
+    "empty": 0,
+    "seconds": 26.72863210000105,
+    "p50": 1.780116399999315,
+    "p95": 3.1324918000009347,
+    "maximum": 3.1324918000009347,
+    "items": 12,
+    "chars": 663,
+    "returned": 44,
+    "items_per_s": 0.44895675749899405,
+    "chars_per_s": 24.804860851819424,
+    "requests_with_usage": 12,
+    "in_tokens": 4314,
+    "out_tokens": 927,
+    "prompt_tok_s": 331.34149526106387,
+    "predicted_tok_s": 71.00455746620199,
+    "first_valid": 12,
+    "final_valid": 12,
+    "aligned": 26,
+    "invalid": {
+      "not_in_source": 11,
+      "ambiguous": 7
+    },
+    "stable_keys": [
+      "P151_0"
+    ],
+    "stable_nonempty": [
+      "P151_0"
+    ],
+    "discovery_flags": null
+  },
+  "surface": {
+    "calls": 12,
+    "attempts": 13,
+    "retries": 1,
+    "errors": {
+      "schema": 1
+    },
+    "failures": 0,
+    "empty": 2,
+    "seconds": 30.866887600002883,
+    "p50": 1.8387700999992376,
+    "p95": 4.13947829999961,
+    "maximum": 4.13947829999961,
+    "items": 12,
+    "chars": 663,
+    "returned": 28,
+    "items_per_s": 0.38876611582953635,
+    "chars_per_s": 21.479327899581882,
+    "requests_with_usage": 13,
+    "in_tokens": 6145,
+    "out_tokens": 1155,
+    "prompt_tok_s": 376.62484158001956,
+    "predicted_tok_s": 76.62352308988504,
+    "first_valid": 11,
+    "final_valid": 12,
+    "aligned": 20,
+    "invalid": {
+      "ambiguous": 6,
+      "not_in_source": 2
+    },
+    "stable_keys": [
+      "P151_0"
+    ],
+    "stable_nonempty": [
+      "P151_0"
+    ],
+    "discovery_flags": null
+  },
+  "ids": {
+    "calls": 12,
+    "attempts": 15,
+    "retries": 3,
+    "errors": {
+      "schema": 4
+    },
+    "failures": 1,
+    "empty": 0,
+    "seconds": 62.55765650000285,
+    "p50": 3.596361899999465,
+    "p95": 10.0515247000003,
+    "maximum": 10.0515247000003,
+    "items": 12,
+    "chars": 663,
+    "returned": 26,
+    "items_per_s": 0.19182304247601495,
+    "chars_per_s": 10.598223096799826,
+    "requests_with_usage": 15,
+    "in_tokens": 19965,
+    "out_tokens": 2631,
+    "prompt_tok_s": 489.3169950277737,
+    "predicted_tok_s": 80.08669209391236,
+    "first_valid": 9,
+    "final_valid": 11,
+    "aligned": 24,
+    "invalid": {
+      "overlap": 2
+    },
+    "stable_keys": [
+      "P151_0"
+    ],
+    "stable_nonempty": [
+      "P151_0"
+    ],
+    "discovery_flags": 1
+  }
+}

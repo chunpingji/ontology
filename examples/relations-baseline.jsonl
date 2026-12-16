@@ -1,0 +1,37 @@
+{"source":"sample","unit":"P33","excerpt":"猫常见的体外寄生虫病包括虱病、蚤病、蜱虫病、螨虫病","facts":[["体外寄生虫病","包括","虱病"],["体外寄生虫病","包括","蚤病"],["体外寄生虫病","包括","蜱虫病"],["体外寄生虫病","包括","螨虫病"]]}
+{"source":"sample","unit":"P33","excerpt":"虱、蚤、蜱虫叮咬皮肤","facts":[["虱","叮咬","皮肤"],["蚤","叮咬","皮肤"],["蜱虫","叮咬","皮肤"]]}
+{"source":"sample","unit":"P33","excerpt":"蠕形螨、耳螨会在皮下组织中挖掘隧道、繁殖","facts":[["蠕形螨","挖掘","隧道",{"qualifier":"在皮下组织中"}],["耳螨","挖掘","隧道",{"qualifier":"在皮下组织中"}]]}
+{"source":"sample","unit":"P33","excerpt":"体外寄生虫的活动会对皮肤产生刺激","facts":[["体外寄生虫的活动","产生刺激","皮肤"]]}
+{"source":"sample","unit":"P35","excerpt":"而钩虫和吸虫还会吸附在肠壁，吸食动物血液","facts":[["钩虫","吸附在","肠壁"],["吸虫","吸附在","肠壁"],["钩虫","吸食","动物血液"],["吸虫","吸食","动物血液"]]}
+{"source":"sample","unit":"P35","excerpt":"心丝虫主要寄生在心脏和肺动脉，引起肺动脉高压、血栓","facts":[["心丝虫","寄生在","心脏"],["心丝虫","寄生在",["肺动脉",11]],["心丝虫","引起","肺动脉高压"],["心丝虫","引起","血栓"]]}
+{"source":"sample","unit":"P35","excerpt":"幼虫会进入至肺部，引起肺部感染","facts":[["幼虫","进入至",["肺部",6]],["幼虫","引起","肺部感染"]]}
+{"source":"sample","unit":"P37","excerpt":"一种化学成分无法满足多虫谱需求","facts":[["化学成分","满足","多虫谱需求",{"polarity":"否定"}]]}
+{"source":"sample","unit":"P40","excerpt":"采用透皮吸收促进剂来促进药物的经皮吸收","facts":[["透皮吸收促进剂","来促进","经皮吸收"]]}
+{"source":"sample","unit":"P48","excerpt":"我司计划研发一种新复方制剂，用于治疗猫体内外寄生虫感染","facts":[["我司","研发","新复方制剂",{"modality":"计划"}],["复方制剂","用于治疗","猫体内外寄生虫感染",{"modality":"计划"}]]}
+{"source":"sample","unit":"P51","excerpt":"代表产品主要来源于国外知名动保企业","facts":[["代表产品","来源于","国外知名动保企业"]]}
+{"source":"sample","unit":"P53","excerpt":"我司拟开发EF滴剂","facts":[["我司","开发","EF滴剂",{"modality":"计划"}]]}
+{"source":"sample","unit":"P53","excerpt":"其活性成分包括…..","facts":[]}
+{"source":"sample","unit":"P66","excerpt":"本品活性成分为A、B","pending":[["本品","活性成分为","A"],["本品","活性成分为","B"]]}
+{"source":"sample","unit":"P87","excerpt":"滴剂具有一定的优势","facts":[["滴剂","具有","优势",{"qualifier":"一定的"}]]}
+{"source":"sample","unit":"P126","excerpt":"研究过程中未出现大鼠死亡现象","pending":[[null,"出现","大鼠死亡现象",{"polarity":"否定","modality":"观察"}]]}
+{"source":"sample","unit":"P128","excerpt":"给药量超过60mg/kg/天，会引起肝脏重量增加","pending":[["给药量","引起","肝脏重量增加",{"condition":"给药量超过60mg/kg/天","modality":"条件"}]]}
+{"source":"sample","unit":"P128","excerpt":"给药量超过100mg/kg/天，会引起肝脏脂肪变化","pending":[["给药量","引起","肝脏脂肪变化",{"condition":"给药量超过100mg/kg/天","modality":"条件"}]]}
+{"source":"sample","unit":"P147","excerpt":"3.6  临床应用的效益/风险比","facts":[]}
+{"source":"hvac-zh","unit":"P0","excerpt":"热回收通风机使用板式换热器。差压传感器测量空气过滤器两端的压降。","facts":[["热回收通风机","使用","板式换热器"],["差压传感器","测量","空气过滤器两端的压降"]]}
+{"source":"hvac-zh","unit":"P1","excerpt":"空气过滤器保护板式换热器。","facts":[["空气过滤器","保护","板式换热器"]]}
+{"source":"hvac-zh","unit":"P2","excerpt":"控制器调节变速风机，以维持送风温度。","facts":[["控制器","调节","变速风机"]]}
+{"source":"water-zh","unit":"P0","excerpt":"超滤膜截留悬浮物。反冲洗泵定期清洗膜组件。","facts":[["超滤膜","截留","悬浮物"],["反冲洗泵","清洗","膜组件",{"qualifier":"定期"}]]}
+{"source":"water-zh","unit":"P1","excerpt":"浊度传感器记录原水浊度。","facts":[["浊度传感器","记录","原水浊度"]]}
+{"source":"water-zh","unit":"P2","excerpt":"活性炭吸附床去除溶解性有机物。出水浊度用于评估过滤效果。","facts":[["活性炭吸附床","去除","溶解性有机物"],["出水浊度","用于评估","过滤效果"]]}
+{"source":"hvac-en","unit":"P0","excerpt":"The heat-recovery ventilator uses a plate heat exchanger.","facts":[["heat-recovery ventilator","uses","plate heat exchanger"]]}
+{"source":"hvac-en","unit":"P1","excerpt":"The air filter protects the plate heat exchanger.","facts":[["air filter","protects","plate heat exchanger"]]}
+{"source":"hvac-en","unit":"P2","excerpt":"The controller adjusts the variable-speed fan to maintain the supply air temperature.","facts":[["controller","adjusts","variable-speed fan"]]}
+{"source":"packaging-check","unit":"P0","excerpt":"包装材料与设备","facts":[]}
+{"source":"packaging-check","unit":"P1","excerpt":"纸盒的厚度会对运输产生影响。","facts":[["纸盒的厚度","产生影响","运输"]]}
+{"source":"packaging-check","unit":"P2","excerpt":"封口机具有一定的优势。","facts":[["封口机","具有","优势",{"qualifier":"一定的"}]]}
+{"source":"packaging-check","unit":"P3","excerpt":"包装线包括送纸装置、封口机和贴标机。","facts":[["包装线","包括","送纸装置"],["包装线","包括","封口机"],["包装线","包括","贴标机"]]}
+{"source":"packaging-check","unit":"P4","excerpt":"若外箱受潮，标签可能脱落。","facts":[]}
+{"source":"packaging-check","unit":"P5","excerpt":"The conveyor carries sealed boxes.","facts":[["conveyor","carries","sealed boxes"]]}
+{"source":"packaging-check","unit":"P6","excerpt":"The printer applies a shipping label.","facts":[["printer","applies","shipping label"]]}
+{"source":"packaging-check","unit":"P7","excerpt":"The controller does not store customer data.","facts":[["controller","store","customer data",{"polarity":"否定"}]]}
+{"source":"packaging-check","unit":"P8","excerpt":"Does the scanner record every barcode?","facts":[]}

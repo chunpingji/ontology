@@ -1,0 +1,93 @@
+[
+  {
+    "mode": "ontology",
+    "open_ie_version": "3",
+    "total_relations": 0,
+    "relations": []
+  },
+  {
+    "mode": "open",
+    "open_ie_version": "3",
+    "total_relations": 43,
+    "relations": [
+      {
+        "predicate": "引起",
+        "predicate_start": 184,
+        "predicate_end": 186,
+        "polarity": "肯定",
+        "modality": "陈述",
+        "inherited": true,
+        "sources": [
+          "开放抽取"
+        ],
+        "subject": "C-d1efc6fe8dff6aa3",
+        "object": "C-e48548e518ca05b4",
+        "subject_mention": "F-932f3d95f7684a6b/P35/169-172",
+        "object_mention": "F-932f3d95f7684a6b/P35/186-191",
+        "evidence": "F-932f3d95f7684a6b/P35",
+        "extraction_method": "open_ie",
+        "id": "F-932f3d95f7684a6b/R24",
+        "predicate_source": "text",
+        "raw_predicate": "引起",
+        "ontology_predicate": null,
+        "ontology_version": null,
+        "mapping_status": "needs_review",
+        "mapping_reason": "实体类型缺失或不符合约束",
+        "subject_name": "心丝虫",
+        "object_name": "肺动脉高压"
+      },
+      {
+        "predicate": "引起",
+        "predicate_start": 184,
+        "predicate_end": 186,
+        "polarity": "肯定",
+        "modality": "陈述",
+        "inherited": true,
+        "sources": [
+          "开放抽取"
+        ],
+        "subject": "C-d1efc6fe8dff6aa3",
+        "object": "C-6a2953e44b01d853",
+        "subject_mention": "F-932f3d95f7684a6b/P35/169-172",
+        "object_mention": "F-932f3d95f7684a6b/P35/192-194",
+        "evidence": "F-932f3d95f7684a6b/P35",
+        "extraction_method": "open_ie",
+        "id": "F-932f3d95f7684a6b/R25",
+        "predicate_source": "text",
+        "raw_predicate": "引起",
+        "ontology_predicate": null,
+        "ontology_version": null,
+        "mapping_status": "needs_review",
+        "mapping_reason": "实体类型缺失或不符合约束",
+        "subject_name": "心丝虫",
+        "object_name": "血栓"
+      },
+      {
+        "predicate": "引起",
+        "predicate_start": 218,
+        "predicate_end": 220,
+        "polarity": "肯定",
+        "modality": "陈述",
+        "inherited": true,
+        "sources": [
+          "字符边界校正"
+        ],
+        "subject": "C-c05bdae42bf2556f",
+        "object": "C-43f5794935cf274d",
+        "subject_mention": "F-932f3d95f7684a6b/P35/209-211",
+        "object_mention": "F-932f3d95f7684a6b/P35/220-224",
+        "evidence": "F-932f3d95f7684a6b/P35",
+        "extraction_method": "open_ie",
+        "id": "F-932f3d95f7684a6b/R27",
+        "predicate_source": "text",
+        "raw_predicate": "引起",
+        "ontology_predicate": null,
+        "ontology_version": null,
+        "mapping_status": "needs_review",
+        "mapping_reason": "实体类型缺失或不符合约束",
+        "subject_name": "幼虫",
+        "object_name": "肺部感染"
+      }
+    ]
+  }
+]

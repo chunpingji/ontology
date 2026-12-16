@@ -1,0 +1,74 @@
+[
+  {
+    "release": "Core 2026-12 · 中文与英文索引",
+    "source": "agrovoc",
+    "digest": "d0e1f4607b400c4fed0342ac4c32b4b7023c69dd3b6002b1ce78e6571c712382",
+    "units": 84080,
+    "note": "FAO AGROVOC Core，2026 年 12 月发布。保留多语种原件，索引中英文首选名、别名及概念 URI。",
+    "url": "https://www.fao.org/agrovoc/releases",
+    "path": "corpus/standards/agrovoc_core.nt.zip"
+  },
+  {
+    "release": "2025年版一部",
+    "source": "chp",
+    "digest": "937752b858aa74238e34294d3f7e2a822026ae955dffcbbff18c38d5726b9075",
+    "units": 2042,
+    "note": "用户提供的 2025 年版 PDF，按分册索引可读取的文字。原件保留全部页面，索引文字可能含特殊字形。",
+    "url": null,
+    "path": "corpus/【20260728】2025年版一部_20260728161549A005.pdf"
+  },
+  {
+    "release": "2025年版三部",
+    "source": "chp",
+    "digest": "e5faad7f370b167312035016cc7d813594a3666a2d2166b83a541249a0c1a8c1",
+    "units": 843,
+    "note": "用户提供的 2025 年版 PDF，按分册索引可读取的文字。原件保留全部页面，索引文字可能含特殊字形。",
+    "url": null,
+    "path": "corpus/中国药典第三部.pdf"
+  },
+  {
+    "release": "2025年版二部",
+    "source": "chp",
+    "digest": "a2f353f201a42754cdbf133b147500dc63f8b5bc2c698a1dd3d520496bd260b5",
+    "units": 2090,
+    "note": "用户提供的 2025 年版 PDF，按分册索引可读取的文字。原件保留全部页面，索引文字可能含特殊字形。",
+    "url": null,
+    "path": "corpus/【20260728】2025年版二部（1）_20260728163058A008.pdf"
+  },
+  {
+    "release": "每日科技名词 · 2023–2024 公开目录摘录",
+    "source": "cnterm",
+    "digest": "2394b0f2a0320cf655ea472fe08a459c2c608e4c17f180192531e5aa7d076c76",
+    "units": 34,
+    "note": "全国科技名词委“每日科技名词”公开目录两页，共 34 个标题。整理表保留日期和原条目链接，未包含《药学名词》《兽医学名词》专册。",
+    "url": "http://www.cnterm.cn/xc/mrkjmc/",
+    "path": "corpus/standards/CNTERM-每日科技名词-公开目录.tsv"
+  },
+  {
+    "release": "第七版三部 · 公示稿（2026年5月，非正式版）",
+    "source": "cvp",
+    "digest": "bd1f7b37c6d524a0226126c1805566d5528445dfe56b9ddade6973d46c912e7e",
+    "units": 177,
+    "note": "中国兽药典委员会办公室公开征求意见的调整稿，部分章节略去。原件文字层含“内部材料，不得外传”提示，限本地对照。正式标准请以发布版为准。",
+    "url": "http://www.ivdc.org.cn/sydwyh_1904/bzgs/202605/t20260522_63403.htm",
+    "path": "corpus/standards/中国兽药典-第七版三部-公示稿-202605.pdf"
+  },
+  {
+    "release": "CH Term 3.4.0 · 瑞士使用子集",
+    "source": "edqm",
+    "digest": "d9b57c0305b766d92c729ea43ee448361aad216ec91c87c911ac9eef8d916da2",
+    "units": 528,
+    "note": "HL7 Switzerland 发布的 CH Term 3.4.0 片段，收录剂型、给药途径及给药方法的 528 个英文编码条目。仅覆盖瑞士使用的子集。",
+    "url": "https://fhir.ch/ig/ch-term/CodeSystem-edqm-standardterms.html",
+    "path": "corpus/standards/CodeSystem-edqm-standardterms.json"
+  },
+  {
+    "release": "2026",
+    "source": "mesh",
+    "digest": "ccd4d0d33bebfd4c836a59e7dd0c635b1d4e20c4f5a6abc55e2eb0ba4c8716dd",
+    "units": 31110,
+    "note": "NLM MeSH 2026 Descriptor XML，按主题词编号索引首选名及 TermList 写法。",
+    "url": "https://www.nlm.nih.gov/databases/download/mesh.html",
+    "path": "lexicons/desc2026.gz"
+  }
+]

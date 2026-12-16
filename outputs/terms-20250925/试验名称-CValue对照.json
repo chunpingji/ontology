@@ -1,0 +1,79 @@
+{
+  "source": "3.0-立题目的与依据-20250925.docx",
+  "corpus": "第3章标题、3.1–3.8正文及表格，非空段落和物理表格单元格分别作为文段",
+  "segments": 357,
+  "tables": 11,
+  "spacy": "3.7.5",
+  "model": "zh_core_web_sm 3.7.0",
+  "pyate": "0.5.5",
+  "algorithm": "cvalues",
+  "baseline_candidates": 1086,
+  "with_roles_candidates": 1087,
+  "section": "3.4.2.4 致突变性",
+  "source_block": "body[132]/p",
+  "excerpt": "在小鼠淋巴瘤胸苷激酶位点试验和体内微核试验中无诱导突变。",
+  "excerpt_start_in_paragraph": 110,
+  "offset_convention": "角色和术语位置均以来源段落首个字符为0，含起点、不含终点。",
+  "terms": [
+    {
+      "term": "小鼠淋巴瘤胸苷激酶位点试验",
+      "baseline_candidate": false,
+      "baseline_cvalue": null,
+      "matches": 1,
+      "pyate_key": "小鼠 淋巴瘤 胸苷 激酶 位点 试验",
+      "cvalue": 2.587364990936461,
+      "paragraph_start": 111,
+      "paragraph_end": 124,
+      "roles": [
+        {
+          "text": "小鼠",
+          "label": "对象",
+          "start": 111,
+          "end": 113
+        },
+        {
+          "text": "淋巴瘤胸苷激酶位点",
+          "label": "目标",
+          "start": 113,
+          "end": 122
+        },
+        {
+          "text": "试验",
+          "label": "项目",
+          "start": 122,
+          "end": 124
+        }
+      ]
+    },
+    {
+      "term": "体内微核试验",
+      "baseline_candidate": true,
+      "baseline_cvalue": 1.5897634869849773,
+      "matches": 1,
+      "pyate_key": "体内 微核 试验",
+      "cvalue": 1.5897634869849773,
+      "paragraph_start": 125,
+      "paragraph_end": 131,
+      "roles": [
+        {
+          "text": "体内",
+          "label": "条件",
+          "start": 125,
+          "end": 127
+        },
+        {
+          "text": "微核",
+          "label": "目标",
+          "start": 127,
+          "end": 129
+        },
+        {
+          "text": "试验",
+          "label": "项目",
+          "start": 129,
+          "end": 131
+        }
+      ]
+    }
+  ]
+}

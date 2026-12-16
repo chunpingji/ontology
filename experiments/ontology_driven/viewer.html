@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本体驱动的关系抽取验证</title>
+<style>
+:root{--ink:#182e42;--muted:#586d80;--line:#dce4ea;--teal:#076958;--blue:#264f93;--amber:#935416}
+*{box-sizing:border-box}
+body{font:14px/1.68 "Segoe UI","Microsoft YaHei",sans-serif;background:#f3f6f9;color:var(--ink);margin:0}
+main,.bar{max-width:1350px;width:94%;margin:auto}
+header{background:#122f42;color:white}
+.bar,.row,.between,.route,nav{display:flex;align-items:center;gap:12px}
+.bar,.between{justify-content:space-between;flex-wrap:wrap}
+.bar{min-height:53px;padding:10px 0}
+.bar span{color:#abe1d8;font-size:13px}
+.top{padding:24px 0 18px}
+h1,h2,h3,p{margin:0}
+h1{font-size:26px}
+h2{font-size:18px}
+h3{font-size:15px}
+small,.small,footer{font-size:13px;color:var(--muted)}
+.bar svg{color:#87d7c5}
+button,a{font:inherit;cursor:pointer;color:var(--teal);background:transparent;border:none;border-radius:7px;text-decoration:none}
+a{font-weight:600;padding:4px 8px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #10a889;outline-offset:2px}
+button:hover,a:hover{background:#edf6f4}
+.grid{display:grid;grid-template-columns:242px minmax(0,1fr);gap:18px;align-items:start}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:19px 23px;min-width:0}
+#menu{position:sticky;top:15px;padding:12px}
+#menu h3{font-size:12px;margin:8px 9px;color:var(--muted)}
+#menu h3:nth-of-type(2){margin-top:17px;border-top:1px solid var(--line);padding-top:17px;color:var(--amber)}
+#menu button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px}
+#menu button[aria-pressed=true]{background:#e3f4ef;color:#075948;font-weight:650}
+#menu button[aria-pressed=true].trial{background:#fff0de;color:#83501e}
+#menu button:not([aria-pressed=true]){color:var(--ink)}
+#menu small{font-size:12px;font-weight:400}
+.time{padding:14px 8px 2px;margin-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+article{min-width:0}
+article>.card+section{margin-top:15px}
+.tag,.pill{border-radius:6px;font-size:12px;display:inline-block;padding:3px 9px;background:#e3f4ef;color:var(--teal);white-space:nowrap}
+.tag.trial{background:#fff0de;color:var(--amber)}
+.pill{background:#eef2f7;color:var(--muted)}
+.route{padding:18px 0 12px;justify-content:center;gap:0;font-weight:650;text-align:center}
+.node{background:#eef8f5;color:var(--teal);border:1px solid #bfded5;border-radius:9px;min-width:23%;padding:12px;font-size:16px}
+.target{background:#eef4ff;color:var(--blue);border-color:#c0d3f3}
+.link{color:#405b71;margin-top:-17px;width:36%;border-bottom:1.5px solid #83a0b0;position:relative;font-size:14px;padding-bottom:5px}
+.link:after{content:"";position:absolute;bottom:-5px;right:1px;border-right:2px solid #83a0b0;border-top:2px solid #83a0b0;width:7px;height:7px;transform:rotate(45deg)}
+.definition{margin-bottom:11px}
+.line{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}
+details summary{cursor:pointer;font-weight:600;color:var(--teal);padding:5px 0;font-size:13px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8fa;max-height:360px;overflow:auto;border-radius:8px;padding:14px;font:13px/1.65 Consolas,"Microsoft YaHei",monospace}
+nav{gap:6px;flex-wrap:wrap}
+nav button{padding:6px 11px;font-size:13px;color:var(--muted)}
+nav button[aria-pressed=true]{background:#e8f0fa;color:#1e4d84;font-weight:600}
+dt{color:#526a7a;font-weight:600}
+dl{display:grid;grid-template-columns:80px 1fr;gap:8px 6px;font-size:14px}
+dd{margin:0;overflow-wrap:anywhere}
+#sites{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}
+#sites button{padding:4px 8px;color:#36576b;background:#f0f4f7;font-size:13px}
+#sites button.inactive{color:#697b8c;background:white;border:1px solid var(--line)}
+#sites button[aria-pressed=true]{background:#126958;color:white}
+#sites button i{margin-left:6px;font-style:normal;font-size:12px;opacity:.85}
+.quote{font-size:15px;line-height:1.95;margin:7px 0 10px;background:#f4f7fa;padding:13px;border-radius:9px;overflow-wrap:anywhere}
+mark{font-weight:650;border-radius:4px;background:#ffdf9d;color:#704500;padding:1px 2px}
+mark.s{color:#00624f;background:#c9f1e2}
+mark.o{color:#1c4790;background:#d8e8ff}
+.tablewrap{overflow:auto;max-height:345px}
+table{border-collapse:collapse;min-width:100%;font-size:13px;text-align:left}
+td,th{padding:8px 12px;border-bottom:1px solid #e9eff2;white-space:nowrap}
+th{background:#f6f8fa;color:var(--muted);font-size:12px}
+td button{padding:0;text-align:left;font-weight:600}
+tbody tr[data-edge]{cursor:pointer}
+tr.active,tr[data-edge]:hover{background:#f0f8f5}
+.tokens{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.token{padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:#fafbfc;text-align:center}
+.token small{display:block;font-size:11px}
+.token.hit{background:#ffefcf;border-color:#efd29a}
+.empty{color:var(--muted);font-size:14px;padding:12px 0 4px}
+.gap{background:#fff7ea;color:#865423;padding:10px 13px;border-radius:7px;margin:8px 0;font-size:13px}
+footer{padding:18px 0 28px}
+@media(max-width:1000px){.grid{grid-template-columns:196px minmax(0,1fr);gap:12px}#menu{padding:7px}#menu button{padding:8px 7px}#menu small{font-size:11px}.card{padding:14px}.row{flex-wrap:wrap}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}#menu{position:static;display:flex;flex-wrap:wrap;gap:4px}#menu h3,.time{width:100%}#menu button{width:auto;gap:8px;padding:5px 8px;font-size:13px}#menu h3:nth-of-type(2){margin:4px 8px;padding-top:8px}#menu h3{margin:6px 8px}.time{display:none}.bar{gap:4px}.bar span{font-size:11px}h1{font-size:22px}.top{padding:13px 0}.node{padding:9px 6px;font-size:13px;flex:1}.link{font-size:12px;width:33%}dl{grid-template-columns:60px 1fr;font-size:13px}.card{padding:14px}h2{font-size:16px}.quote{font-size:14px}.small{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="row"><svg width="26" height="22" viewBox="0 0 26 22" stroke="currentColor" stroke-width="2" fill="#122f42"><path d="M5 11L20 5M5 11L20 17"/><circle cx="5" cy="11" r="4"/><circle cx="21" cy="5" r="4"/><circle cx="21" cy="17" r="4"/></svg><b>本体驱动抽取验证</b></div><span>Qwen4 · Thinking xhigh　 /　spaCy</span></div></header>
+<main>
+<section class="top between">
+<div><h1>从本体定义到文档关系</h1><p class="small" id="source"></p></div>
+<div class="row"><a href="published.csv" download>已发布定义的结果 ↓</a><a href="preview.csv" download>待审定义的结果 ↓</a></div>
+</section>
+<div class="grid">
+<aside id="menu" class="card"></aside>
+<article>
+<section class="card" id="rule"></section>
+<section class="card">
+<div class="between"><h2>原文与抽取结果</h2><small id="numbers"></small></div>
+<div id="sites"></div>
+<div id="detail"></div>
+<div id="controls"></div>
+</section>
+</article>
+</div>
+<footer>本页从实验归档读取结果。试验定义、合成句和跨句对照均独立记录。候选关系未经专家审核，未写回工作台。</footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const {graphs,plans,summary,sites,frames,probes=[]}=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const pre=x=>"<pre>"+esc(typeof x==="string"?x:JSON.stringify(x,null,2))+"</pre>";
+const names={direction:"关系方向",subject:"主语判定",object:"宾语判定",boundary:"适用边界"};
+let plan,graph,spot,selected,view=0;
+const live=graphs.published;
+$("source").textContent=live.document.name+"　·　本体 v"+live.published_version+"　·　类修订 "+live.class_revision;
+function choosePlan(p){
+ plan=p;graph=p.status==="published"?graphs.published:graphs.preview;
+ let menu="";
+ for(const pub of [true,false]){
+   const subset=summary.properties.filter(x=>(x.status==="published")===pub);
+   if(!subset.length)continue;
+   menu+='<h3>'+(pub?"已发布定义":"隔离试验 · 未发布")+'　'+subset.length+'</h3>';
+   for(const x of subset){
+     menu+='<button data-key="'+x.key+'" class="'+(pub?"":"trial")+'" aria-pressed="'+(p.key===x.key)+'"><span>'+esc(x.predicate)+'</span><small>'+x.edges+' 条</small></button>';
+   }
+ }
+ const all=summary.generation.calls+summary.extraction.calls;
+ $("menu").innerHTML=menu+'<div class="time">全文 '+summary.units+' 个单元<br>提示生成和抽取共 '+all+' 次调用<br>类型与原文分开核验</div>';
+ rule();
+ const group=sites.filter(x=>x.plan===p.key);
+ const n=summary.properties.find(x=>x.key===p.key);
+ $("numbers").textContent=n.occurrences+" 处表达　·　"+n.edges+" 条候选";
+ showSite(group.reduce((best,s)=>(!best||s.accepted>best.accepted)?s:best,null));
+ const controls=probes.filter(x=>x.plan===p.key);
+ $("controls").innerHTML=controls.length?'<details class="line"><summary>独立对照 · 不计入上述关系</summary>'+controls.map(c=>'<p class="small">'+(c.id==="context"?"加入前一句的跨句测试":esc(c.id)+"　"+(c.exact?"合成句符合预期":"合成句与预期不同"))+'</p>'+pre(c.triples)+'</details>').join("")+'</details>':"";
+}
+function rule(){
+ const c=plan.card,p=c.predicate, pub=plan.status==="published";
+ const tabs=["标注提示","本体定义","JSON Schema","完整提示词"];
+ const type=x=>x?esc(x.name):"未限定类型";
+ const guide='<dl>'+Object.entries(plan.generated).map(([k,v])=>'<dt>'+names[k]+'</dt><dd>'+esc(v||"无补充限制")+'</dd>').join("")+'</dl>';
+ $("rule").innerHTML='<div class="between"><div class="row"><h2>'+esc(p.name)+'</h2><span class="tag '+(pub?"":"trial")+'">'+(pub?"已发布定义":"待审定义 · 仅试验")+'</span></div><small>'+plan.key+'　'+p.id+'</small></div>'+
+   '<div class="route"><div class="node">'+type(c.subject)+'</div><div class="link">'+esc(p.name)+'</div><div class="node target">'+type(c.object)+'</div></div>'+
+   '<p class="definition">'+esc(p.definition)+'</p><div class="small">匹配表达　'+esc(p.expressions.join(" / "))+'</div>'+
+   '<nav class="line">'+tabs.map((t,i)=>'<button data-view="'+i+'" aria-pressed="'+(view===i)+'">'+t+'</button>').join("")+'</nav>'+
+   [guide,pre(c),pre(plan.response_format),pre(plan.system)][view]+
+   '<p class="small">Qwen4 生成标注提示时仅接收此条属性及两端类型。选择其他属性可比较方向与输出结构。</p>';
+}
+function showSite(s){
+ spot=s;
+ const group=sites.filter(x=>x.plan===plan.key);
+ $("sites").innerHTML=group.map(t=>'<button data-site="'+t.id+'" class="'+(t.accepted?"":"inactive")+'" aria-pressed="'+(s===t)+'">'+t.unit+' · '+t.trigger.start+'<i>'+t.accepted+' 条</i></button>').join("");
+ selected=null;
+ showDetail();
+}
+function highlight(s,e){
+ const frag=s.sentence,parts=[[s.trigger,"p"]];
+ if(e)parts.push([e.subject_span,"s"],[e.object_span,"o"]);
+ let at=0,txt="";
+ for(const [m,cls] of parts.sort((a,b)=>a[0].start-b[0].start)){
+   txt+=esc(frag.text.slice(at,m.start-frag.start))+'<mark class="'+cls+'">'+esc(m.text)+'</mark>';
+   at=m.end-frag.start;
+ }
+ return txt+esc(frag.text.slice(at));
+}
+function showDetail(){
+ const s=spot;
+ if(!s){
+   $("detail").innerHTML='<div class="empty">文档中没有匹配本条属性的表达。未向模型发送原文。</div>';
+   return;
+ }
+ const rows=graph.edges.filter(e=>e.evidence===s.id), frame=frames.find(f=>f.id===s.id);
+ const e=selected||rows[0];
+ const state=v=>({needs_review:"类型待核",not_published:"定义待审",unmapped:"未映射",mapped:"已映射"})[v]||v;
+ let html='<div class="between"><small>'+esc(s.unit)+'　'+esc(s.location)+'</small><small>谓词位置 ['+s.trigger.start+', '+s.trigger.end+')</small></div>'+
+   '<div class="quote">'+highlight(s,e)+'</div>';
+ if("expected" in s && (s.expected!==s.match||s.accepted!==s.match)){
+   html+='<div class="gap">与对照片段的实体写法或关系数量有差异。逐字匹配 '+s.match+' 条，对照 '+s.expected+' 条。</div>';
+ }
+ const failed=graph.rejected.filter(x=>x.site===s.id);
+ if(rows.length){
+   html+='<div class="tablewrap"><table><thead><tr><th>主语</th><th>规范谓词</th><th>宾语</th><th>语气</th><th>原文限定</th><th>核验</th></tr></thead><tbody>';
+   html+=rows.map(r=>'<tr class="'+(r===e?"active":"")+'" data-edge="'+r.id+'"><td><button>'+esc(r.subject)+'</button></td><td>'+esc(r.predicate)+'</td><td>'+esc(r.object)+'</td><td>'+esc(r.stance)+'</td><td>'+esc(r.qualifiers.map(q=>q.text).join(" · ")||"—")+'</td><td>'+state(r.mapping_status)+'</td></tr>').join("");
+   html+='</tbody></table></div>';
+   const choices=[e.subject_span,e.object_span,...e.qualifiers].filter(x=>x.occurrences);
+   if(e.possible_coordination.length)html+='<p class="gap">spaCy 检出实体内部有并列连词。请复核实体边界与共同作用范围，保留模型原始写法。</p>';
+   for(const x of choices){
+     html+='<p class="small">“'+esc(x.text)+'”在句中出现多次。候选起点为 '+x.occurrences.join("、")+'，依存距离为 '+x.hops.join("、")+'，选中 '+x.start+'。</p>';
+   }
+ }else html+='<p class="empty">'+(failed.length?"该处提议未通过原文校验。":"模型返回空数组。")+'</p>';
+ if(failed.length)html+='<details><summary>排除记录 '+failed.length+'</summary>'+pre(failed)+'</details>';
+ const parser=frame.data.spacy;
+ html+='<details class="line"><summary>spaCy 分词与依存关系</summary><p class="small">每项列出词号、原词、词性及指向中心词的依存关系。浅黄色标出与谓词重叠的词元。</p><div class="tokens">'+parser.tokens.map(([i,t,pos,dep,head])=>'<div class="token '+(parser.focus_ids.includes(i)?"hit":"")+'">'+i+' · '+esc(t)+'<small>'+esc(pos)+'　'+esc(dep)+' → '+head+'</small></div>').join("")+'</div></details>';
+ html+='<details><summary>本次原文输入</summary>'+pre(frame.data)+'</details>';
+ $("detail").innerHTML=html;
+}
+$("menu").onclick=ev=>{const t=ev.target.closest("[data-key]");if(t)choosePlan(plans.find(p=>p.key===t.dataset.key))};
+$("rule").onclick=ev=>{const t=ev.target.closest("[data-view]");if(t){view=Number(t.dataset.view);rule()}};
+$("sites").onclick=ev=>{const t=ev.target.closest("[data-site]");if(t)showSite(sites.find(s=>s.id===t.dataset.site))};
+$("detail").onclick=ev=>{const t=ev.target.closest("[data-edge]");if(t){selected=graph.edges.find(e=>e.id===t.dataset.edge);showDetail()}};
+if(plans.length)choosePlan(plans[0]);else $("rule").textContent="当前领域没有可用的对象属性。";
+</script>
+</body>
+</html>

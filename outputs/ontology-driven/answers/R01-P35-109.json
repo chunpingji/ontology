@@ -1,0 +1,15 @@
+{
+  "relations": [
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "钩虫和吸虫",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "死亡",
+      "stance": "陈述",
+      "qualifiers": [
+        "甚至"
+      ]
+    }
+  ]
+}

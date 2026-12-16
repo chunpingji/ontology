@@ -1,0 +1,1148 @@
+[
+  {
+    "unit": "P15",
+    "offset": 0,
+    "key": "P15_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P16",
+    "offset": 0,
+    "key": "P16_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P17",
+    "offset": 0,
+    "key": "P17_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P18",
+    "offset": 0,
+    "key": "P18_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P19",
+    "offset": 0,
+    "key": "P19_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P20",
+    "offset": 0,
+    "key": "P20_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P21",
+    "offset": 0,
+    "key": "P21_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P22",
+    "offset": 0,
+    "key": "P22_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P23",
+    "offset": 0,
+    "key": "P23_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P24",
+    "offset": 0,
+    "key": "P24_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P25",
+    "offset": 0,
+    "key": "P25_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P26",
+    "offset": 0,
+    "key": "P26_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P28",
+    "offset": 0,
+    "key": "P28_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P29",
+    "offset": 0,
+    "key": "P29_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P30",
+    "offset": 0,
+    "key": "P30_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P31",
+    "offset": 0,
+    "key": "P31_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P31",
+    "offset": 67,
+    "key": "P31_67",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P32",
+    "offset": 0,
+    "key": "P32_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P33",
+    "offset": 0,
+    "key": "P33_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P33",
+    "offset": 57,
+    "key": "P33_57",
+    "skip": "",
+    "reasons": [
+      "subject_phrase",
+      "incomplete_list"
+    ]
+  },
+  {
+    "unit": "P33",
+    "offset": 104,
+    "key": "P33_104",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P33",
+    "offset": 149,
+    "key": "P33_149",
+    "skip": "",
+    "reasons": [
+      "subject_dependency",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P33",
+    "offset": 221,
+    "key": "P33_221",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P33",
+    "offset": 277,
+    "key": "P33_277",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P34",
+    "offset": 0,
+    "key": "P34_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P35",
+    "offset": 0,
+    "key": "P35_0",
+    "skip": "covered",
+    "reasons": []
+  },
+  {
+    "unit": "P35",
+    "offset": 38,
+    "key": "P35_38",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P35",
+    "offset": 114,
+    "key": "P35_114",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P35",
+    "offset": 154,
+    "key": "P35_154",
+    "skip": "covered",
+    "reasons": []
+  },
+  {
+    "unit": "P35",
+    "offset": 169,
+    "key": "P35_169",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P35",
+    "offset": 236,
+    "key": "P35_236",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P36",
+    "offset": 0,
+    "key": "P36_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P37",
+    "offset": 0,
+    "key": "P37_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P38",
+    "offset": 0,
+    "key": "P38_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P39",
+    "offset": 0,
+    "key": "P39_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P40",
+    "offset": 0,
+    "key": "P40_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P40",
+    "offset": 74,
+    "key": "P40_74",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P41",
+    "offset": 0,
+    "key": "P41_0",
+    "skip": "covered",
+    "reasons": []
+  },
+  {
+    "unit": "P42",
+    "offset": 0,
+    "key": "P42_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P47",
+    "offset": 0,
+    "key": "P47_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P48",
+    "offset": 0,
+    "key": "P48_0",
+    "skip": "",
+    "reasons": [
+      "object_dependency",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P48",
+    "offset": 177,
+    "key": "P48_177",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P49",
+    "offset": 0,
+    "key": "P49_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P51",
+    "offset": 0,
+    "key": "P51_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P52",
+    "offset": 0,
+    "key": "P52_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P53",
+    "offset": 0,
+    "key": "P53_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P54",
+    "offset": 0,
+    "key": "P54_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P55",
+    "offset": 0,
+    "key": "P55_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P56",
+    "offset": 0,
+    "key": "P56_0",
+    "skip": "",
+    "reasons": [
+      "explore"
+    ]
+  },
+  {
+    "unit": "P57",
+    "offset": 0,
+    "key": "P57_0",
+    "skip": "covered",
+    "reasons": []
+  },
+  {
+    "unit": "P58",
+    "offset": 0,
+    "key": "P58_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P61",
+    "offset": 0,
+    "key": "P61_0",
+    "skip": "",
+    "reasons": [
+      "object_dependency",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P62",
+    "offset": 0,
+    "key": "P62_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P64",
+    "offset": 0,
+    "key": "P64_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P65",
+    "offset": 0,
+    "key": "P65_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P66",
+    "offset": 0,
+    "key": "P66_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P67",
+    "offset": 0,
+    "key": "P67_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P68",
+    "offset": 0,
+    "key": "P68_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P69",
+    "offset": 0,
+    "key": "P69_0",
+    "skip": "placeholder",
+    "reasons": []
+  },
+  {
+    "unit": "P70",
+    "offset": 0,
+    "key": "P70_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P71",
+    "offset": 0,
+    "key": "P71_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P73",
+    "offset": 0,
+    "key": "P73_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P74",
+    "offset": 0,
+    "key": "P74_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P75",
+    "offset": 0,
+    "key": "P75_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P76",
+    "offset": 0,
+    "key": "P76_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P77",
+    "offset": 0,
+    "key": "P77_0",
+    "skip": "",
+    "reasons": [
+      "subject_dependency",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P78",
+    "offset": 0,
+    "key": "P78_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P81",
+    "offset": 0,
+    "key": "P81_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P82",
+    "offset": 0,
+    "key": "P82_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P85",
+    "offset": 0,
+    "key": "P85_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase",
+      "scope"
+    ]
+  },
+  {
+    "unit": "P86",
+    "offset": 0,
+    "key": "P86_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P87",
+    "offset": 0,
+    "key": "P87_0",
+    "skip": "",
+    "reasons": [
+      "subject_dependency",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P87",
+    "offset": 63,
+    "key": "P87_63",
+    "skip": "covered",
+    "reasons": []
+  },
+  {
+    "unit": "P88",
+    "offset": 0,
+    "key": "P88_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P89",
+    "offset": 0,
+    "key": "P89_0",
+    "skip": "",
+    "reasons": [
+      "object_dependency",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P90",
+    "offset": 0,
+    "key": "P90_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P92",
+    "offset": 0,
+    "key": "P92_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P92",
+    "offset": 36,
+    "key": "P92_36",
+    "skip": "placeholder",
+    "reasons": []
+  },
+  {
+    "unit": "P93",
+    "offset": 0,
+    "key": "P93_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P94",
+    "offset": 0,
+    "key": "P94_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P96",
+    "offset": 0,
+    "key": "P96_0",
+    "skip": "placeholder",
+    "reasons": []
+  },
+  {
+    "unit": "P96",
+    "offset": 22,
+    "key": "P96_22",
+    "skip": "placeholder",
+    "reasons": []
+  },
+  {
+    "unit": "P96",
+    "offset": 31,
+    "key": "P96_31",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P97",
+    "offset": 0,
+    "key": "P97_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P99",
+    "offset": 0,
+    "key": "P99_0",
+    "skip": "",
+    "reasons": [
+      "object_dependency",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P100",
+    "offset": 0,
+    "key": "P100_0",
+    "skip": "",
+    "reasons": [
+      "subject_dependency",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P101",
+    "offset": 0,
+    "key": "P101_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P102",
+    "offset": 0,
+    "key": "P102_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P105",
+    "offset": 0,
+    "key": "P105_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P106",
+    "offset": 0,
+    "key": "P106_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P107",
+    "offset": 0,
+    "key": "P107_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P108",
+    "offset": 0,
+    "key": "P108_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P109",
+    "offset": 0,
+    "key": "P109_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P110",
+    "offset": 0,
+    "key": "P110_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P111",
+    "offset": 0,
+    "key": "P111_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P113",
+    "offset": 0,
+    "key": "P113_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P114",
+    "offset": 0,
+    "key": "P114_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P115",
+    "offset": 0,
+    "key": "P115_0",
+    "skip": "",
+    "reasons": [
+      "object_dependency",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P116",
+    "offset": 0,
+    "key": "P116_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P117",
+    "offset": 0,
+    "key": "P117_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P118",
+    "offset": 0,
+    "key": "P118_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P119",
+    "offset": 0,
+    "key": "P119_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P121",
+    "offset": 0,
+    "key": "P121_0",
+    "skip": "covered",
+    "reasons": []
+  },
+  {
+    "unit": "P122",
+    "offset": 0,
+    "key": "P122_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P124",
+    "offset": 0,
+    "key": "P124_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P125",
+    "offset": 0,
+    "key": "P125_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P126",
+    "offset": 0,
+    "key": "P126_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P126",
+    "offset": 60,
+    "key": "P126_60",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P127",
+    "offset": 0,
+    "key": "P127_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P128",
+    "offset": 0,
+    "key": "P128_0",
+    "skip": "",
+    "reasons": [
+      "subject_dependency",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P128",
+    "offset": 72,
+    "key": "P128_72",
+    "skip": "",
+    "reasons": [
+      "object_phrase",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P129",
+    "offset": 0,
+    "key": "P129_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P130",
+    "offset": 0,
+    "key": "P130_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P130",
+    "offset": 71,
+    "key": "P130_71",
+    "skip": "",
+    "reasons": [
+      "object_dependency",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P131",
+    "offset": 0,
+    "key": "P131_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P132",
+    "offset": 0,
+    "key": "P132_0",
+    "skip": "covered",
+    "reasons": []
+  },
+  {
+    "unit": "P132",
+    "offset": 56,
+    "key": "P132_56",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P133",
+    "offset": 0,
+    "key": "P133_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P134",
+    "offset": 0,
+    "key": "P134_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P135",
+    "offset": 0,
+    "key": "P135_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P136",
+    "offset": 0,
+    "key": "P136_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P136",
+    "offset": 63,
+    "key": "P136_63",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P137",
+    "offset": 0,
+    "key": "P137_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P138",
+    "offset": 0,
+    "key": "P138_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P138",
+    "offset": 36,
+    "key": "P138_36",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P138",
+    "offset": 91,
+    "key": "P138_91",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P138",
+    "offset": 124,
+    "key": "P138_124",
+    "skip": "",
+    "reasons": [
+      "object_dependency",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P138",
+    "offset": 169,
+    "key": "P138_169",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P139",
+    "offset": 0,
+    "key": "P139_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P140",
+    "offset": 0,
+    "key": "P140_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P141",
+    "offset": 0,
+    "key": "P141_0",
+    "skip": "",
+    "reasons": [
+      "object_dependency",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P142",
+    "offset": 0,
+    "key": "P142_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P144",
+    "offset": 0,
+    "key": "P144_0",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P144",
+    "offset": 20,
+    "key": "P144_20",
+    "skip": "covered",
+    "reasons": []
+  },
+  {
+    "unit": "P145",
+    "offset": 0,
+    "key": "P145_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P146",
+    "offset": 0,
+    "key": "P146_0",
+    "skip": "covered",
+    "reasons": []
+  },
+  {
+    "unit": "P147",
+    "offset": 0,
+    "key": "P147_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P148",
+    "offset": 0,
+    "key": "P148_0",
+    "skip": "",
+    "reasons": [
+      "object_dependency",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P149",
+    "offset": 0,
+    "key": "P149_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P150",
+    "offset": 0,
+    "key": "P150_0",
+    "skip": "",
+    "reasons": [
+      "explore"
+    ]
+  },
+  {
+    "unit": "P151",
+    "offset": 0,
+    "key": "P151_0",
+    "skip": "",
+    "reasons": [
+      "subject_dependency",
+      "subject_phrase"
+    ]
+  },
+  {
+    "unit": "P152",
+    "offset": 0,
+    "key": "P152_0",
+    "skip": "heading",
+    "reasons": []
+  },
+  {
+    "unit": "P153",
+    "offset": 0,
+    "key": "P153_0",
+    "skip": "",
+    "reasons": [
+      "object_dependency",
+      "subject_phrase",
+      "scope"
+    ]
+  },
+  {
+    "unit": "P153",
+    "offset": 33,
+    "key": "P153_33",
+    "skip": "",
+    "reasons": [
+      "subject_phrase"
+    ]
+  }
+]

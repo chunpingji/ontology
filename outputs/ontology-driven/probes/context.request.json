@@ -1,0 +1,95 @@
+{
+  "temperature": 0,
+  "max_tokens": 8192,
+  "reasoning_effort": "xhigh",
+  "chat_template_kwargs": {
+    "enable_thinking": true,
+    "reasoning_effort": "xhigh"
+  },
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "document_assertions",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "relations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "subject_type": {
+                  "type": "string",
+                  "enum": [
+                    "病原/感染对象"
+                  ]
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "predicate": {
+                  "type": "string",
+                  "enum": [
+                    "引起病理状态"
+                  ]
+                },
+                "object_type": {
+                  "type": "string",
+                  "enum": [
+                    "疾病/病理概念"
+                  ]
+                },
+                "object": {
+                  "type": "string"
+                },
+                "stance": {
+                  "type": "string",
+                  "enum": [
+                    "陈述",
+                    "否定",
+                    "推测",
+                    "计划",
+                    "条件",
+                    "其他"
+                  ]
+                },
+                "qualifiers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "subject_type",
+                "subject",
+                "predicate",
+                "object_type",
+                "object",
+                "stance",
+                "qualifiers"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "relations"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "请根据给定的属性定义，独立判断完整上下文能支持哪些实体对。可查看前句和本句，按语义方向逐对提取 focus 标出的这一处表达，实体与限定语须为上下文中连续的原词。相同概念的跨句回指可以解析。严格区分文献陈述与未说明的可能性，不另加知识或推理公理。若无足够证据，返回空 relations。只返回 JSON 实例。\n属性定义\n{\"subject\":{\"id\":\"ST-2c93fa4d1f0d48f9\",\"name\":\"病原/感染对象\",\"definition\":\"药品所针对的寄生虫等致病生物或受其侵害的对象。\",\"en\":\"Pathogen / Parasite Target\",\"aliases\":[\"靶寄生虫\",\"虫体\"],\"positive\":[\"寄生虫\",\"体内寄生虫\",\"体外寄生虫\",\"虫病（所指虫体）\"],\"negative\":[\"寄生虫感染（疾病概念）\",\"驱虫药（品种类别）\",\"抗虫谱（药剂学术语）\"],\"ancestors\":[]},\"predicate\":{\"id\":\"PR-efff4887f9554651\",\"name\":\"引起病理状态\",\"definition\":\"文档明确陈述的病原到疾病或病理状态的因果方向。一般相关性不作因果解释。\",\"expressions\":[\"引起\",\"导致\",\"诱发\",\"引起病理状态\",\"causes\",\"induces\"],\"inverse_id\":\"\"},\"object\":{\"id\":\"ST-6d4eb70fe5954f5a\",\"name\":\"疾病/病理概念\",\"definition\":\"由病原引起的动物疾病或病理状态名称。\",\"en\":\"Disease / Pathological Concept\",\"aliases\":[\"疾病名称\",\"适应病症\"],\"positive\":[\"寄生虫感染\",\"虫病\"],\"negative\":[\"寄生虫（病原对象）\",\"驱虫（防治行为）\",\"局部（给药途径）\"],\"ancestors\":[]}}\n标注提示\n{\"direction\":\"方向为从病原/感染对象指向疾病/病理概念，须是文档明确陈述的因果方向。一般相关性不作因果解释。\",\"subject\":\"要找药品所针对的寄生虫等致病生物或受其侵害的对象，如靶寄生虫、虫体。可包括寄生虫、体内寄生虫、体外寄生虫及虫病所指的虫体，正例非封闭名单。\",\"object\":\"要找由病原引起的动物疾病或病理状态名称，如疾病名称、适应病症。可包括寄生虫感染、虫病，正例非封闭名单。\",\"boundary\":\"仅当文档明确陈述该因果方向时才成立，一般相关性不作因果解释。病原对象一侧不含疾病概念、驱虫药（品种类别）、抗虫谱（药剂学术语）；疾病一侧不含寄生虫（病原对象）、驱虫（防治行为）、局部（给药途径）。\"}"
+    },
+    {
+      "role": "user",
+      "content": "{\"previous\":\"肠道寄生虫病是猫多发的疾病之一，主要病原包括蛔虫、绦虫、钩虫、球虫、吸虫等。\",\"focus\":{\"before\":\"肠道寄生虫主要\",\"expression\":\"导致\",\"after\":\"动物出现食欲下降、精神差、营养不良、腹泻、便血等症状，而钩虫和吸虫还会吸附在肠壁，吸食动物血液，导致动物出现严重的贫血，甚至导致死亡。\"},\"spacy\":{\"columns\":[\"id\",\"text\",\"pos\",\"dep\",\"head\"],\"tokens\":[[23,\"肠道\",\"NOUN\",\"compound:nn\",24],[24,\"寄生虫\",\"NOUN\",\"nsubj\",26],[25,\"主要\",\"ADV\",\"advmod\",26],[26,\"导致\",\"VERB\",\"ROOT\",26],[27,\"动物\",\"NOUN\",\"nsubj\",28],[28,\"出现\",\"VERB\",\"ccomp\",26],[29,\"食欲\",\"NOUN\",\"nsubj\",30],[30,\"下降\",\"VERB\",\"acl\",42],[31,\"、\",\"PUNCT\",\"punct\",30],[32,\"精神\",\"NOUN\",\"nsubj\",33],[33,\"差\",\"VERB\",\"conj\",30],[34,\"、\",\"PUNCT\",\"punct\",30],[35,\"营养\",\"NOUN\",\"nsubj\",36],[36,\"不良\",\"VERB\",\"conj\",30],[37,\"、\",\"PUNCT\",\"punct\",40],[38,\"腹泻\",\"NOUN\",\"conj\",40],[39,\"、\",\"PUNCT\",\"punct\",40],[40,\"便血\",\"NOUN\",\"compound:nn\",42],[41,\"等\",\"PART\",\"etc\",40],[42,\"症状\",\"NOUN\",\"dobj\",28],[43,\"，\",\"PUNCT\",\"punct\",26],[44,\"而\",\"ADV\",\"advmod\",50],[45,\"钩虫\",\"PROPN\",\"conj\",47],[46,\"和\",\"CCONJ\",\"cc\",47],[47,\"吸虫\",\"NOUN\",\"nsubj\",50],[48,\"还\",\"ADV\",\"advmod\",50],[49,\"会\",\"VERB\",\"aux:modal\",50],[50,\"吸附\",\"VERB\",\"conj\",26],[51,\"在\",\"ADP\",\"case\",52],[52,\"肠壁\",\"NOUN\",\"nmod:prep\",50],[53,\"，\",\"PUNCT\",\"punct\",52],[54,\"吸食\",\"VERB\",\"dep\",52],[55,\"动物\",\"NOUN\",\"compound:nn\",56],[56,\"血液\",\"NOUN\",\"dobj\",54],[57,\"，\",\"PUNCT\",\"punct\",50],[58,\"导致\",\"VERB\",\"conj\",50],[59,\"动物\",\"NOUN\",\"nsubj\",60],[60,\"出现\",\"VERB\",\"ccomp\",58],[61,\"严重\",\"VERB\",\"amod\",63],[62,\"的\",\"PART\",\"mark\",61],[63,\"贫血\",\"NOUN\",\"dobj\",60],[64,\"，\",\"PUNCT\",\"punct\",26],[65,\"甚至\",\"ADV\",\"advmod\",66],[66,\"导致\",\"VERB\",\"conj\",26],[67,\"死亡\",\"VERB\",\"ccomp\",66],[68,\"。\",\"PUNCT\",\"punct\",26]],\"focus_ids\":[26]}}"
+    }
+  ]
+}

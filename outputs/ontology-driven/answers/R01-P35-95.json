@@ -1,0 +1,26 @@
+{
+  "relations": [
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "钩虫",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "贫血",
+      "stance": "陈述",
+      "qualifiers": [
+        "严重"
+      ]
+    },
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "吸虫",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "贫血",
+      "stance": "陈述",
+      "qualifiers": [
+        "严重"
+      ]
+    }
+  ]
+}

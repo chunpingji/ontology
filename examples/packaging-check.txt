@@ -1,0 +1,9 @@
+包装材料与设备
+纸盒的厚度会对运输产生影响。
+封口机具有一定的优势。
+包装线包括送纸装置、封口机和贴标机。
+若外箱受潮，标签可能脱落。
+The conveyor carries sealed boxes.
+The printer applies a shipping label.
+The controller does not store customer data.
+Does the scanner record every barcode?

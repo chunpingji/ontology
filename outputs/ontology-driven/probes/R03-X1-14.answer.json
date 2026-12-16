@@ -1,0 +1,13 @@
+{
+  "relations": [
+    {
+      "subject_type": "产品名称",
+      "subject": "云岚宁",
+      "predicate": "具有剂型",
+      "object_type": "剂型名称",
+      "object": "滴剂",
+      "stance": "陈述",
+      "qualifiers": []
+    }
+  ]
+}

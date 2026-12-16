@@ -1,0 +1,1050 @@
+{
+  "layer": "published",
+  "document": {
+    "id": "F-932f3d95f7684a6b",
+    "corpus_version": "CV-972221137311439a",
+    "library": "research",
+    "version": "v1.2.2",
+    "name": "3.0-立题目的与依据-20250925.docx",
+    "sha256": "6224709f3556d047e99274e42bba9a195ab31c34ca1cca56976271d72f6a84a4"
+  },
+  "domain": "vet",
+  "published_version": 2,
+  "class_revision": 108,
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "generation": {
+    "temperature": 0,
+    "max_tokens": 8192,
+    "reasoning_effort": "xhigh",
+    "chat_template_kwargs": {
+      "enable_thinking": true,
+      "reasoning_effort": "xhigh"
+    }
+  },
+  "nodes": [
+    {
+      "id": "N1",
+      "name": "虱",
+      "suggested_class_id": "ST-2c93fa4d1f0d48f9",
+      "suggested_type": "病原/感染对象",
+      "concept": "C-69d5ffd1d09316e1",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N2",
+      "name": "机械性刺激",
+      "suggested_class_id": "ST-6d4eb70fe5954f5a",
+      "suggested_type": "疾病/病理概念",
+      "concept": "C-ed20b4e9b5d03aab",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N3",
+      "name": "蚤",
+      "suggested_class_id": "ST-2c93fa4d1f0d48f9",
+      "suggested_type": "病原/感染对象",
+      "concept": "C-9c6db10be0b9203e",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N4",
+      "name": "蜱虫",
+      "suggested_class_id": "ST-2c93fa4d1f0d48f9",
+      "suggested_type": "病原/感染对象",
+      "concept": "C-59495d3e683c0392",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N5",
+      "name": "体外寄生虫",
+      "suggested_class_id": "ST-2c93fa4d1f0d48f9",
+      "suggested_type": "病原/感染对象",
+      "concept": "C-a5b50cdbe1c77d29",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N6",
+      "name": "动物瘙痒",
+      "suggested_class_id": "ST-6d4eb70fe5954f5a",
+      "suggested_type": "疾病/病理概念",
+      "concept": null,
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N7",
+      "name": "动物贫血",
+      "suggested_class_id": "ST-6d4eb70fe5954f5a",
+      "suggested_type": "疾病/病理概念",
+      "concept": null,
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N8",
+      "name": "肠道寄生虫",
+      "suggested_class_id": "ST-2c93fa4d1f0d48f9",
+      "suggested_type": "病原/感染对象",
+      "concept": "C-faa4d4271d770b73",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N9",
+      "name": "食欲下降",
+      "suggested_class_id": "ST-6d4eb70fe5954f5a",
+      "suggested_type": "疾病/病理概念",
+      "concept": "C-391b5541d207d4e1",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N10",
+      "name": "精神差",
+      "suggested_class_id": "ST-6d4eb70fe5954f5a",
+      "suggested_type": "疾病/病理概念",
+      "concept": "C-0a8dab84dd426e8e",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N11",
+      "name": "营养不良",
+      "suggested_class_id": "ST-6d4eb70fe5954f5a",
+      "suggested_type": "疾病/病理概念",
+      "concept": "C-fb5d7992330951c5",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N12",
+      "name": "腹泻",
+      "suggested_class_id": "ST-6d4eb70fe5954f5a",
+      "suggested_type": "疾病/病理概念",
+      "concept": "C-32815496642642c8",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N13",
+      "name": "便血",
+      "suggested_class_id": "ST-6d4eb70fe5954f5a",
+      "suggested_type": "疾病/病理概念",
+      "concept": "C-64fcd365d237a9bd",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N14",
+      "name": "钩虫",
+      "suggested_class_id": "ST-2c93fa4d1f0d48f9",
+      "suggested_type": "病原/感染对象",
+      "concept": "C-a0db1c8df8652d52",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N15",
+      "name": "贫血",
+      "suggested_class_id": "ST-6d4eb70fe5954f5a",
+      "suggested_type": "疾病/病理概念",
+      "concept": "C-4f3aaf267200c8c2",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N16",
+      "name": "吸虫",
+      "suggested_class_id": "ST-2c93fa4d1f0d48f9",
+      "suggested_type": "病原/感染对象",
+      "concept": "C-90643afe37fc8999",
+      "ontology_binding": {
+        "link": "class",
+        "resource_id": "",
+        "class_id": "ST-2c93fa4d1f0d48f9",
+        "class_name": "病原/感染对象",
+        "revision": 2,
+        "needs_review": false
+      },
+      "type_id": "ST-2c93fa4d1f0d48f9"
+    },
+    {
+      "id": "N17",
+      "name": "钩虫和吸虫",
+      "suggested_class_id": "ST-2c93fa4d1f0d48f9",
+      "suggested_type": "病原/感染对象",
+      "concept": null,
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N18",
+      "name": "死亡",
+      "suggested_class_id": "ST-6d4eb70fe5954f5a",
+      "suggested_type": "疾病/病理概念",
+      "concept": null,
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N19",
+      "name": "心丝虫",
+      "suggested_class_id": "ST-2c93fa4d1f0d48f9",
+      "suggested_type": "病原/感染对象",
+      "concept": "C-d1efc6fe8dff6aa3",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N20",
+      "name": "肺动脉高压",
+      "suggested_class_id": "ST-6d4eb70fe5954f5a",
+      "suggested_type": "疾病/病理概念",
+      "concept": "C-e48548e518ca05b4",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N21",
+      "name": "血栓",
+      "suggested_class_id": "ST-6d4eb70fe5954f5a",
+      "suggested_type": "疾病/病理概念",
+      "concept": "C-6a2953e44b01d853",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N22",
+      "name": "心脏衰竭",
+      "suggested_class_id": "ST-6d4eb70fe5954f5a",
+      "suggested_type": "疾病/病理概念",
+      "concept": "C-b912e875348dffca",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N23",
+      "name": "腹水",
+      "suggested_class_id": "ST-6d4eb70fe5954f5a",
+      "suggested_type": "疾病/病理概念",
+      "concept": "C-0b9aecfc0f651b9d",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N24",
+      "name": "幼虫",
+      "suggested_class_id": "ST-2c93fa4d1f0d48f9",
+      "suggested_type": "病原/感染对象",
+      "concept": "C-c05bdae42bf2556f",
+      "ontology_binding": null,
+      "type_id": null
+    },
+    {
+      "id": "N25",
+      "name": "肺部感染",
+      "suggested_class_id": "ST-6d4eb70fe5954f5a",
+      "suggested_type": "疾病/病理概念",
+      "concept": "C-43f5794935cf274d",
+      "ontology_binding": null,
+      "type_id": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "R01-P33-70-1",
+      "source": "N1",
+      "target": "N2",
+      "subject": "虱",
+      "object": "机械性刺激",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "引起",
+      "evidence": "R01-P33-70",
+      "subject_span": {
+        "text": "虱",
+        "start": 57,
+        "end": 58
+      },
+      "object_span": {
+        "text": "机械性刺激",
+        "start": 77,
+        "end": 82
+      },
+      "qualifiers": [
+        {
+          "text": "主要",
+          "start": 68,
+          "end": 70
+        },
+        {
+          "text": "犬猫皮肤的",
+          "start": 72,
+          "end": 77
+        }
+      ],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P33-70-2",
+      "source": "N3",
+      "target": "N2",
+      "subject": "蚤",
+      "object": "机械性刺激",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "引起",
+      "evidence": "R01-P33-70",
+      "subject_span": {
+        "text": "蚤",
+        "start": 59,
+        "end": 60
+      },
+      "object_span": {
+        "text": "机械性刺激",
+        "start": 77,
+        "end": 82
+      },
+      "qualifiers": [
+        {
+          "text": "主要",
+          "start": 68,
+          "end": 70
+        },
+        {
+          "text": "犬猫皮肤的",
+          "start": 72,
+          "end": 77
+        }
+      ],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P33-70-3",
+      "source": "N4",
+      "target": "N2",
+      "subject": "蜱虫",
+      "object": "机械性刺激",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "引起",
+      "evidence": "R01-P33-70",
+      "subject_span": {
+        "text": "蜱虫",
+        "start": 61,
+        "end": 63
+      },
+      "object_span": {
+        "text": "机械性刺激",
+        "start": 77,
+        "end": 82
+      },
+      "qualifiers": [
+        {
+          "text": "主要",
+          "start": 68,
+          "end": 70
+        },
+        {
+          "text": "犬猫皮肤的",
+          "start": 72,
+          "end": 77
+        }
+      ],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P33-121-1",
+      "source": "N5",
+      "target": "N6",
+      "subject": "体外寄生虫",
+      "object": "动物瘙痒",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "引起",
+      "evidence": "R01-P33-121",
+      "subject_span": {
+        "text": "体外寄生虫",
+        "start": 104,
+        "end": 109
+      },
+      "object_span": {
+        "text": "动物瘙痒",
+        "start": 123,
+        "end": 127
+      },
+      "qualifiers": [],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P33-180-1",
+      "source": "N5",
+      "target": "N7",
+      "subject": "体外寄生虫",
+      "object": "动物贫血",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "引起",
+      "evidence": "R01-P33-180",
+      "subject_span": {
+        "text": "体外寄生虫",
+        "start": 151,
+        "end": 156,
+        "alignment": "dependency",
+        "occurrences": [
+          151,
+          199
+        ],
+        "hops": [
+          1,
+          3
+        ]
+      },
+      "object_span": {
+        "text": "动物贫血",
+        "start": 182,
+        "end": 186
+      },
+      "qualifiers": [
+        {
+          "text": "有些",
+          "start": 149,
+          "end": 151,
+          "alignment": "dependency",
+          "occurrences": [
+            149,
+            197
+          ],
+          "hops": [
+            3,
+            5
+          ]
+        },
+        {
+          "text": "病程长的",
+          "start": 175,
+          "end": 179
+        }
+      ],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P35-45-1",
+      "source": "N8",
+      "target": "N9",
+      "subject": "肠道寄生虫",
+      "object": "食欲下降",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "导致",
+      "evidence": "R01-P35-45",
+      "subject_span": {
+        "text": "肠道寄生虫",
+        "start": 38,
+        "end": 43
+      },
+      "object_span": {
+        "text": "食欲下降",
+        "start": 51,
+        "end": 55
+      },
+      "qualifiers": [
+        {
+          "text": "主要",
+          "start": 43,
+          "end": 45
+        }
+      ],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P35-45-2",
+      "source": "N8",
+      "target": "N10",
+      "subject": "肠道寄生虫",
+      "object": "精神差",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "导致",
+      "evidence": "R01-P35-45",
+      "subject_span": {
+        "text": "肠道寄生虫",
+        "start": 38,
+        "end": 43
+      },
+      "object_span": {
+        "text": "精神差",
+        "start": 56,
+        "end": 59
+      },
+      "qualifiers": [
+        {
+          "text": "主要",
+          "start": 43,
+          "end": 45
+        }
+      ],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P35-45-3",
+      "source": "N8",
+      "target": "N11",
+      "subject": "肠道寄生虫",
+      "object": "营养不良",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "导致",
+      "evidence": "R01-P35-45",
+      "subject_span": {
+        "text": "肠道寄生虫",
+        "start": 38,
+        "end": 43
+      },
+      "object_span": {
+        "text": "营养不良",
+        "start": 60,
+        "end": 64
+      },
+      "qualifiers": [
+        {
+          "text": "主要",
+          "start": 43,
+          "end": 45
+        }
+      ],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P35-45-4",
+      "source": "N8",
+      "target": "N12",
+      "subject": "肠道寄生虫",
+      "object": "腹泻",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "导致",
+      "evidence": "R01-P35-45",
+      "subject_span": {
+        "text": "肠道寄生虫",
+        "start": 38,
+        "end": 43
+      },
+      "object_span": {
+        "text": "腹泻",
+        "start": 65,
+        "end": 67
+      },
+      "qualifiers": [
+        {
+          "text": "主要",
+          "start": 43,
+          "end": 45
+        }
+      ],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P35-45-5",
+      "source": "N8",
+      "target": "N13",
+      "subject": "肠道寄生虫",
+      "object": "便血",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "导致",
+      "evidence": "R01-P35-45",
+      "subject_span": {
+        "text": "肠道寄生虫",
+        "start": 38,
+        "end": 43
+      },
+      "object_span": {
+        "text": "便血",
+        "start": 68,
+        "end": 70
+      },
+      "qualifiers": [
+        {
+          "text": "主要",
+          "start": 43,
+          "end": 45
+        }
+      ],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P35-95-1",
+      "source": "N14",
+      "target": "N15",
+      "subject": "钩虫",
+      "object": "贫血",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "导致",
+      "evidence": "R01-P35-95",
+      "subject_span": {
+        "text": "钩虫",
+        "start": 75,
+        "end": 77
+      },
+      "object_span": {
+        "text": "贫血",
+        "start": 104,
+        "end": 106
+      },
+      "qualifiers": [
+        {
+          "text": "严重",
+          "start": 101,
+          "end": 103
+        }
+      ],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P35-95-2",
+      "source": "N16",
+      "target": "N15",
+      "subject": "吸虫",
+      "object": "贫血",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "导致",
+      "evidence": "R01-P35-95",
+      "subject_span": {
+        "text": "吸虫",
+        "start": 78,
+        "end": 80
+      },
+      "object_span": {
+        "text": "贫血",
+        "start": 104,
+        "end": 106
+      },
+      "qualifiers": [
+        {
+          "text": "严重",
+          "start": 101,
+          "end": 103
+        }
+      ],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P35-109-1",
+      "source": "N17",
+      "target": "N18",
+      "subject": "钩虫和吸虫",
+      "object": "死亡",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "导致",
+      "evidence": "R01-P35-109",
+      "subject_span": {
+        "text": "钩虫和吸虫",
+        "start": 75,
+        "end": 80
+      },
+      "object_span": {
+        "text": "死亡",
+        "start": 111,
+        "end": 113
+      },
+      "qualifiers": [
+        {
+          "text": "甚至",
+          "start": 107,
+          "end": 109
+        }
+      ],
+      "possible_coordination": [
+        "subject"
+      ],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P35-184-1",
+      "source": "N19",
+      "target": "N20",
+      "subject": "心丝虫",
+      "object": "肺动脉高压",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "引起",
+      "evidence": "R01-P35-184",
+      "subject_span": {
+        "text": "心丝虫",
+        "start": 169,
+        "end": 172
+      },
+      "object_span": {
+        "text": "肺动脉高压",
+        "start": 186,
+        "end": 191
+      },
+      "qualifiers": [],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P35-184-2",
+      "source": "N19",
+      "target": "N21",
+      "subject": "心丝虫",
+      "object": "血栓",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "引起",
+      "evidence": "R01-P35-184",
+      "subject_span": {
+        "text": "心丝虫",
+        "start": 169,
+        "end": 172
+      },
+      "object_span": {
+        "text": "血栓",
+        "start": 192,
+        "end": 194
+      },
+      "qualifiers": [],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P35-198-1",
+      "source": "N19",
+      "target": "N22",
+      "subject": "心丝虫",
+      "object": "心脏衰竭",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "导致",
+      "evidence": "R01-P35-198",
+      "subject_span": {
+        "text": "心丝虫",
+        "start": 169,
+        "end": 172
+      },
+      "object_span": {
+        "text": "心脏衰竭",
+        "start": 200,
+        "end": 204
+      },
+      "qualifiers": [
+        {
+          "text": "严重的",
+          "start": 195,
+          "end": 198
+        }
+      ],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P35-198-2",
+      "source": "N19",
+      "target": "N23",
+      "subject": "心丝虫",
+      "object": "腹水",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "导致",
+      "evidence": "R01-P35-198",
+      "subject_span": {
+        "text": "心丝虫",
+        "start": 169,
+        "end": 172
+      },
+      "object_span": {
+        "text": "腹水",
+        "start": 205,
+        "end": 207
+      },
+      "qualifiers": [
+        {
+          "text": "严重的",
+          "start": 195,
+          "end": 198
+        }
+      ],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    },
+    {
+      "id": "R01-P35-218-1",
+      "source": "N24",
+      "target": "N25",
+      "subject": "幼虫",
+      "object": "肺部感染",
+      "predicate": "引起病理状态",
+      "predicate_id": "PR-efff4887f9554651",
+      "property_status": "published",
+      "proposal": null,
+      "raw_predicate": "引起",
+      "evidence": "R01-P35-218",
+      "subject_span": {
+        "text": "幼虫",
+        "start": 209,
+        "end": 211
+      },
+      "object_span": {
+        "text": "肺部感染",
+        "start": 220,
+        "end": 224
+      },
+      "qualifiers": [
+        {
+          "text": "会",
+          "start": 211,
+          "end": 212
+        }
+      ],
+      "possible_coordination": [],
+      "stance": "陈述",
+      "mapping_status": "needs_review",
+      "mapped_predicate": null,
+      "review_status": "unreviewed"
+    }
+  ],
+  "evidence": {
+    "R01-P33-70": {
+      "unit": "P33",
+      "location": "3.1.1  疾病情况",
+      "trigger": {
+        "text": "引起",
+        "start": 70,
+        "end": 72
+      },
+      "sentence": {
+        "text": "虱、蚤、蜱虫叮咬皮肤，主要引起犬猫皮肤的机械性刺激，蠕形螨、耳螨会在皮下组织中挖掘隧道、繁殖。",
+        "start": 57,
+        "end": 104
+      },
+      "plan": "R01"
+    },
+    "R01-P33-121": {
+      "unit": "P33",
+      "location": "3.1.1  疾病情况",
+      "trigger": {
+        "text": "引起",
+        "start": 121,
+        "end": 123
+      },
+      "sentence": {
+        "text": "体外寄生虫的活动会对皮肤产生刺激，引起动物瘙痒，进而出现动物搔抓、皮肤出血、结痂甚至感染。",
+        "start": 104,
+        "end": 149
+      },
+      "plan": "R01"
+    },
+    "R01-P33-180": {
+      "unit": "P33",
+      "location": "3.1.1  疾病情况",
+      "trigger": {
+        "text": "引起",
+        "start": 180,
+        "end": 182
+      },
+      "sentence": {
+        "text": "有些体外寄生虫，如虱、蚤、蜱虫等，还会吸食动物血液，病程长的会引起动物贫血，严重的甚至导致死亡，有些体外寄生虫还会充当中间宿主传播血液寄生虫病。",
+        "start": 149,
+        "end": 221
+      },
+      "plan": "R01"
+    },
+    "R01-P35-45": {
+      "unit": "P35",
+      "location": "3.1.1  疾病情况",
+      "trigger": {
+        "text": "导致",
+        "start": 45,
+        "end": 47
+      },
+      "sentence": {
+        "text": "肠道寄生虫主要导致动物出现食欲下降、精神差、营养不良、腹泻、便血等症状，而钩虫和吸虫还会吸附在肠壁，吸食动物血液，导致动物出现严重的贫血，甚至导致死亡。",
+        "start": 38,
+        "end": 114
+      },
+      "plan": "R01"
+    },
+    "R01-P35-95": {
+      "unit": "P35",
+      "location": "3.1.1  疾病情况",
+      "trigger": {
+        "text": "导致",
+        "start": 95,
+        "end": 97
+      },
+      "sentence": {
+        "text": "肠道寄生虫主要导致动物出现食欲下降、精神差、营养不良、腹泻、便血等症状，而钩虫和吸虫还会吸附在肠壁，吸食动物血液，导致动物出现严重的贫血，甚至导致死亡。",
+        "start": 38,
+        "end": 114
+      },
+      "plan": "R01"
+    },
+    "R01-P35-109": {
+      "unit": "P35",
+      "location": "3.1.1  疾病情况",
+      "trigger": {
+        "text": "导致",
+        "start": 109,
+        "end": 111
+      },
+      "sentence": {
+        "text": "肠道寄生虫主要导致动物出现食欲下降、精神差、营养不良、腹泻、便血等症状，而钩虫和吸虫还会吸附在肠壁，吸食动物血液，导致动物出现严重的贫血，甚至导致死亡。",
+        "start": 38,
+        "end": 114
+      },
+      "plan": "R01"
+    },
+    "R01-P35-184": {
+      "unit": "P35",
+      "location": "3.1.1  疾病情况",
+      "trigger": {
+        "text": "引起",
+        "start": 184,
+        "end": 186
+      },
+      "sentence": {
+        "text": "心丝虫主要寄生在心脏和肺动脉，引起肺动脉高压、血栓，严重的导致心脏衰竭、腹水等，幼虫会进入至肺部，引起肺部感染，动物往往由于心衰而亡。",
+        "start": 169,
+        "end": 236
+      },
+      "plan": "R01"
+    },
+    "R01-P35-198": {
+      "unit": "P35",
+      "location": "3.1.1  疾病情况",
+      "trigger": {
+        "text": "导致",
+        "start": 198,
+        "end": 200
+      },
+      "sentence": {
+        "text": "心丝虫主要寄生在心脏和肺动脉，引起肺动脉高压、血栓，严重的导致心脏衰竭、腹水等，幼虫会进入至肺部，引起肺部感染，动物往往由于心衰而亡。",
+        "start": 169,
+        "end": 236
+      },
+      "plan": "R01"
+    },
+    "R01-P35-218": {
+      "unit": "P35",
+      "location": "3.1.1  疾病情况",
+      "trigger": {
+        "text": "引起",
+        "start": 218,
+        "end": 220
+      },
+      "sentence": {
+        "text": "心丝虫主要寄生在心脏和肺动脉，引起肺动脉高压、血栓，严重的导致心脏衰竭、腹水等，幼虫会进入至肺部，引起肺部感染，动物往往由于心衰而亡。",
+        "start": 169,
+        "end": 236
+      },
+      "plan": "R01"
+    }
+  },
+  "rejected": []
+}

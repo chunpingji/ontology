@@ -1,0 +1,394 @@
+{
+  "units": 388,
+  "focused_units": 6,
+  "occurrences": 16,
+  "empty": [
+    "P35@258",
+    "T1R5C3@0",
+    "T1R9C3@19",
+    "P128@48",
+    "P128@112",
+    "P136@8"
+  ],
+  "requests": 17,
+  "retries": 0,
+  "seconds": 151.69,
+  "prompt_tokens": 11563,
+  "completion_tokens": 5545,
+  "reasoning_tokens": 5021,
+  "nodes": 26,
+  "edges": 45,
+  "events": 10,
+  "basis": {
+    "direct": 20,
+    "expanded": 25
+  },
+  "binding_status": {
+    "needs_review": 45
+  },
+  "rejected": [],
+  "examples": [
+    {
+      "subject": "吸虫",
+      "object": "食欲下降",
+      "id": "E12",
+      "basis": "expanded"
+    },
+    {
+      "subject": "吸虫",
+      "object": "精神差",
+      "id": "E18",
+      "basis": "expanded"
+    },
+    {
+      "subject": "吸虫",
+      "object": "营养不良",
+      "id": "E24",
+      "basis": "expanded"
+    },
+    {
+      "subject": "吸虫",
+      "object": "腹泻",
+      "id": "E30",
+      "basis": "expanded"
+    },
+    {
+      "subject": "蛔虫",
+      "object": "食欲下降",
+      "id": "E08",
+      "basis": "expanded"
+    },
+    {
+      "subject": "蛔虫",
+      "object": "精神差",
+      "id": "E14",
+      "basis": "expanded"
+    },
+    {
+      "subject": "蛔虫",
+      "object": "营养不良",
+      "id": "E20",
+      "basis": "expanded"
+    },
+    {
+      "subject": "蛔虫",
+      "object": "腹泻",
+      "id": "E26",
+      "basis": "expanded"
+    }
+  ],
+  "example_hits": 8,
+  "example_direct_hits": 0,
+  "baselines": {
+    "ontology": {
+      "total": 0,
+      "literal_matches": 0,
+      "mapped": 0,
+      "example_hits": 0
+    },
+    "open": {
+      "total": 43,
+      "literal_matches": 3,
+      "mapped": 0,
+      "example_hits": 0
+    }
+  },
+  "controls": {
+    "run-a": {
+      "units": 388,
+      "focused_units": 6,
+      "occurrences": 16,
+      "empty": [
+        "P35@258",
+        "T1R5C3@0",
+        "T1R9C3@19",
+        "P128@48",
+        "P128@112",
+        "P136@8"
+      ],
+      "requests": 17,
+      "retries": 0,
+      "seconds": 34.42,
+      "prompt_tokens": 11563,
+      "completion_tokens": 552,
+      "reasoning_tokens": 0,
+      "nodes": 26,
+      "edges": 45,
+      "events": 10,
+      "basis": {
+        "direct": 20,
+        "expanded": 25
+      },
+      "binding_status": {
+        "needs_review": 45
+      },
+      "rejected": [
+        {
+          "focus": "P33@192",
+          "subject": "体外寄生虫",
+          "object": "贫血",
+          "reason": "object_scope:not_in_source"
+        },
+        {
+          "focus": "P35@109",
+          "subject": "钩虫",
+          "object": "贫血",
+          "reason": "object_scope:not_in_source"
+        },
+        {
+          "focus": "P35@109",
+          "subject": "吸虫",
+          "object": "贫血",
+          "reason": "object_scope:not_in_source"
+        }
+      ],
+      "examples": [
+        {
+          "subject": "吸虫",
+          "object": "食欲下降",
+          "id": "E12",
+          "basis": "expanded"
+        },
+        {
+          "subject": "吸虫",
+          "object": "精神差",
+          "id": "E18",
+          "basis": "expanded"
+        },
+        {
+          "subject": "吸虫",
+          "object": "营养不良",
+          "id": "E24",
+          "basis": "expanded"
+        },
+        {
+          "subject": "吸虫",
+          "object": "腹泻",
+          "id": "E30",
+          "basis": "expanded"
+        },
+        {
+          "subject": "蛔虫",
+          "object": "食欲下降",
+          "id": "E08",
+          "basis": "expanded"
+        },
+        {
+          "subject": "蛔虫",
+          "object": "精神差",
+          "id": "E14",
+          "basis": "expanded"
+        },
+        {
+          "subject": "蛔虫",
+          "object": "营养不良",
+          "id": "E20",
+          "basis": "expanded"
+        },
+        {
+          "subject": "蛔虫",
+          "object": "腹泻",
+          "id": "E26",
+          "basis": "expanded"
+        }
+      ],
+      "example_hits": 8,
+      "example_direct_hits": 0,
+      "matched_primary_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25",
+        "E26",
+        "E27",
+        "E28",
+        "E29",
+        "E30",
+        "E31",
+        "E32",
+        "E33",
+        "E34",
+        "E35",
+        "E36",
+        "E37",
+        "E38",
+        "E39",
+        "E40",
+        "E41",
+        "E42",
+        "E43",
+        "E44",
+        "E45"
+      ]
+    },
+    "run-b": {
+      "units": 388,
+      "focused_units": 6,
+      "occurrences": 16,
+      "empty": [
+        "P35@218",
+        "P35@258",
+        "T1R5C3@0",
+        "T1R9C3@19",
+        "P128@48",
+        "P128@112",
+        "P136@8"
+      ],
+      "requests": 17,
+      "retries": 0,
+      "seconds": 33.84,
+      "prompt_tokens": 11563,
+      "completion_tokens": 512,
+      "reasoning_tokens": 0,
+      "nodes": 24,
+      "edges": 44,
+      "events": 9,
+      "basis": {
+        "direct": 19,
+        "expanded": 25
+      },
+      "binding_status": {
+        "needs_review": 44
+      },
+      "rejected": [
+        {
+          "focus": "P33@192",
+          "subject": "体外寄生虫",
+          "object": "贫血",
+          "reason": "object_scope:not_in_source"
+        },
+        {
+          "focus": "P35@109",
+          "subject": "钩虫",
+          "object": "贫血",
+          "reason": "object_scope:not_in_source"
+        },
+        {
+          "focus": "P35@109",
+          "subject": "吸虫",
+          "object": "贫血",
+          "reason": "object_scope:not_in_source"
+        }
+      ],
+      "examples": [
+        {
+          "subject": "吸虫",
+          "object": "食欲下降",
+          "id": "E12",
+          "basis": "expanded"
+        },
+        {
+          "subject": "吸虫",
+          "object": "精神差",
+          "id": "E18",
+          "basis": "expanded"
+        },
+        {
+          "subject": "吸虫",
+          "object": "营养不良",
+          "id": "E24",
+          "basis": "expanded"
+        },
+        {
+          "subject": "吸虫",
+          "object": "腹泻",
+          "id": "E30",
+          "basis": "expanded"
+        },
+        {
+          "subject": "蛔虫",
+          "object": "食欲下降",
+          "id": "E08",
+          "basis": "expanded"
+        },
+        {
+          "subject": "蛔虫",
+          "object": "精神差",
+          "id": "E14",
+          "basis": "expanded"
+        },
+        {
+          "subject": "蛔虫",
+          "object": "营养不良",
+          "id": "E20",
+          "basis": "expanded"
+        },
+        {
+          "subject": "蛔虫",
+          "object": "腹泻",
+          "id": "E26",
+          "basis": "expanded"
+        }
+      ],
+      "example_hits": 8,
+      "example_direct_hits": 0,
+      "matched_primary_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E24",
+        "E25",
+        "E26",
+        "E27",
+        "E28",
+        "E29",
+        "E30",
+        "E31",
+        "E32",
+        "E33",
+        "E34",
+        "E35",
+        "E36",
+        "E37",
+        "E38",
+        "E39",
+        "E40",
+        "E41",
+        "E42",
+        "E43",
+        "E44"
+      ]
+    }
+  }
+}

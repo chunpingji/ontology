@@ -1,0 +1,26 @@
+{
+  "relations": [
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "心丝虫",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "心脏衰竭",
+      "stance": "陈述",
+      "qualifiers": [
+        "严重的"
+      ]
+    },
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "心丝虫",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "腹水",
+      "stance": "陈述",
+      "qualifiers": [
+        "严重的"
+      ]
+    }
+  ]
+}

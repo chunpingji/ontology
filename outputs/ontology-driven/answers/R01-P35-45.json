@@ -1,0 +1,59 @@
+{
+  "relations": [
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "肠道寄生虫",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "食欲下降",
+      "stance": "陈述",
+      "qualifiers": [
+        "主要"
+      ]
+    },
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "肠道寄生虫",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "精神差",
+      "stance": "陈述",
+      "qualifiers": [
+        "主要"
+      ]
+    },
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "肠道寄生虫",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "营养不良",
+      "stance": "陈述",
+      "qualifiers": [
+        "主要"
+      ]
+    },
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "肠道寄生虫",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "腹泻",
+      "stance": "陈述",
+      "qualifiers": [
+        "主要"
+      ]
+    },
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "肠道寄生虫",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "便血",
+      "stance": "陈述",
+      "qualifiers": [
+        "主要"
+      ]
+    }
+  ]
+}

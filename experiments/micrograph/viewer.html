@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>病原与病理状态 · 文档实例图谱</title>
+<style>
+:root{--ink:#112f3d;--muted:#526d78;--line:#dde6e8;--teal:#00695e;--blue:#24589b;--gold:#945408;--paper:#f3f7f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main,header>div{width:min(1270px,94%);margin:auto}
+header{background:#103544;color:#fff}
+header>div,.row,nav,.legend,.name,.top,.foot{display:flex;align-items:center;gap:12px}
+header>div{min-height:54px;justify-content:space-between;font-size:13px}
+header svg{color:#89dfcb}
+header small{color:#bce9e2;font-size:13px}
+h1,h2,p{margin:0}
+h1{letter-spacing:.02em;font-size:30px;line-height:1.35;margin-bottom:6px}
+h2{font-size:17px}
+.top{justify-content:space-between;margin:26px 0 21px}
+.sub,.legend,footer{color:var(--muted);font-size:13px}
+.stats{display:flex;gap:30px}
+.stats b{display:block;font-size:28px;line-height:1.25;font-weight:650;font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:13px}
+.stats div+div{border-left:1px solid #d0dee0;padding-left:28px}
+.card{border-radius:15px;background:#fff;border:1px solid var(--line);min-width:0;box-shadow:0 4px 10px #16333d03}
+nav{gap:5px;flex-wrap:wrap}
+button,a,input{font:inherit}
+button,a{cursor:pointer;color:var(--teal);border:none;background:none;font-weight:600;text-decoration:none}
+button{padding:8px 14px;border-radius:8px}
+button:hover,a:hover{background:#edf6f4}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #48ad9f;outline-offset:2px}
+nav button{color:var(--muted)}
+nav button[aria-pressed=true]{color:white;background:var(--teal)}
+nav button span{opacity:.85;font-size:12px;margin-left:7px}
+.content{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(350px,1fr);gap:16px;align-items:start}
+.panel{padding:17px 21px 14px}
+.panel nav,.title{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.title,.foot,.controls{justify-content:space-between}
+.legend{gap:16px;flex-wrap:wrap}
+.key{display:inline-block;width:23px;margin-right:6px;vertical-align:middle;border-bottom:2px solid #218179}
+.key.dash{border-bottom:2px dashed #b16c1f}
+.foot{flex-wrap:wrap;gap:6px 12px;border-top:1px solid var(--line);padding-top:13px}
+#network{width:100%;display:block}
+#network g[role=button]{cursor:pointer}
+#network text{font-weight:600;user-select:none}
+#network g[role=button]:hover rect{stroke-width:2}
+#network .edge:hover path:first-child{stroke-width:3.3;opacity:1}
+aside{padding:20px 22px;position:sticky;top:12px}
+.tag{display:inline-block;color:var(--teal);background:#e5f5f1;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.tag.expanded{background:#fff1da;color:var(--gold)}
+.meta,dt{font-size:12px;color:var(--muted)}
+.name{gap:9px;flex-wrap:wrap;font-size:18px;font-weight:650;line-height:1.4;margin:16px 0 4px}
+.name small{font-size:12px;font-weight:500;color:var(--muted)}
+.name strong{color:var(--teal)}
+.name b{color:var(--blue)}
+blockquote{margin:6px 0 13px;padding:10px 12px;background:#f4f8fa;border-radius:6px;line-height:1.9}
+mark{font-weight:650;padding:1px 2px;border-radius:3px;color:#005449;background:#c7eee3}
+mark.o{background:#d5e6ff;color:#153e84}
+mark.p{background:#ffe5b5;color:#734311}
+.note{margin:13px 0 15px;color:#765122;border-left:3px solid #dfb168;padding-left:10px;line-height:1.7;font-size:13px}
+.excerpt{margin-top:14px}
+dl{display:grid;grid-template-columns:72px 1fr;align-items:baseline;gap:6px 7px;line-height:1.6;margin:15px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+dd{margin:0;font-size:13px}
+dl button{padding:0 5px;font-size:13px}
+.list{padding:17px 21px 12px;margin-top:16px}
+.controls{flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.controls .row{flex-wrap:wrap}
+input{width:200px;border:1px solid #cfdbde;background:#fbfdfd;border-radius:7px;padding:7px 12px;color:var(--ink)}
+.scroll{overflow:auto;max-height:424px}
+table{border-spacing:0;border-collapse:separate;width:100%;text-align:left;white-space:nowrap}
+th,td{padding:10px 14px;border-bottom:1px solid #eaf0f1}
+th{font-size:12px;background:#eef4f5;color:var(--muted);position:sticky;top:0}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.pick{background:#eaf6f3}
+td button{padding:0;white-space:nowrap}
+td:last-child{white-space:normal;min-width:165px;color:var(--muted);font-size:13px}
+footer{padding:20px 0 30px;line-height:1.8}
+@media(max-width:1000px){.content{grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr)}.stats{gap:15px}.stats div+div{padding-left:15px}.panel{padding:15px}nav button{padding:7px 9px}aside{padding:16px}}
+@media(max-width:800px){.content{grid-template-columns:1fr}.top{display:block;margin:20px 0 16px}.stats{margin-top:14px;gap:22px}.stats div+div{padding-left:20px}.stats b{font-size:23px}aside{position:static}h1{font-size:25px}.panel,.list{padding:12px}.controls .row{width:100%;justify-content:space-between}header .row{gap:6px}header small,header>div{font-size:12px}.legend{font-size:12px}nav{gap:4px}nav button{font-size:13px;padding:7px 8px}.foot{font-size:12px}nav button span{margin-left:3px}input{width:170px}td,th{padding:9px 10px}}
+@media(max-width:475px){nav{display:grid;grid-template-columns:1fr 1fr}.stats{justify-content:space-between;gap:5px}.stats div+div{padding-left:14px}header small{font-size:11px}.sub{font-size:12px}.bread{display:none}}
+</style>
+</head>
+<body>
+<header><div><div class="row"><svg width="26" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12L20 5M6 12l14 7"/><g fill="#103544"><circle cx="5" cy="12" r="4"/><circle cx="21" cy="5" r="4"/><circle cx="21" cy="19" r="4"/></g></svg><strong>文档实例图谱</strong><span class="bread"> /　兽药研发与注册</span></div><small id="model"></small></div></header>
+<main>
+<div class="top"><div><h1>病原与病理状态</h1><p class="sub" id="source"></p></div><div class="stats" id="stats"></div></div>
+<div class="content">
+<section class="card panel" aria-label="实例关系图">
+<nav id="tabs" aria-label="证据范围"></nav>
+<svg id="network" role="group" aria-label="从病原到病理状态的有向关系"></svg>
+<div class="foot"><div class="legend"><span><i class="key"></i>原文直述</span><span><i class="key dash"></i>成员展开</span></div><span class="sub">选择节点或连线，查看原文依据</span></div>
+</section>
+<aside class="card" aria-live="polite" id="detail"></aside>
+</div>
+<section class="card list" id="rows">
+<div class="controls row"><h2>关系明细　<span class="sub" id="count"></span></h2><div class="row"><input type="search" id="filter" placeholder="在明细中搜索实体或段落" aria-label="在明细中搜索实体或段落"><a href="triples.csv" download>下载全部 CSV ↓</a></div></div>
+<div class="scroll"><table><thead><tr><th>编号</th><th>病原 / 感染对象</th><th>规范谓词</th><th>疾病 / 病理概念</th><th>证据类型</th><th>段落</th><th>原文限定语</th></tr></thead><tbody id="body"></tbody></table></div>
+</section>
+<footer id="foot"></footer>
+</main>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {graph:g,audit:a}=JSON.parse($("data").textContent);
+const esc=value=>String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const nodes=Object.fromEntries(g.nodes.map(n=>[n.id,n])), edges=Object.fromEntries(g.edges.map(e=>[e.id,e]));
+const samples=a.examples.map(ex=>edges[ex.id]).filter(Boolean);
+const views=[
+  ["示例",samples],["原文直述",g.edges.filter(e=>e.basis==="direct")],
+  ["成员展开",g.edges.filter(e=>e.basis==="expanded")],["全部",g.edges]
+];
+const captions={direct:"原文直述",expanded:"成员展开"};
+const pc=g.ontology.predicate, effort=g.generation.reasoning_effort;
+const label=e=>'<span class="tag '+e.basis+'">'+captions[e.basis]+'</span>';
+const qualifiers=ev=>ev.qualifiers.map(q=>esc(q.text)).join(" · ")||"—";
+let mode=samples.length?0:3, chosen=views[mode][1][0];
+$("model").textContent="Qwen4 · "+(effort?"Thinking "+effort:"Thinking 关闭");
+$("source").textContent=g.document.name+"　·　本体 v"+g.ontology.ontology_version+"　·　类修订 "+g.ontology.class_revision;
+const metrics=[[new Set(g.edges.map(e=>e.source)).size,"病原节点"],[new Set(g.edges.map(e=>e.target)).size,"病理节点"],[g.edges.length,"候选关系"],[a.example_hits+" / "+a.examples.length,"示例命中"]];
+$("stats").innerHTML=metrics.map(([n,k])=>'<div><b>'+n+'</b><span>'+k+'</span></div>').join("");
+$("foot").textContent="已扫描 "+a.units+" 个文档单元，在 "+a.occurrences+" 处匹配已发布表达。共调用模型 "+a.requests+" 次，耗时 "+a.seconds+" 秒。所有关系均为文档候选，尚未写入工作台或发布为本体知识。";
+function mark(piece,spans){
+  let p=piece.start,s="";
+  for(const [m,style] of spans.sort((a,b)=>a[0].start-b[0].start)){
+    s+=esc(piece.text.slice(p-piece.start,m.start-piece.start))+'<mark class="'+style+'">'+esc(m.text)+'</mark>';
+    p=m.end;
+  }
+  return s+esc(piece.text.slice(p-piece.start));
+}
+function detail(){
+  const e=chosen,ev=g.evidence[e.evidence],parent=edges[e.derived_from];
+  const sub=nodes[e.source],obj=nodes[e.target];
+  let note="",extra="";
+  if(parent){
+    extra='<div class="excerpt"><span class="meta">前句列举的病原</span><blockquote>'+mark(ev.previous,[[e.subject_span,"s"]])+'</blockquote></div>';
+    note='<p class="note">原文用“'+esc(parent.subject)+'”统称描述症状。将这条关系展开到“'+esc(e.subject)+'”需要复核，原文没有逐个病原作出断言。</p>';
+  }
+  const proof=mark(ev.clause,[[parent?parent.subject_span:e.subject_span,"s"],[ev.trigger,"p"],[e.object_span,"o"]]);
+  const binding=n=>esc(n.name)+(n.active_type_id===n.class_id?"已匹配":"待核");
+  const status=e.mapping_status==="mapped"?"类型匹配":"类型待核";
+  $("detail").innerHTML='<div class="row title"><h2>原文依据</h2><div class="row"><span class="meta">'+e.id+'</span>'+label(e)+'</div></div>'+
+    '<div class="name"><strong>'+esc(e.subject)+'</strong><small>— '+esc(pc.name)+' →</small><b>'+esc(e.object)+'</b></div>'+
+    '<p class="sub">'+esc(ev.location)+'　·　'+esc(ev.unit)+'</p>'+extra+
+    '<div class="excerpt"><span class="meta">因果表述</span><blockquote>'+proof+'</blockquote></div>'+note+
+    '<dl><dt>原文限定</dt><dd>'+qualifiers(ev)+'</dd>'+
+    (parent?'<dt>来源关系</dt><dd><button id="origin">'+parent.id+' · '+esc(parent.subject)+' → '+esc(parent.object)+' ↗</button></dd>':'')+
+    '<dt>工作台</dt><dd>'+status+' · 事实待审核</dd><dt>生效类型</dt><dd>'+binding(sub)+'　'+binding(obj)+'</dd>'+
+    '<dt>原文位置</dt><dd>'+ev.unit+' · '+esc(ev.trigger.text)+' ['+ev.trigger.start+', '+ev.trigger.end+')</dd></dl>';
+  if(parent)$("origin").onclick=()=>change(1,parent);
+}
+function draw(){
+  const svg=$("network"), current=views[mode][1];
+  const w=Math.max(280,svg.clientWidth), small=w<500, nw=small?Math.min(114,w*.33):Math.min(165,w*.267);
+  const pad=small?3:14;
+  const members=k=>[...new Set(current.map(e=>e[k]))];
+  const ss=members("source"),tt=members("target"),length=Math.max(ss.length,tt.length);
+  const step=small?47:51, height=Math.max(small?286:354,step*length+64);
+  const left=pad+nw, right=w-pad-nw;
+  const y=(idx,n)=>48+(height-60)*(idx+.5)/n;
+  svg.setAttribute("viewBox","0 0 "+w+" "+height);
+  svg.setAttribute("height",height);
+  let s='<defs>';
+  for(const [k,color] of [["direct","#167c74"],["expanded","#ac6620"]]){
+    s+='<marker id="'+k+'" markerWidth="7" markerHeight="8" refX="6.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 4L0 8Z" fill="'+color+'"/></marker>';
+  }
+  s+='</defs>';
+  const heading=(x,t,c)=>'<text x="'+x+'" y="30" text-anchor="middle" fill="'+c+'" font-size="'+(small?11:13)+'">'+esc(t)+'</text>';
+  s+=heading(pad+nw/2,g.ontology.subject.name,"#00695e")+heading(w/2,pc.name+" →","#516e77")+heading(w-pad-nw/2,g.ontology.object.name,"#24589b");
+  for(const e of [...current].sort((a,b)=>Number(a===chosen)-Number(b===chosen))){
+    const a=y(ss.indexOf(e.source),ss.length),b=y(tt.indexOf(e.target),tt.length),mid=w/2;
+    const d="M"+left+" "+a+" C"+mid+" "+a+" "+mid+" "+b+" "+(right-2)+" "+b;
+    const on=e===chosen,near=e.source===chosen.source||e.target===chosen.target,ex=e.basis==="expanded";
+    const title=esc(e.subject+" → "+e.object+" · "+captions[e.basis]);
+    s+='<g data-edge="'+e.id+'" class="edge" role="button" aria-label="'+title+'"><title>'+title+'</title><path d="'+d+'" fill="none" stroke="'+(ex?"#ac6620":"#167c74")+'" stroke-width="'+(on?3:1.6)+'" opacity="'+(on?1:near?.6:.27)+'" '+(ex?'stroke-dasharray="6 4" ':'')+' marker-end="url(#'+e.basis+')"/><path d="'+d+'" stroke="transparent" stroke-width="11" fill="none"/></g>';
+  }
+  function box(id,x,cy,side){
+    const on=chosen[side]===id,subject=side==="source";
+    const color=subject?"#00695e":"#24589b",fill=on?color:subject?"#e9f7f3":"#eef4fd";
+    const name=esc(nodes[id].name),ht=small?34:38;
+    return '<g tabindex="0" role="button" aria-pressed="'+on+'" data-'+side+'="'+id+'" aria-label="'+name+'" transform="translate('+x+' '+cy+')">'+
+      '<rect width="'+nw+'" height="'+ht+'" y="'+(-ht/2)+'" rx="9" fill="'+fill+'" stroke="'+(on?color:subject?"#acdad0":"#bacfec")+'"/>'+
+      '<text x="'+(nw/2)+'" text-anchor="middle" y="5" fill="'+(on?"white":color)+'" font-size="'+(small?12:15)+'">'+name+'</text></g>';
+  }
+  ss.forEach((k,i)=>s+=box(k,pad,y(i,ss.length),"source"));
+  tt.forEach((k,i)=>s+=box(k,right,y(i,tt.length),"target"));
+  svg.innerHTML=s;
+}
+function table(){
+  const items=views[mode][1],query=$("filter").value.trim().toLowerCase();
+  const rows=items.filter(e=>[e.id,e.subject,e.object,g.evidence[e.evidence].unit].join(" ").toLowerCase().includes(query));
+  $("count").textContent=rows.length+" / "+items.length+" 条";
+  $("body").innerHTML=rows.map(e=>{
+    const ev=g.evidence[e.evidence];
+    return '<tr data-edge="'+e.id+'" class="'+(e===chosen?"pick":"")+'"><td><button aria-label="查看 '+esc(e.subject+" "+e.object)+'">'+e.id+'</button></td><td>'+esc(e.subject)+'</td><td>'+esc(e.predicate)+'</td><td>'+esc(e.object)+'</td><td>'+label(e)+'</td><td>'+esc(ev.unit)+'</td><td>'+qualifiers(ev)+'</td></tr>';
+  }).join("")||'<tr><td colspan="7">此范围内没有匹配的关系。</td></tr>';
+}
+function change(next,e){
+  if(mode!==next)$("filter").value="";
+  mode=next; chosen=e||views[next][1][0];
+  $("tabs").innerHTML=views.map(([name,set],i)=>'<button data-mode="'+i+'" aria-pressed="'+(i===mode)+'" '+(set.length?"":"disabled")+'>'+name+'<span>'+set.length+'</span></button>').join("");
+  draw();detail();table();
+}
+function choose(t){
+  const current=views[mode][1];
+  if(t.dataset.edge)return edges[t.dataset.edge];
+  for(const k of ["source","target"]){
+    const other=k==="source"?"target":"source",id=t.dataset[k];
+    if(id)return current.find(e=>e[k]===id&&e[other]===chosen[other])||current.find(e=>e[k]===id);
+  }
+}
+$("network").onclick=ev=>{
+  const t=ev.target.closest("g[role=button]");
+  if(t)change(mode,choose(t));
+};
+$("network").onkeydown=ev=>{
+  if(ev.key==="Enter"||ev.key===" "){
+    ev.preventDefault();const t=ev.target;
+    const k=t.dataset.source?"source":"target",id=t.dataset[k];
+    if(id){change(mode,choose(t));$("network").querySelector("[data-"+k+"="+id+"]").focus()}
+  }
+};
+$("tabs").onclick=ev=>{
+  const btn=ev.target.closest("button");
+  if(btn){const i=Number(btn.dataset.mode);change(i,views[i][1].includes(chosen)?chosen:null);}
+};
+$("body").onclick=ev=>{
+  const tr=ev.target.closest("tr[data-edge]");
+  if(tr){change(mode,choose(tr));$("detail").scrollIntoView({block:"nearest"});}
+};
+$("filter").oninput=table;
+window.addEventListener("resize",draw);
+change(mode);
+</script>
+</body>
+</html>

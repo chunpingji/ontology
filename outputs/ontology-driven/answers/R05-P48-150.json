@@ -1,0 +1,15 @@
+{
+  "relations": [
+    {
+      "subject_type": "",
+      "subject": "新复方制剂",
+      "predicate": "用于治疗",
+      "object_type": "疾病/病理概念",
+      "object": "寄生虫感染",
+      "stance": "计划",
+      "qualifiers": [
+        "猫体内外"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "relations": [
+    {
+      "subject_type": "产品名称",
+      "subject": "澄湾素",
+      "predicate": "采用给药途径",
+      "object_type": "给药术语",
+      "object": "口服",
+      "stance": "陈述",
+      "qualifiers": []
+    }
+  ]
+}

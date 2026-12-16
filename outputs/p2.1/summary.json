@@ -1,0 +1,387 @@
+{
+  "date": "2026-12-13",
+  "domain": "vet",
+  "graph_sha256": "d373bfa052c603090224fb9ed8afae7bf794a581b8d708c08dc290e15c799003",
+  "unchanged_tables": [
+    "task_docs",
+    "tasks",
+    "ontology_changes",
+    "predicate_feedback",
+    "versions",
+    "semantic_types",
+    "drafts",
+    "libraries",
+    "corpus_versions",
+    "type_events"
+  ],
+  "review_records": {
+    "fact_reviews": 0,
+    "fact_annotations": 0,
+    "fact_imports": 0,
+    "predicate_feedback": 0
+  },
+  "ontology_pending": 27,
+  "p1_preview": [
+    {
+      "version": "p1.3.1",
+      "batch": "2d7c82e96d0120ba17abab448ed75d7c5deee80a132b6586f97c27498cea3c69",
+      "rows": 18,
+      "imported": false
+    }
+  ],
+  "scopes": {
+    "domain": {
+      "filter": "",
+      "groups": 59,
+      "rows": 305,
+      "distinct": 191,
+      "positions": 49,
+      "documents": 1,
+      "families": 1,
+      "tasks": 6,
+      "support_positions": 0,
+      "support_documents": 0,
+      "support_families": 0,
+      "counter_positions": 0,
+      "counter_documents": 0,
+      "counter_families": 0,
+      "classifications": {
+        "unreviewed": 191
+      },
+      "statuses": {
+        "unreviewed": 305
+      },
+      "methods": {
+        "rule": 36,
+        "open_ie": 81,
+        "legacy": 106,
+        "table": 50,
+        "diagnostic": 32
+      },
+      "mappings": {
+        "unmapped": 305
+      },
+      "contexts": {
+        "肯定 · 陈述": 58,
+        "否定 · 陈述": 3,
+        "肯定 · 计划": 3,
+        "肯定 · 表格陈述": 116,
+        "否定 · 观察": 5,
+        "肯定 · 测量": 4,
+        "肯定 · 条件": 2
+      }
+    },
+    "assertions": {
+      "filter": "source=graph",
+      "groups": 51,
+      "rows": 273,
+      "distinct": 174,
+      "positions": 33,
+      "documents": 1,
+      "families": 1,
+      "tasks": 6,
+      "support_positions": 0,
+      "support_documents": 0,
+      "support_families": 0,
+      "counter_positions": 0,
+      "counter_documents": 0,
+      "counter_families": 0,
+      "classifications": {
+        "unreviewed": 174
+      },
+      "statuses": {
+        "unreviewed": 273
+      },
+      "methods": {
+        "rule": 36,
+        "open_ie": 81,
+        "legacy": 106,
+        "table": 50
+      },
+      "mappings": {
+        "unmapped": 273
+      },
+      "contexts": {
+        "肯定 · 陈述": 54,
+        "否定 · 陈述": 1,
+        "肯定 · 计划": 3,
+        "肯定 · 表格陈述": 116
+      }
+    },
+    "diagnostics": {
+      "filter": "source=pending",
+      "groups": 9,
+      "rows": 32,
+      "distinct": 17,
+      "positions": 16,
+      "documents": 1,
+      "families": 1,
+      "tasks": 2,
+      "support_positions": 0,
+      "support_documents": 0,
+      "support_families": 0,
+      "counter_positions": 0,
+      "counter_documents": 0,
+      "counter_families": 0,
+      "classifications": {
+        "unreviewed": 17
+      },
+      "statuses": {
+        "unreviewed": 32
+      },
+      "methods": {
+        "diagnostic": 32
+      },
+      "mappings": {
+        "unmapped": 32
+      },
+      "contexts": {
+        "肯定 · 陈述": 4,
+        "否定 · 观察": 5,
+        "肯定 · 测量": 4,
+        "肯定 · 条件": 2,
+        "否定 · 陈述": 2
+      }
+    },
+    "open": {
+      "filter": "method=open_ie",
+      "groups": 23,
+      "rows": 81,
+      "distinct": 38,
+      "positions": 24,
+      "documents": 1,
+      "families": 1,
+      "tasks": 3,
+      "support_positions": 0,
+      "support_documents": 0,
+      "support_families": 0,
+      "counter_positions": 0,
+      "counter_documents": 0,
+      "counter_families": 0,
+      "classifications": {
+        "unreviewed": 38
+      },
+      "statuses": {
+        "unreviewed": 81
+      },
+      "methods": {
+        "open_ie": 81
+      },
+      "mappings": {
+        "unmapped": 81
+      },
+      "contexts": {
+        "肯定 · 陈述": 35,
+        "否定 · 陈述": 1,
+        "肯定 · 计划": 2
+      }
+    },
+    "T-028": {
+      "filter": "task=T-028",
+      "groups": 40,
+      "rows": 92,
+      "distinct": 92,
+      "positions": 49,
+      "documents": 1,
+      "families": 1,
+      "tasks": 1,
+      "support_positions": 0,
+      "support_documents": 0,
+      "support_families": 0,
+      "counter_positions": 0,
+      "counter_documents": 0,
+      "counter_families": 0,
+      "classifications": {
+        "unreviewed": 92
+      },
+      "statuses": {
+        "unreviewed": 92
+      },
+      "methods": {
+        "rule": 12,
+        "open_ie": 38,
+        "table": 25,
+        "diagnostic": 17
+      },
+      "mappings": {
+        "unmapped": 92
+      },
+      "contexts": {
+        "肯定 · 陈述": 50,
+        "否定 · 陈述": 3,
+        "肯定 · 计划": 3,
+        "肯定 · 表格陈述": 25,
+        "否定 · 观察": 5,
+        "肯定 · 测量": 4,
+        "肯定 · 条件": 2
+      }
+    },
+    "T-028 graph": {
+      "filter": "task=T-028&source=graph",
+      "groups": 32,
+      "rows": 75,
+      "distinct": 75,
+      "positions": 33,
+      "documents": 1,
+      "families": 1,
+      "tasks": 1,
+      "support_positions": 0,
+      "support_documents": 0,
+      "support_families": 0,
+      "counter_positions": 0,
+      "counter_documents": 0,
+      "counter_families": 0,
+      "classifications": {
+        "unreviewed": 75
+      },
+      "statuses": {
+        "unreviewed": 75
+      },
+      "methods": {
+        "rule": 12,
+        "open_ie": 38,
+        "table": 25
+      },
+      "mappings": {
+        "unmapped": 75
+      },
+      "contexts": {
+        "肯定 · 陈述": 46,
+        "否定 · 陈述": 1,
+        "肯定 · 计划": 3,
+        "肯定 · 表格陈述": 25
+      }
+    },
+    "T-028 pending": {
+      "filter": "task=T-028&source=pending",
+      "groups": 9,
+      "rows": 17,
+      "distinct": 17,
+      "positions": 16,
+      "documents": 1,
+      "families": 1,
+      "tasks": 1,
+      "support_positions": 0,
+      "support_documents": 0,
+      "support_families": 0,
+      "counter_positions": 0,
+      "counter_documents": 0,
+      "counter_families": 0,
+      "classifications": {
+        "unreviewed": 17
+      },
+      "statuses": {
+        "unreviewed": 17
+      },
+      "methods": {
+        "diagnostic": 17
+      },
+      "mappings": {
+        "unmapped": 17
+      },
+      "contexts": {
+        "肯定 · 陈述": 4,
+        "否定 · 观察": 5,
+        "肯定 · 测量": 4,
+        "肯定 · 条件": 2,
+        "否定 · 陈述": 2
+      }
+    },
+    "T-028 open": {
+      "filter": "task=T-028&method=open_ie",
+      "groups": 23,
+      "rows": 38,
+      "distinct": 38,
+      "positions": 24,
+      "documents": 1,
+      "families": 1,
+      "tasks": 1,
+      "support_positions": 0,
+      "support_documents": 0,
+      "support_families": 0,
+      "counter_positions": 0,
+      "counter_documents": 0,
+      "counter_families": 0,
+      "classifications": {
+        "unreviewed": 38
+      },
+      "statuses": {
+        "unreviewed": 38
+      },
+      "methods": {
+        "open_ie": 38
+      },
+      "mappings": {
+        "unmapped": 38
+      },
+      "contexts": {
+        "肯定 · 陈述": 35,
+        "否定 · 陈述": 1,
+        "肯定 · 计划": 2
+      }
+    },
+    "T-028 coordinated": {
+      "filter": "task=T-028&method=open_ie&q=主要病原包括",
+      "groups": 1,
+      "rows": 5,
+      "distinct": 5,
+      "positions": 1,
+      "documents": 1,
+      "families": 1,
+      "tasks": 1,
+      "support_positions": 0,
+      "support_documents": 0,
+      "support_families": 0,
+      "counter_positions": 0,
+      "counter_documents": 0,
+      "counter_families": 0,
+      "classifications": {
+        "unreviewed": 5
+      },
+      "statuses": {
+        "unreviewed": 5
+      },
+      "methods": {
+        "open_ie": 5
+      },
+      "mappings": {
+        "unmapped": 5
+      },
+      "contexts": {
+        "肯定 · 陈述": 5
+      }
+    },
+    "T-024": {
+      "filter": "task=T-024",
+      "groups": 19,
+      "rows": 93,
+      "distinct": 93,
+      "positions": 0,
+      "documents": 1,
+      "families": 1,
+      "tasks": 1,
+      "support_positions": 0,
+      "support_documents": 0,
+      "support_families": 0,
+      "counter_positions": 0,
+      "counter_documents": 0,
+      "counter_families": 0,
+      "classifications": {
+        "unreviewed": 93
+      },
+      "statuses": {
+        "unreviewed": 93
+      },
+      "methods": {
+        "legacy": 93
+      },
+      "mappings": {
+        "unmapped": 93
+      },
+      "contexts": {
+        "肯定 · 陈述": 2,
+        "肯定 · 表格陈述": 91
+      }
+    }
+  }
+}

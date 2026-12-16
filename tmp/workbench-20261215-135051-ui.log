@@ -1,0 +1,16 @@
+
+> lexicon-workbench@1.0.0 dev
+> next dev --hostname 127.0.0.1 --port 3010
+
+▲ Next.js 16.5.1 (Turbopack)
+- Local:         http://127.0.0.1:3010
+- Network:       http://127.0.0.1:3010
+✓ Ready in 7.3s
+✓ Running next.config.mjs took 139ms
+- Experiments (use with caution):
+  · proxyClientMaxBodySize: "130mb"
+  · proxyTimeout: 375000
+
+○ Compiling / ...
+ GET / 200 in 991ms (next.js: 823ms, application-code: 167ms)
+ GET / 200 in 72ms (next.js: 10ms, application-code: 62ms)

@@ -1,0 +1,263 @@
+{
+  "as_of": "2026-12-13T15:11:24+08:00",
+  "method": "仅对 T-028 现有关系的内存副本执行谓词映射。待审配置只作模拟，未发布、重新抽取或裁决。",
+  "profiles": {
+    "vet": {
+      "active_classes": 18,
+      "active_classes_with_parent": 0,
+      "class_revision": 108,
+      "published_catalog_version": 0,
+      "published_predicates": 0,
+      "changes": {
+        "pending/binding": 18,
+        "pending/predicate": 9
+      },
+      "feedback": 0
+    },
+    "qc": {
+      "active_classes": 0,
+      "active_classes_with_parent": 0,
+      "class_revision": 1,
+      "published_catalog_version": 0,
+      "published_predicates": 0,
+      "changes": {},
+      "feedback": 0
+    }
+  },
+  "completed_graph_tasks": [
+    {
+      "id": "T-028",
+      "lib": "research",
+      "versions": [
+        "CV-972221137311439a"
+      ],
+      "digests": [
+        "6224709f3556d047e99274e42bba9a195ab31c34ca1cca56976271d72f6a84a4"
+      ]
+    },
+    {
+      "id": "T-027",
+      "lib": "research",
+      "versions": [
+        "CV-972221137311439a"
+      ],
+      "digests": [
+        "6224709f3556d047e99274e42bba9a195ab31c34ca1cca56976271d72f6a84a4"
+      ]
+    },
+    {
+      "id": "T-026",
+      "lib": "research",
+      "versions": [
+        "CV-972221137311439a"
+      ],
+      "digests": [
+        "6224709f3556d047e99274e42bba9a195ab31c34ca1cca56976271d72f6a84a4"
+      ]
+    },
+    {
+      "id": "T-025",
+      "lib": "research",
+      "versions": [
+        "CV-972221137311439a"
+      ],
+      "digests": [
+        "6224709f3556d047e99274e42bba9a195ab31c34ca1cca56976271d72f6a84a4"
+      ]
+    },
+    {
+      "id": "T-024",
+      "lib": "research",
+      "versions": [
+        "CV-972221137311439a"
+      ],
+      "digests": [
+        "6224709f3556d047e99274e42bba9a195ab31c34ca1cca56976271d72f6a84a4"
+      ]
+    },
+    {
+      "id": "T-022",
+      "lib": "research",
+      "versions": [
+        "CV-972221137311439a"
+      ],
+      "digests": [
+        "6224709f3556d047e99274e42bba9a195ab31c34ca1cca56976271d72f6a84a4"
+      ]
+    }
+  ],
+  "distinct_digests": 1,
+  "focus": {
+    "task": "T-028",
+    "library": "research",
+    "version": "v1.2.2",
+    "sha256": "d373bfa052c603090224fb9ed8afae7bf794a581b8d708c08dc290e15c799003",
+    "method": "hybrid",
+    "published_bindings": 0,
+    "proposed_bindings_by_kind": {
+      "instance": 1,
+      "class": 17
+    },
+    "type_status": {
+      "pending": 9,
+      "active": 18,
+      "rejected": 1
+    },
+    "proposed_predicates_by_constrained_endpoints": {
+      "1": 4,
+      "2": 5
+    },
+    "relations": 75,
+    "relation_source": {
+      "text": 50,
+      "header": 18,
+      "structure": 7
+    },
+    "raw_predicate_present": 68,
+    "diagnostics": {
+      "accepted": 75,
+      "excluded": 337,
+      "pending": 17
+    }
+  },
+  "all_text": {
+    "profile": {
+      "relations": 50,
+      "expressions": 27,
+      "predicate_positions": 29,
+      "nodes": 67,
+      "concept_on_node": 41,
+      "node_type_status": {
+        "none": 30,
+        "pending": 37
+      },
+      "assertions": {
+        "肯定/陈述": 46,
+        "否定/陈述": 1,
+        "肯定/计划": 3
+      }
+    },
+    "current": {
+      "mapped": 0,
+      "needs_review": 0,
+      "unmapped": 50,
+      "mapped_positions": 0,
+      "mapped_predicates": {},
+      "review_reasons": {},
+      "unmapped_expressions": 27,
+      "active_class_endpoints_per_relation": {
+        "0": 50
+      }
+    },
+    "pending_predicates": {
+      "mapped": 0,
+      "needs_review": 16,
+      "unmapped": 34,
+      "mapped_positions": 0,
+      "mapped_predicates": {},
+      "review_reasons": {
+        "实体类型缺失或不符合约束": 16
+      },
+      "unmapped_expressions": 22,
+      "active_class_endpoints_per_relation": {
+        "0": 50
+      }
+    },
+    "pending_predicates_and_bindings": {
+      "mapped": 10,
+      "needs_review": 6,
+      "unmapped": 34,
+      "mapped_positions": 4,
+      "mapped_predicates": {
+        "病原包括": 5,
+        "寄生于": 2,
+        "引起病理状态": 2,
+        "用于治疗": 1
+      },
+      "review_reasons": {
+        "实体类型缺失或不符合约束": 6
+      },
+      "unmapped_expressions": 22,
+      "active_class_endpoints_per_relation": {
+        "0": 28,
+        "1": 14,
+        "2": 8
+      }
+    }
+  },
+  "open_ie_text": {
+    "profile": {
+      "relations": 38,
+      "expressions": 23,
+      "predicate_positions": 24,
+      "nodes": 52,
+      "concept_on_node": 26,
+      "node_type_status": {
+        "pending": 25,
+        "none": 27
+      },
+      "assertions": {
+        "肯定/陈述": 35,
+        "否定/陈述": 1,
+        "肯定/计划": 2
+      }
+    },
+    "current": {
+      "mapped": 0,
+      "needs_review": 0,
+      "unmapped": 38,
+      "mapped_positions": 0,
+      "mapped_predicates": {},
+      "review_reasons": {},
+      "unmapped_expressions": 23,
+      "active_class_endpoints_per_relation": {
+        "0": 38
+      }
+    },
+    "pending_predicates": {
+      "mapped": 0,
+      "needs_review": 10,
+      "unmapped": 28,
+      "mapped_positions": 0,
+      "mapped_predicates": {},
+      "review_reasons": {
+        "实体类型缺失或不符合约束": 10
+      },
+      "unmapped_expressions": 20,
+      "active_class_endpoints_per_relation": {
+        "0": 38
+      }
+    },
+    "pending_predicates_and_bindings": {
+      "mapped": 9,
+      "needs_review": 1,
+      "unmapped": 28,
+      "mapped_positions": 3,
+      "mapped_predicates": {
+        "病原包括": 5,
+        "寄生于": 2,
+        "引起病理状态": 2
+      },
+      "review_reasons": {
+        "实体类型缺失或不符合约束": 1
+      },
+      "unmapped_expressions": 20,
+      "active_class_endpoints_per_relation": {
+        "0": 18,
+        "1": 13,
+        "2": 7
+      }
+    }
+  },
+  "definitions": {
+    "predicate_positions": "按证据 ID、谓词起始和结束位置去重。并列的多个主语或宾语可能共享同一个原文谓词。",
+    "concept_on_node": "直接带有 concept 的不同节点数，不计 class_concept 间接关联。",
+    "node_type_status": "按节点 type_id 核对兽药领域当前类型状态。none 表示无类型 ID。任务的生效类集合与当前一致。",
+    "current": "T-028 原任务固定的类、概念映射与谓词。",
+    "pending_predicates": "只在内存中加入 9 个待审谓词及表达。",
+    "pending_predicates_and_bindings": "在 9 个待审谓词的基础上，加入同一词库和版本的 18 项待审概念映射。",
+    "active_class_endpoints_per_relation": "按每条关系上可用于类型核验的主宾语个数分组。键为 0、1 或 2。",
+    "open_ie_text": "混合抽取任务正文中 extraction_method 为 open_ie 的记录，是 all_text 的子集。",
+    "mapped": "按当前映射规则能唯一选中谓词。未经专家判定正确性。"
+  }
+}

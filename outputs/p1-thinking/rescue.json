@@ -1,0 +1,42 @@
+{
+  "keys": [
+    "P100_0",
+    "P115_0",
+    "P138_36",
+    "P138_91",
+    "P31_0",
+    "P31_67",
+    "P37_0"
+  ],
+  "rescued": 7,
+  "discovery": {
+    "complete": 5,
+    "empty": 2
+  },
+  "additional_seconds": 158.08040379999875,
+  "additional_reasoning": 5128,
+  "priority": 18,
+  "score": {
+    "excerpts": 66,
+    "candidate_recall": "70/83",
+    "review_recall": "16/18",
+    "precision": "53/58",
+    "recall": "53/65",
+    "evidence_spans": "58/58",
+    "mapping_accuracy": null,
+    "predicate_positions": 37,
+    "missed": [
+      "P138 威胁到",
+      "P31 为",
+      "P33 传播",
+      "P33 充当",
+      "P33 引起",
+      "P35 是",
+      "P37 产生",
+      "P37 具有",
+      "P48 呈",
+      "P48 垄断"
+    ],
+    "table_code_recall": "14/14"
+  }
+}

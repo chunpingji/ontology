@@ -1,0 +1,102 @@
+{
+  "document": {
+    "id": "F-932f3d95f7684a6b",
+    "corpus_version": "CV-972221137311439a",
+    "library": "research",
+    "version": "v1.2.2",
+    "domain": "vet",
+    "name": "3.0-立题目的与依据-20250925.docx",
+    "sha256": "6224709f3556d047e99274e42bba9a195ab31c34ca1cca56976271d72f6a84a4"
+  },
+  "class_revision": 108,
+  "ontology_version": 2,
+  "subject": {
+    "id": "ST-2c93fa4d1f0d48f9",
+    "name": "病原/感染对象",
+    "status": "active",
+    "definition": "药品所针对的寄生虫等致病生物或受其侵害的对象。",
+    "aliases": [
+      "靶寄生虫",
+      "虫体"
+    ],
+    "en": "Pathogen / Parasite Target",
+    "positive": [
+      "寄生虫",
+      "体内寄生虫",
+      "体外寄生虫",
+      "虫病（所指虫体）"
+    ],
+    "negative": [
+      "寄生虫感染（疾病概念）",
+      "驱虫药（品种类别）",
+      "抗虫谱（药剂学术语）"
+    ],
+    "revision": 3,
+    "origin": "AI 发现",
+    "ancestors": []
+  },
+  "predicate": {
+    "id": "PR-efff4887f9554651",
+    "name": "引起病理状态",
+    "definition": "文档明确陈述的病原到疾病或病理状态的因果方向。一般相关性不作因果解释。",
+    "subject_type": "ST-2c93fa4d1f0d48f9",
+    "object_type": "ST-6d4eb70fe5954f5a",
+    "inverse_id": "",
+    "enabled": true,
+    "zh": [
+      "引起",
+      "导致",
+      "诱发",
+      "引起病理状态"
+    ],
+    "en": [
+      "causes",
+      "induces"
+    ],
+    "expressions": [
+      "引起",
+      "导致",
+      "诱发",
+      "引起病理状态",
+      "causes",
+      "induces"
+    ],
+    "revision": 1
+  },
+  "object": {
+    "id": "ST-6d4eb70fe5954f5a",
+    "name": "疾病/病理概念",
+    "status": "active",
+    "definition": "由病原引起的动物疾病或病理状态名称。",
+    "aliases": [
+      "疾病名称",
+      "适应病症"
+    ],
+    "en": "Disease / Pathological Concept",
+    "positive": [
+      "寄生虫感染",
+      "虫病"
+    ],
+    "negative": [
+      "寄生虫（病原对象）",
+      "驱虫（防治行为）",
+      "局部（给药途径）"
+    ],
+    "revision": 3,
+    "origin": "AI 发现",
+    "ancestors": []
+  },
+  "active_class_count": 18,
+  "binding_count": 1,
+  "units": 388,
+  "focus_count": 16,
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "started": "2026-12-15T06:04:32+00:00",
+  "generation": {
+    "temperature": 0,
+    "max_tokens": 1024,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "pick": {
+    "segments": 144,
+    "selected": 2,
+    "states": {
+      "complete": 2
+    },
+    "elapsed": 6.614339100000507,
+    "proposals_sha256": "784f0060b74150e099513477faf983f8f361aca0904385e7156c3efad87af4c6",
+    "results_sha256": "569616d3ea1181a727e65956bc37525f5197c165b82d46909c8c2ad82455a1d3",
+    "skip": {
+      "out_of_scope": 142
+    },
+    "kinds": {
+      "possible_duplicate": 1,
+      "guarded": 2,
+      "novel": 3
+    },
+    "decisions": {
+      "accept": 3
+    },
+    "qwen": {
+      "calls": 0,
+      "attempts": 0,
+      "retries": 0,
+      "errors": {},
+      "failures": 0,
+      "empty": 0,
+      "seconds": 0,
+      "p50": null,
+      "p95": null,
+      "maximum": null,
+      "items": 0,
+      "chars": 0,
+      "returned": 0,
+      "items_per_s": null,
+      "chars_per_s": null,
+      "requests_with_usage": 0,
+      "in_tokens": null,
+      "out_tokens": null,
+      "first_valid": 0,
+      "final_valid": 0,
+      "outcomes": {
+        "cached": 2
+      },
+      "host": {
+        "samples": 0
+      }
+    },
+    "decider": {
+      "calls": 0,
+      "attempts": 0,
+      "retries": 0,
+      "errors": {},
+      "failures": 0,
+      "empty": 0,
+      "seconds": 0,
+      "p50": null,
+      "p95": null,
+      "maximum": null,
+      "items": 0,
+      "chars": 0,
+      "returned": 0,
+      "items_per_s": null,
+      "chars_per_s": null,
+      "requests_with_usage": 0,
+      "in_tokens": null,
+      "out_tokens": null,
+      "first_valid": 0,
+      "final_valid": 0,
+      "outcomes": {
+        "cached": 3
+      }
+    },
+    "review": {
+      "疑似重复": 1,
+      "本地拦截": 2,
+      "优先复核": 3
+    }
+  },
+  "empty": {
+    "segments": 144,
+    "selected": 2,
+    "states": {
+      "unprocessed": 2
+    },
+    "elapsed": 6.960795099999814,
+    "proposals_sha256": "6cfba766dfffee6b642952c8b37e2f3b9f80b2dc8203e5bf09edc83d05442f46",
+    "results_sha256": "2da1e9d7aac7d58fb14e5c6d5a73c194776ca2eec45f729ae15e85c334c82463",
+    "skip": {
+      "out_of_scope": 142
+    },
+    "kinds": {},
+    "decisions": {},
+    "qwen": {
+      "calls": 0,
+      "attempts": 0,
+      "retries": 0,
+      "errors": {},
+      "failures": 0,
+      "empty": 0,
+      "seconds": 0,
+      "p50": null,
+      "p95": null,
+      "maximum": null,
+      "items": 0,
+      "chars": 0,
+      "returned": 0,
+      "items_per_s": null,
+      "chars_per_s": null,
+      "requests_with_usage": 0,
+      "in_tokens": null,
+      "out_tokens": null,
+      "first_valid": 0,
+      "final_valid": 0,
+      "outcomes": {
+        "budget": 2
+      },
+      "host": {
+        "samples": 0
+      }
+    },
+    "decider": {
+      "calls": 0,
+      "attempts": 0,
+      "retries": 0,
+      "errors": {},
+      "failures": 0,
+      "empty": 0,
+      "seconds": 0,
+      "p50": null,
+      "p95": null,
+      "maximum": null,
+      "items": 0,
+      "chars": 0,
+      "returned": 0,
+      "items_per_s": null,
+      "chars_per_s": null,
+      "requests_with_usage": 0,
+      "in_tokens": null,
+      "out_tokens": null,
+      "first_valid": 0,
+      "final_valid": 0,
+      "outcomes": {}
+    },
+    "review": {
+      "未处理": 2
+    }
+  }
+}

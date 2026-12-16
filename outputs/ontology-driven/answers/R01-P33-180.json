@@ -1,0 +1,16 @@
+{
+  "relations": [
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "体外寄生虫",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "动物贫血",
+      "stance": "陈述",
+      "qualifiers": [
+        "有些",
+        "病程长的"
+      ]
+    }
+  ]
+}

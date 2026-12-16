@@ -1,0 +1,364 @@
+{
+  "units": 388,
+  "pipelines": {
+    "zh": [
+      "core_web_sm",
+      "3.7.0",
+      [
+        "tok2vec",
+        "tagger",
+        "parser",
+        "attribute_ruler",
+        "ner"
+      ]
+    ]
+  },
+  "properties": [
+    {
+      "key": "R01",
+      "status": "published",
+      "subject": "病原/感染对象",
+      "predicate": "引起病理状态",
+      "object": "疾病/病理概念",
+      "occurrences": 16,
+      "proposed": 18,
+      "edges": 18,
+      "inference": {
+        "calls": 16,
+        "successful": 16,
+        "seconds": 599.96,
+        "input_tokens": 23478,
+        "output_tokens": 26459,
+        "reasoning_tokens": 25614
+      }
+    },
+    {
+      "key": "R02",
+      "status": "pending",
+      "subject": "产品名称",
+      "predicate": "含有活性成分",
+      "object": null,
+      "occurrences": 2,
+      "proposed": 0,
+      "edges": 0,
+      "inference": {
+        "calls": 2,
+        "successful": 2,
+        "seconds": 139.09,
+        "input_tokens": 1866,
+        "output_tokens": 6594,
+        "reasoning_tokens": 6583
+      }
+    },
+    {
+      "key": "R03",
+      "status": "pending",
+      "subject": "产品名称",
+      "predicate": "具有剂型",
+      "object": "剂型名称",
+      "occurrences": 0,
+      "proposed": 0,
+      "edges": 0,
+      "inference": {
+        "calls": 0,
+        "successful": 0,
+        "seconds": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "key": "R04",
+      "status": "pending",
+      "subject": "产品名称",
+      "predicate": "采用给药途径",
+      "object": "给药术语",
+      "occurrences": 0,
+      "proposed": 0,
+      "edges": 0,
+      "inference": {
+        "calls": 0,
+        "successful": 0,
+        "seconds": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "key": "R05",
+      "status": "pending",
+      "subject": null,
+      "predicate": "用于治疗",
+      "object": "疾病/病理概念",
+      "occurrences": 5,
+      "proposed": 1,
+      "edges": 1,
+      "inference": {
+        "calls": 5,
+        "successful": 5,
+        "seconds": 45.37,
+        "input_tokens": 5640,
+        "output_tokens": 1597,
+        "reasoning_tokens": 1535
+      }
+    },
+    {
+      "key": "R06",
+      "status": "pending",
+      "subject": null,
+      "predicate": "用于预防",
+      "object": "疾病/病理概念",
+      "occurrences": 2,
+      "proposed": 0,
+      "edges": 0,
+      "inference": {
+        "calls": 2,
+        "successful": 2,
+        "seconds": 21.07,
+        "input_tokens": 1614,
+        "output_tokens": 752,
+        "reasoning_tokens": 742
+      }
+    },
+    {
+      "key": "R07",
+      "status": "pending",
+      "subject": "病原/感染对象",
+      "predicate": "寄生于",
+      "object": null,
+      "occurrences": 1,
+      "proposed": 2,
+      "edges": 2,
+      "inference": {
+        "calls": 1,
+        "successful": 1,
+        "seconds": 8.31,
+        "input_tokens": 1467,
+        "output_tokens": 236,
+        "reasoning_tokens": 159
+      }
+    },
+    {
+      "key": "R08",
+      "status": "pending",
+      "subject": "产品名称",
+      "predicate": "属于注册分类",
+      "object": "兽药注册分类",
+      "occurrences": 1,
+      "proposed": 0,
+      "edges": 0,
+      "inference": {
+        "calls": 1,
+        "successful": 1,
+        "seconds": 5.34,
+        "input_tokens": 1216,
+        "output_tokens": 105,
+        "reasoning_tokens": 100
+      }
+    },
+    {
+      "key": "R09",
+      "status": "pending",
+      "subject": "疾病/病理概念",
+      "predicate": "病原包括",
+      "object": "病原/感染对象",
+      "occurrences": 1,
+      "proposed": 5,
+      "edges": 5,
+      "inference": {
+        "calls": 1,
+        "successful": 1,
+        "seconds": 9.14,
+        "input_tokens": 1204,
+        "output_tokens": 331,
+        "reasoning_tokens": 106
+      }
+    }
+  ],
+  "totals": {
+    "published": {
+      "occurrences": 16,
+      "sites_with_edges": 9,
+      "proposed": 18,
+      "nodes": 25,
+      "edges": 18,
+      "rejected": 0,
+      "mapping_status": {
+        "needs_review": 18
+      },
+      "stance": {
+        "陈述": 18
+      }
+    },
+    "preview": {
+      "occurrences": 12,
+      "sites_with_edges": 3,
+      "proposed": 8,
+      "nodes": 11,
+      "edges": 8,
+      "rejected": 0,
+      "mapping_status": {
+        "not_published": 8
+      },
+      "stance": {
+        "计划": 1,
+        "陈述": 7
+      }
+    }
+  },
+  "generation": {
+    "calls": 9,
+    "successful": 9,
+    "seconds": 101.44,
+    "input_tokens": 4628,
+    "output_tokens": 4154,
+    "reasoning_tokens": 2823
+  },
+  "extraction": {
+    "calls": 28,
+    "successful": 28,
+    "seconds": 828.27,
+    "input_tokens": 36485,
+    "output_tokens": 36074,
+    "reasoning_tokens": 34839
+  },
+  "comparison": {
+    "published": {
+      "exact": 15,
+      "expected": 20,
+      "returned": 18,
+      "differences": [
+        {
+          "site": "R01-P33-121",
+          "reference_only": [
+            [
+              "体外寄生虫",
+              "瘙痒"
+            ]
+          ],
+          "output_only": [
+            [
+              "体外寄生虫",
+              "动物瘙痒"
+            ]
+          ]
+        },
+        {
+          "site": "R01-P33-180",
+          "reference_only": [
+            [
+              "体外寄生虫",
+              "贫血"
+            ]
+          ],
+          "output_only": [
+            [
+              "体外寄生虫",
+              "动物贫血"
+            ]
+          ]
+        },
+        {
+          "site": "R01-P33-192",
+          "reference_only": [
+            [
+              "体外寄生虫",
+              "死亡"
+            ]
+          ],
+          "output_only": []
+        },
+        {
+          "site": "R01-P35-109",
+          "reference_only": [
+            [
+              "吸虫",
+              "死亡"
+            ],
+            [
+              "钩虫",
+              "死亡"
+            ]
+          ],
+          "output_only": [
+            [
+              "钩虫和吸虫",
+              "死亡"
+            ]
+          ]
+        }
+      ]
+    },
+    "preview": {
+      "exact": 7,
+      "expected": 8,
+      "returned": 8,
+      "differences": [
+        {
+          "site": "R05-P48-150",
+          "reference_only": [
+            [
+              "新复方制剂",
+              "猫体内外寄生虫感染"
+            ]
+          ],
+          "output_only": [
+            [
+              "新复方制剂",
+              "寄生虫感染"
+            ]
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "hits": 0,
+      "total": 8,
+      "missing": [
+        [
+          "吸虫",
+          "引起病理状态",
+          "精神差"
+        ],
+        [
+          "吸虫",
+          "引起病理状态",
+          "腹泻"
+        ],
+        [
+          "吸虫",
+          "引起病理状态",
+          "营养不良"
+        ],
+        [
+          "吸虫",
+          "引起病理状态",
+          "食欲下降"
+        ],
+        [
+          "蛔虫",
+          "引起病理状态",
+          "精神差"
+        ],
+        [
+          "蛔虫",
+          "引起病理状态",
+          "腹泻"
+        ],
+        [
+          "蛔虫",
+          "引起病理状态",
+          "营养不良"
+        ],
+        [
+          "蛔虫",
+          "引起病理状态",
+          "食欲下降"
+        ]
+      ]
+    },
+    "basis": "以本次文档原文和上次独立实验的 20 条直述为对照。逐处核对当前谓词和待审定义，采用不带宿主和程度限定的实体核心写法。仅用于事后比对，未作独立专家盲标。"
+  }
+}

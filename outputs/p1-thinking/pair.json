@@ -1,0 +1,9 @@
+{
+  "seconds": 1904.7402059999986,
+  "active_seconds": {
+    "off": 439.54701829999067,
+    "on": 1465.0133331000034
+  },
+  "segments": 59,
+  "order": "off/on then on/off, alternating by segment"
+}

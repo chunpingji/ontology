@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>病原与病理状态 · 文档实例图谱</title>
+<style>
+:root{--ink:#112f3d;--muted:#526d78;--line:#dde6e8;--teal:#00695e;--blue:#24589b;--gold:#945408;--paper:#f3f7f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main,header>div{width:min(1270px,94%);margin:auto}
+header{background:#103544;color:#fff}
+header>div,.row,nav,.legend,.name,.top,.foot{display:flex;align-items:center;gap:12px}
+header>div{min-height:54px;justify-content:space-between;font-size:13px}
+header svg{color:#89dfcb}
+header small{color:#bce9e2;font-size:13px}
+h1,h2,p{margin:0}
+h1{letter-spacing:.02em;font-size:30px;line-height:1.35;margin-bottom:6px}
+h2{font-size:17px}
+.top{justify-content:space-between;margin:26px 0 21px}
+.sub,.legend,footer{color:var(--muted);font-size:13px}
+.stats{display:flex;gap:30px}
+.stats b{display:block;font-size:28px;line-height:1.25;font-weight:650;font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:13px}
+.stats div+div{border-left:1px solid #d0dee0;padding-left:28px}
+.card{border-radius:15px;background:#fff;border:1px solid var(--line);min-width:0;box-shadow:0 4px 10px #16333d03}
+nav{gap:5px;flex-wrap:wrap}
+button,a,input{font:inherit}
+button,a{cursor:pointer;color:var(--teal);border:none;background:none;font-weight:600;text-decoration:none}
+button{padding:8px 14px;border-radius:8px}
+button:hover,a:hover{background:#edf6f4}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #48ad9f;outline-offset:2px}
+nav button{color:var(--muted)}
+nav button[aria-pressed=true]{color:white;background:var(--teal)}
+nav button span{opacity:.85;font-size:12px;margin-left:7px}
+.content{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(350px,1fr);gap:16px;align-items:start}
+.panel{padding:17px 21px 14px}
+.panel nav,.title{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.title,.foot,.controls{justify-content:space-between}
+.legend{gap:16px;flex-wrap:wrap}
+.key{display:inline-block;width:23px;margin-right:6px;vertical-align:middle;border-bottom:2px solid #218179}
+.key.dash{border-bottom:2px dashed #b16c1f}
+.foot{flex-wrap:wrap;gap:6px 12px;border-top:1px solid var(--line);padding-top:13px}
+#network{width:100%;display:block}
+#network g[role=button]{cursor:pointer}
+#network text{font-weight:600;user-select:none}
+#network g[role=button]:hover rect{stroke-width:2}
+#network .edge:hover path:first-child{stroke-width:3.3;opacity:1}
+aside{padding:20px 22px;position:sticky;top:12px}
+.tag{display:inline-block;color:var(--teal);background:#e5f5f1;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.tag.expanded{background:#fff1da;color:var(--gold)}
+.meta,dt{font-size:12px;color:var(--muted)}
+.name{gap:9px;flex-wrap:wrap;font-size:18px;font-weight:650;line-height:1.4;margin:16px 0 4px}
+.name small{font-size:12px;font-weight:500;color:var(--muted)}
+.name strong{color:var(--teal)}
+.name b{color:var(--blue)}
+blockquote{margin:6px 0 13px;padding:10px 12px;background:#f4f8fa;border-radius:6px;line-height:1.9}
+mark{font-weight:650;padding:1px 2px;border-radius:3px;color:#005449;background:#c7eee3}
+mark.o{background:#d5e6ff;color:#153e84}
+mark.p{background:#ffe5b5;color:#734311}
+.note{margin:13px 0 15px;color:#765122;border-left:3px solid #dfb168;padding-left:10px;line-height:1.7;font-size:13px}
+.excerpt{margin-top:14px}
+dl{display:grid;grid-template-columns:72px 1fr;align-items:baseline;gap:6px 7px;line-height:1.6;margin:15px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+dd{margin:0;font-size:13px}
+dl button{padding:0 5px;font-size:13px}
+.list{padding:17px 21px 12px;margin-top:16px}
+.controls{flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.controls .row{flex-wrap:wrap}
+input{width:200px;border:1px solid #cfdbde;background:#fbfdfd;border-radius:7px;padding:7px 12px;color:var(--ink)}
+.scroll{overflow:auto;max-height:424px}
+table{border-spacing:0;border-collapse:separate;width:100%;text-align:left;white-space:nowrap}
+th,td{padding:10px 14px;border-bottom:1px solid #eaf0f1}
+th{font-size:12px;background:#eef4f5;color:var(--muted);position:sticky;top:0}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.pick{background:#eaf6f3}
+td button{padding:0;white-space:nowrap}
+td:last-child{white-space:normal;min-width:165px;color:var(--muted);font-size:13px}
+footer{padding:20px 0 30px;line-height:1.8}
+@media(max-width:1000px){.content{grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr)}.stats{gap:15px}.stats div+div{padding-left:15px}.panel{padding:15px}nav button{padding:7px 9px}aside{padding:16px}}
+@media(max-width:800px){.content{grid-template-columns:1fr}.top{display:block;margin:20px 0 16px}.stats{margin-top:14px;gap:22px}.stats div+div{padding-left:20px}.stats b{font-size:23px}aside{position:static}h1{font-size:25px}.panel,.list{padding:12px}.controls .row{width:100%;justify-content:space-between}header .row{gap:6px}header small,header>div{font-size:12px}.legend{font-size:12px}nav{gap:4px}nav button{font-size:13px;padding:7px 8px}.foot{font-size:12px}nav button span{margin-left:3px}input{width:170px}td,th{padding:9px 10px}}
+@media(max-width:475px){nav{display:grid;grid-template-columns:1fr 1fr}.stats{justify-content:space-between;gap:5px}.stats div+div{padding-left:14px}header small{font-size:11px}.sub{font-size:12px}.bread{display:none}}
+</style>
+</head>
+<body>
+<header><div><div class="row"><svg width="26" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12L20 5M6 12l14 7"/><g fill="#103544"><circle cx="5" cy="12" r="4"/><circle cx="21" cy="5" r="4"/><circle cx="21" cy="19" r="4"/></g></svg><strong>文档实例图谱</strong><span class="bread"> /　兽药研发与注册</span></div><small id="model"></small></div></header>
+<main>
+<div class="top"><div><h1>病原与病理状态</h1><p class="sub" id="source"></p></div><div class="stats" id="stats"></div></div>
+<div class="content">
+<section class="card panel" aria-label="实例关系图">
+<nav id="tabs" aria-label="证据范围"></nav>
+<svg id="network" role="group" aria-label="从病原到病理状态的有向关系"></svg>
+<div class="foot"><div class="legend"><span><i class="key"></i>原文直述</span><span><i class="key dash"></i>成员展开</span></div><span class="sub">选择节点或连线，查看原文依据</span></div>
+</section>
+<aside class="card" aria-live="polite" id="detail"></aside>
+</div>
+<section class="card list" id="rows">
+<div class="controls row"><h2>关系明细　<span class="sub" id="count"></span></h2><div class="row"><input type="search" id="filter" placeholder="在明细中搜索实体或段落" aria-label="在明细中搜索实体或段落"><a href="triples.csv" download>下载全部 CSV ↓</a></div></div>
+<div class="scroll"><table><thead><tr><th>编号</th><th>病原 / 感染对象</th><th>规范谓词</th><th>疾病 / 病理概念</th><th>证据类型</th><th>段落</th><th>原文限定语</th></tr></thead><tbody id="body"></tbody></table></div>
+</section>
+<footer id="foot"></footer>
+</main>
+<script type="application/json" id="data">{"graph":{"schema_version":"1.0","document":{"id":"F-932f3d95f7684a6b","corpus_version":"CV-972221137311439a","library":"research","version":"v1.2.2","domain":"vet","name":"3.0-立题目的与依据-20250925.docx","sha256":"6224709f3556d047e99274e42bba9a195ab31c34ca1cca56976271d72f6a84a4"},"ontology":{"class_revision":108,"ontology_version":2,"subject":{"id":"ST-2c93fa4d1f0d48f9","name":"病原/感染对象","status":"active","definition":"药品所针对的寄生虫等致病生物或受其侵害的对象。","aliases":["靶寄生虫","虫体"],"en":"Pathogen / Parasite Target","positive":["寄生虫","体内寄生虫","体外寄生虫","虫病（所指虫体）"],"negative":["寄生虫感染（疾病概念）","驱虫药（品种类别）","抗虫谱（药剂学术语）"],"revision":3,"origin":"AI 发现","ancestors":[]},"predicate":{"id":"PR-efff4887f9554651","name":"引起病理状态","definition":"文档明确陈述的病原到疾病或病理状态的因果方向。一般相关性不作因果解释。","subject_type":"ST-2c93fa4d1f0d48f9","object_type":"ST-6d4eb70fe5954f5a","inverse_id":"","enabled":true,"zh":["引起","导致","诱发","引起病理状态"],"en":["causes","induces"],"expressions":["引起","导致","诱发","引起病理状态","causes","induces"],"revision":1},"object":{"id":"ST-6d4eb70fe5954f5a","name":"疾病/病理概念","status":"active","definition":"由病原引起的动物疾病或病理状态名称。","aliases":["疾病名称","适应病症"],"en":"Disease / Pathological Concept","positive":["寄生虫感染","虫病"],"negative":["寄生虫（病原对象）","驱虫（防治行为）","局部（给药途径）"],"revision":3,"origin":"AI 发现","ancestors":[]}},"model":"qwen4-35b-a3b-ud-q4_k_xl","generation":{"temperature":0,"max_tokens":8192,"chat_template_kwargs":{"enable_thinking":true,"reasoning_effort":"xhigh"},"reasoning_effort":"xhigh"},"nodes":[{"id":"N01","name":"虱","class_id":"ST-2c93fa4d1f0d48f9","class_name":"病原/感染对象","concept":"C-69d5ffd1d09316e1","lexicon_type":"寄生虫与寄生虫病","active_type_id":null,"binding":null},{"id":"N02","name":"机械性刺激","class_id":"ST-6d4eb70fe5954f5a","class_name":"疾病/病理概念","concept":"C-ed20b4e9b5d03aab","lexicon_type":"临床表现与病理","active_type_id":null,"binding":null},{"id":"N03","name":"蚤","class_id":"ST-2c93fa4d1f0d48f9","class_name":"病原/感染对象","concept":"C-9c6db10be0b9203e","lexicon_type":"寄生虫与寄生虫病","active_type_id":null,"binding":null},{"id":"N04","name":"蜱虫","class_id":"ST-2c93fa4d1f0d48f9","class_name":"病原/感染对象","concept":"C-59495d3e683c0392","lexicon_type":"寄生虫与寄生虫病","active_type_id":null,"binding":null},{"id":"N05","name":"体外寄生虫","class_id":"ST-2c93fa4d1f0d48f9","class_name":"病原/感染对象","concept":"C-a5b50cdbe1c77d29","lexicon_type":"寄生虫与寄生虫病","active_type_id":null,"binding":null},{"id":"N06","name":"瘙痒","class_id":"ST-6d4eb70fe5954f5a","class_name":"疾病/病理概念","concept":"C-b8e6a57a2a89560d","lexicon_type":"临床表现与病理","active_type_id":null,"binding":null},{"id":"N07","name":"贫血","class_id":"ST-6d4eb70fe5954f5a","class_name":"疾病/病理概念","concept":"C-4f3aaf267200c8c2","lexicon_type":"临床表现与病理","active_type_id":null,"binding":null},{"id":"N08","name":"死亡","class_id":"ST-6d4eb70fe5954f5a","class_name":"疾病/病理概念","concept":null,"lexicon_type":null,"active_type_id":null,"binding":null},{"id":"N09","name":"肠道寄生虫","class_id":"ST-2c93fa4d1f0d48f9","class_name":"病原/感染对象","concept":"C-faa4d4271d770b73","lexicon_type":"寄生虫与寄生虫病","active_type_id":null,"binding":null},{"id":"N10","name":"食欲下降","class_id":"ST-6d4eb70fe5954f5a","class_name":"疾病/病理概念","concept":"C-391b5541d207d4e1","lexicon_type":"临床表现与病理","active_type_id":null,"binding":null},{"id":"N11","name":"蛔虫","class_id":"ST-2c93fa4d1f0d48f9","class_name":"病原/感染对象","concept":"C-17e2f76c5ff494d7","lexicon_type":"寄生虫与寄生虫病","active_type_id":null,"binding":null},{"id":"N12","name":"绦虫","class_id":"ST-2c93fa4d1f0d48f9","class_name":"病原/感染对象","concept":"C-7403ab4748765126","lexicon_type":"寄生虫与寄生虫病","active_type_id":null,"binding":null},{"id":"N13","name":"钩虫","class_id":"ST-2c93fa4d1f0d48f9","class_name":"病原/感染对象","concept":"C-a0db1c8df8652d52","lexicon_type":"寄生虫与寄生虫病","active_type_id":null,"binding":null},{"id":"N14","name":"球虫","class_id":"ST-2c93fa4d1f0d48f9","class_name":"病原/感染对象","concept":"C-25efd78cf3b04907","lexicon_type":"寄生虫与寄生虫病","active_type_id":null,"binding":null},{"id":"N15","name":"吸虫","class_id":"ST-2c93fa4d1f0d48f9","class_name":"病原/感染对象","concept":"C-90643afe37fc8999","lexicon_type":"寄生虫与寄生虫病","active_type_id":"ST-2c93fa4d1f0d48f9","binding":{"link":"class","resource_id":"","class_id":"ST-2c93fa4d1f0d48f9","class_name":"病原/感染对象","revision":2,"needs_review":false}},{"id":"N16","name":"精神差","class_id":"ST-6d4eb70fe5954f5a","class_name":"疾病/病理概念","concept":"C-0a8dab84dd426e8e","lexicon_type":"临床表现与病理","active_type_id":null,"binding":null},{"id":"N17","name":"营养不良","class_id":"ST-6d4eb70fe5954f5a","class_name":"疾病/病理概念","concept":"C-fb5d7992330951c5","lexicon_type":"临床表现与病理","active_type_id":null,"binding":null},{"id":"N18","name":"腹泻","class_id":"ST-6d4eb70fe5954f5a","class_name":"疾病/病理概念","concept":"C-32815496642642c8","lexicon_type":"临床表现与病理","active_type_id":null,"binding":null},{"id":"N19","name":"便血","class_id":"ST-6d4eb70fe5954f5a","class_name":"疾病/病理概念","concept":"C-64fcd365d237a9bd","lexicon_type":"临床表现与病理","active_type_id":null,"binding":null},{"id":"N20","name":"心丝虫","class_id":"ST-2c93fa4d1f0d48f9","class_name":"病原/感染对象","concept":"C-d1efc6fe8dff6aa3","lexicon_type":"寄生虫与寄生虫病","active_type_id":null,"binding":null},{"id":"N21","name":"肺动脉高压","class_id":"ST-6d4eb70fe5954f5a","class_name":"疾病/病理概念","concept":"C-e48548e518ca05b4","lexicon_type":"临床表现与病理","active_type_id":null,"binding":null},{"id":"N22","name":"血栓","class_id":"ST-6d4eb70fe5954f5a","class_name":"疾病/病理概念","concept":"C-6a2953e44b01d853","lexicon_type":"临床表现与病理","active_type_id":null,"binding":null},{"id":"N23","name":"心脏衰竭","class_id":"ST-6d4eb70fe5954f5a","class_name":"疾病/病理概念","concept":"C-b912e875348dffca","lexicon_type":"临床表现与病理","active_type_id":null,"binding":null},{"id":"N24","name":"腹水","class_id":"ST-6d4eb70fe5954f5a","class_name":"疾病/病理概念","concept":"C-0b9aecfc0f651b9d","lexicon_type":"临床表现与病理","active_type_id":null,"binding":null},{"id":"N25","name":"幼虫","class_id":"ST-2c93fa4d1f0d48f9","class_name":"病原/感染对象","concept":"C-c05bdae42bf2556f","lexicon_type":"寄生虫与寄生虫病","active_type_id":null,"binding":null},{"id":"N26","name":"肺部感染","class_id":"ST-6d4eb70fe5954f5a","class_name":"疾病/病理概念","concept":"C-43f5794935cf274d","lexicon_type":"临床表现与病理","active_type_id":null,"binding":null}],"edges":[{"id":"E01","source":"N01","target":"N02","subject":"虱","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"机械性刺激","raw_predicate":"引起","basis":"direct","derived_from":null,"evidence":"P33@70/1","subject_span":{"start":57,"end":58,"text":"虱"},"object_span":{"start":77,"end":82,"text":"机械性刺激"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E02","source":"N03","target":"N02","subject":"蚤","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"机械性刺激","raw_predicate":"引起","basis":"direct","derived_from":null,"evidence":"P33@70/1","subject_span":{"start":59,"end":60,"text":"蚤"},"object_span":{"start":77,"end":82,"text":"机械性刺激"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E03","source":"N04","target":"N02","subject":"蜱虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"机械性刺激","raw_predicate":"引起","basis":"direct","derived_from":null,"evidence":"P33@70/1","subject_span":{"start":61,"end":63,"text":"蜱虫"},"object_span":{"start":77,"end":82,"text":"机械性刺激"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E04","source":"N05","target":"N06","subject":"体外寄生虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"瘙痒","raw_predicate":"引起","basis":"direct","derived_from":null,"evidence":"P33@121/1","subject_span":{"start":104,"end":109,"text":"体外寄生虫"},"object_span":{"start":125,"end":127,"text":"瘙痒"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E05","source":"N05","target":"N07","subject":"体外寄生虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"贫血","raw_predicate":"引起","basis":"direct","derived_from":null,"evidence":"P33@180/1","subject_span":{"start":151,"end":156,"text":"体外寄生虫"},"object_span":{"start":184,"end":186,"text":"贫血"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E06","source":"N05","target":"N08","subject":"体外寄生虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"死亡","raw_predicate":"导致","basis":"direct","derived_from":null,"evidence":"P33@192/1","subject_span":{"start":151,"end":156,"text":"体外寄生虫"},"object_span":{"start":194,"end":196,"text":"死亡"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E07","source":"N09","target":"N10","subject":"肠道寄生虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"食欲下降","raw_predicate":"导致","basis":"direct","derived_from":null,"evidence":"P35@45/1","subject_span":{"start":38,"end":43,"text":"肠道寄生虫"},"object_span":{"start":51,"end":55,"text":"食欲下降"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E08","source":"N11","target":"N10","subject":"蛔虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"食欲下降","raw_predicate":"导致","basis":"expanded","derived_from":"E07","evidence":"P35@45/1","subject_span":{"start":22,"end":24,"text":"蛔虫"},"object_span":{"start":51,"end":55,"text":"食欲下降"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E09","source":"N12","target":"N10","subject":"绦虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"食欲下降","raw_predicate":"导致","basis":"expanded","derived_from":"E07","evidence":"P35@45/1","subject_span":{"start":25,"end":27,"text":"绦虫"},"object_span":{"start":51,"end":55,"text":"食欲下降"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E10","source":"N13","target":"N10","subject":"钩虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"食欲下降","raw_predicate":"导致","basis":"expanded","derived_from":"E07","evidence":"P35@45/1","subject_span":{"start":28,"end":30,"text":"钩虫"},"object_span":{"start":51,"end":55,"text":"食欲下降"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E11","source":"N14","target":"N10","subject":"球虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"食欲下降","raw_predicate":"导致","basis":"expanded","derived_from":"E07","evidence":"P35@45/1","subject_span":{"start":31,"end":33,"text":"球虫"},"object_span":{"start":51,"end":55,"text":"食欲下降"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E12","source":"N15","target":"N10","subject":"吸虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"食欲下降","raw_predicate":"导致","basis":"expanded","derived_from":"E07","evidence":"P35@45/1","subject_span":{"start":34,"end":36,"text":"吸虫"},"object_span":{"start":51,"end":55,"text":"食欲下降"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E13","source":"N09","target":"N16","subject":"肠道寄生虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"精神差","raw_predicate":"导致","basis":"direct","derived_from":null,"evidence":"P35@45/1","subject_span":{"start":38,"end":43,"text":"肠道寄生虫"},"object_span":{"start":56,"end":59,"text":"精神差"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E14","source":"N11","target":"N16","subject":"蛔虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"精神差","raw_predicate":"导致","basis":"expanded","derived_from":"E13","evidence":"P35@45/1","subject_span":{"start":22,"end":24,"text":"蛔虫"},"object_span":{"start":56,"end":59,"text":"精神差"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E15","source":"N12","target":"N16","subject":"绦虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"精神差","raw_predicate":"导致","basis":"expanded","derived_from":"E13","evidence":"P35@45/1","subject_span":{"start":25,"end":27,"text":"绦虫"},"object_span":{"start":56,"end":59,"text":"精神差"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E16","source":"N13","target":"N16","subject":"钩虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"精神差","raw_predicate":"导致","basis":"expanded","derived_from":"E13","evidence":"P35@45/1","subject_span":{"start":28,"end":30,"text":"钩虫"},"object_span":{"start":56,"end":59,"text":"精神差"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E17","source":"N14","target":"N16","subject":"球虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"精神差","raw_predicate":"导致","basis":"expanded","derived_from":"E13","evidence":"P35@45/1","subject_span":{"start":31,"end":33,"text":"球虫"},"object_span":{"start":56,"end":59,"text":"精神差"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E18","source":"N15","target":"N16","subject":"吸虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"精神差","raw_predicate":"导致","basis":"expanded","derived_from":"E13","evidence":"P35@45/1","subject_span":{"start":34,"end":36,"text":"吸虫"},"object_span":{"start":56,"end":59,"text":"精神差"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E19","source":"N09","target":"N17","subject":"肠道寄生虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"营养不良","raw_predicate":"导致","basis":"direct","derived_from":null,"evidence":"P35@45/1","subject_span":{"start":38,"end":43,"text":"肠道寄生虫"},"object_span":{"start":60,"end":64,"text":"营养不良"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E20","source":"N11","target":"N17","subject":"蛔虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"营养不良","raw_predicate":"导致","basis":"expanded","derived_from":"E19","evidence":"P35@45/1","subject_span":{"start":22,"end":24,"text":"蛔虫"},"object_span":{"start":60,"end":64,"text":"营养不良"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E21","source":"N12","target":"N17","subject":"绦虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"营养不良","raw_predicate":"导致","basis":"expanded","derived_from":"E19","evidence":"P35@45/1","subject_span":{"start":25,"end":27,"text":"绦虫"},"object_span":{"start":60,"end":64,"text":"营养不良"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E22","source":"N13","target":"N17","subject":"钩虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"营养不良","raw_predicate":"导致","basis":"expanded","derived_from":"E19","evidence":"P35@45/1","subject_span":{"start":28,"end":30,"text":"钩虫"},"object_span":{"start":60,"end":64,"text":"营养不良"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E23","source":"N14","target":"N17","subject":"球虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"营养不良","raw_predicate":"导致","basis":"expanded","derived_from":"E19","evidence":"P35@45/1","subject_span":{"start":31,"end":33,"text":"球虫"},"object_span":{"start":60,"end":64,"text":"营养不良"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E24","source":"N15","target":"N17","subject":"吸虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"营养不良","raw_predicate":"导致","basis":"expanded","derived_from":"E19","evidence":"P35@45/1","subject_span":{"start":34,"end":36,"text":"吸虫"},"object_span":{"start":60,"end":64,"text":"营养不良"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E25","source":"N09","target":"N18","subject":"肠道寄生虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"腹泻","raw_predicate":"导致","basis":"direct","derived_from":null,"evidence":"P35@45/1","subject_span":{"start":38,"end":43,"text":"肠道寄生虫"},"object_span":{"start":65,"end":67,"text":"腹泻"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E26","source":"N11","target":"N18","subject":"蛔虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"腹泻","raw_predicate":"导致","basis":"expanded","derived_from":"E25","evidence":"P35@45/1","subject_span":{"start":22,"end":24,"text":"蛔虫"},"object_span":{"start":65,"end":67,"text":"腹泻"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E27","source":"N12","target":"N18","subject":"绦虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"腹泻","raw_predicate":"导致","basis":"expanded","derived_from":"E25","evidence":"P35@45/1","subject_span":{"start":25,"end":27,"text":"绦虫"},"object_span":{"start":65,"end":67,"text":"腹泻"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E28","source":"N13","target":"N18","subject":"钩虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"腹泻","raw_predicate":"导致","basis":"expanded","derived_from":"E25","evidence":"P35@45/1","subject_span":{"start":28,"end":30,"text":"钩虫"},"object_span":{"start":65,"end":67,"text":"腹泻"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E29","source":"N14","target":"N18","subject":"球虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"腹泻","raw_predicate":"导致","basis":"expanded","derived_from":"E25","evidence":"P35@45/1","subject_span":{"start":31,"end":33,"text":"球虫"},"object_span":{"start":65,"end":67,"text":"腹泻"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E30","source":"N15","target":"N18","subject":"吸虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"腹泻","raw_predicate":"导致","basis":"expanded","derived_from":"E25","evidence":"P35@45/1","subject_span":{"start":34,"end":36,"text":"吸虫"},"object_span":{"start":65,"end":67,"text":"腹泻"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E31","source":"N09","target":"N19","subject":"肠道寄生虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"便血","raw_predicate":"导致","basis":"direct","derived_from":null,"evidence":"P35@45/1","subject_span":{"start":38,"end":43,"text":"肠道寄生虫"},"object_span":{"start":68,"end":70,"text":"便血"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E32","source":"N11","target":"N19","subject":"蛔虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"便血","raw_predicate":"导致","basis":"expanded","derived_from":"E31","evidence":"P35@45/1","subject_span":{"start":22,"end":24,"text":"蛔虫"},"object_span":{"start":68,"end":70,"text":"便血"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E33","source":"N12","target":"N19","subject":"绦虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"便血","raw_predicate":"导致","basis":"expanded","derived_from":"E31","evidence":"P35@45/1","subject_span":{"start":25,"end":27,"text":"绦虫"},"object_span":{"start":68,"end":70,"text":"便血"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E34","source":"N13","target":"N19","subject":"钩虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"便血","raw_predicate":"导致","basis":"expanded","derived_from":"E31","evidence":"P35@45/1","subject_span":{"start":28,"end":30,"text":"钩虫"},"object_span":{"start":68,"end":70,"text":"便血"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E35","source":"N14","target":"N19","subject":"球虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"便血","raw_predicate":"导致","basis":"expanded","derived_from":"E31","evidence":"P35@45/1","subject_span":{"start":31,"end":33,"text":"球虫"},"object_span":{"start":68,"end":70,"text":"便血"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E36","source":"N15","target":"N19","subject":"吸虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"便血","raw_predicate":"导致","basis":"expanded","derived_from":"E31","evidence":"P35@45/1","subject_span":{"start":34,"end":36,"text":"吸虫"},"object_span":{"start":68,"end":70,"text":"便血"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E37","source":"N13","target":"N07","subject":"钩虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"贫血","raw_predicate":"导致","basis":"direct","derived_from":null,"evidence":"P35@95/1","subject_span":{"start":75,"end":77,"text":"钩虫"},"object_span":{"start":104,"end":106,"text":"贫血"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E38","source":"N15","target":"N07","subject":"吸虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"贫血","raw_predicate":"导致","basis":"direct","derived_from":null,"evidence":"P35@95/1","subject_span":{"start":78,"end":80,"text":"吸虫"},"object_span":{"start":104,"end":106,"text":"贫血"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E39","source":"N13","target":"N08","subject":"钩虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"死亡","raw_predicate":"导致","basis":"direct","derived_from":null,"evidence":"P35@109/1","subject_span":{"start":75,"end":77,"text":"钩虫"},"object_span":{"start":111,"end":113,"text":"死亡"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E40","source":"N15","target":"N08","subject":"吸虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"死亡","raw_predicate":"导致","basis":"direct","derived_from":null,"evidence":"P35@109/1","subject_span":{"start":78,"end":80,"text":"吸虫"},"object_span":{"start":111,"end":113,"text":"死亡"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E41","source":"N20","target":"N21","subject":"心丝虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"肺动脉高压","raw_predicate":"引起","basis":"direct","derived_from":null,"evidence":"P35@184/1","subject_span":{"start":169,"end":172,"text":"心丝虫"},"object_span":{"start":186,"end":191,"text":"肺动脉高压"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E42","source":"N20","target":"N22","subject":"心丝虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"血栓","raw_predicate":"引起","basis":"direct","derived_from":null,"evidence":"P35@184/1","subject_span":{"start":169,"end":172,"text":"心丝虫"},"object_span":{"start":192,"end":194,"text":"血栓"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E43","source":"N20","target":"N23","subject":"心丝虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"心脏衰竭","raw_predicate":"导致","basis":"direct","derived_from":null,"evidence":"P35@198/1","subject_span":{"start":169,"end":172,"text":"心丝虫"},"object_span":{"start":200,"end":204,"text":"心脏衰竭"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E44","source":"N20","target":"N24","subject":"心丝虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"腹水","raw_predicate":"导致","basis":"direct","derived_from":null,"evidence":"P35@198/1","subject_span":{"start":169,"end":172,"text":"心丝虫"},"object_span":{"start":205,"end":207,"text":"腹水"},"mapping_status":"needs_review","review_status":"unreviewed"},{"id":"E45","source":"N25","target":"N26","subject":"幼虫","predicate":"引起病理状态","predicate_id":"PR-efff4887f9554651","object":"肺部感染","raw_predicate":"引起","basis":"direct","derived_from":null,"evidence":"P35@218/1","subject_span":{"start":209,"end":211,"text":"幼虫"},"object_span":{"start":220,"end":224,"text":"肺部感染"},"mapping_status":"needs_review","review_status":"unreviewed"}],"evidence":{"P33@70/1":{"unit":"P33","location":"3.1.1  疾病情况","clause":{"text":"虱、蚤、蜱虫叮咬皮肤，主要引起犬猫皮肤的机械性刺激","start":57,"end":82},"trigger":{"text":"引起","start":70,"end":72},"previous":null,"subjects":[{"start":57,"end":58,"text":"虱"},{"start":59,"end":60,"text":"蚤"},{"start":61,"end":63,"text":"蜱虫"}],"objects":[{"start":77,"end":82,"text":"机械性刺激"}],"members":[],"qualifiers":[{"start":63,"end":67,"text":"叮咬皮肤"},{"start":68,"end":70,"text":"主要"}]},"P33@121/1":{"unit":"P33","location":"3.1.1  疾病情况","clause":{"text":"体外寄生虫的活动会对皮肤产生刺激，引起动物瘙痒","start":104,"end":127},"trigger":{"text":"引起","start":121,"end":123},"previous":null,"subjects":[{"start":104,"end":109,"text":"体外寄生虫"}],"objects":[{"start":125,"end":127,"text":"瘙痒"}],"members":[],"qualifiers":[{"start":110,"end":112,"text":"活动"}]},"P33@180/1":{"unit":"P33","location":"3.1.1  疾病情况","clause":{"text":"有些体外寄生虫，如虱、蚤、蜱虫等，还会吸食动物血液，病程长的会引起动物贫血","start":149,"end":186},"trigger":{"text":"引起","start":180,"end":182},"previous":null,"subjects":[{"start":151,"end":156,"text":"体外寄生虫"}],"objects":[{"start":184,"end":186,"text":"贫血"}],"members":[],"qualifiers":[{"start":149,"end":151,"text":"有些"},{"start":175,"end":179,"text":"病程长的"}]},"P33@192/1":{"unit":"P33","location":"3.1.1  疾病情况","clause":{"text":"有些体外寄生虫，如虱、蚤、蜱虫等，还会吸食动物血液，病程长的会引起动物贫血，严重的甚至导致死亡","start":149,"end":196},"trigger":{"text":"导致","start":192,"end":194},"previous":null,"subjects":[{"start":151,"end":156,"text":"体外寄生虫"}],"objects":[{"start":194,"end":196,"text":"死亡"}],"members":[],"qualifiers":[{"start":149,"end":151,"text":"有些"},{"start":175,"end":179,"text":"病程长的"},{"start":187,"end":190,"text":"严重的"},{"start":190,"end":192,"text":"甚至"}]},"P35@45/1":{"unit":"P35","location":"3.1.1  疾病情况","clause":{"text":"肠道寄生虫主要导致动物出现食欲下降、精神差、营养不良、腹泻、便血等症状","start":38,"end":73},"trigger":{"text":"导致","start":45,"end":47},"previous":{"text":"肠道寄生虫病是猫多发的疾病之一，主要病原包括蛔虫、绦虫、钩虫、球虫、吸虫等。","start":0,"end":38},"subjects":[{"start":38,"end":43,"text":"肠道寄生虫"}],"objects":[{"start":51,"end":55,"text":"食欲下降"},{"start":56,"end":59,"text":"精神差"},{"start":60,"end":64,"text":"营养不良"},{"start":65,"end":67,"text":"腹泻"},{"start":68,"end":70,"text":"便血"}],"members":[{"start":22,"end":24,"text":"蛔虫"},{"start":25,"end":27,"text":"绦虫"},{"start":28,"end":30,"text":"钩虫"},{"start":31,"end":33,"text":"球虫"},{"start":34,"end":36,"text":"吸虫"}],"qualifiers":[{"start":43,"end":45,"text":"主要"}]},"P35@95/1":{"unit":"P35","location":"3.1.1  疾病情况","clause":{"text":"钩虫和吸虫还会吸附在肠壁，吸食动物血液，导致动物出现严重的贫血","start":75,"end":106},"trigger":{"text":"导致","start":95,"end":97},"previous":null,"subjects":[{"start":75,"end":77,"text":"钩虫"},{"start":78,"end":80,"text":"吸虫"}],"objects":[{"start":104,"end":106,"text":"贫血"}],"members":[],"qualifiers":[{"start":101,"end":104,"text":"严重的"}]},"P35@109/1":{"unit":"P35","location":"3.1.1  疾病情况","clause":{"text":"钩虫和吸虫还会吸附在肠壁，吸食动物血液，导致动物出现严重的贫血，甚至导致死亡","start":75,"end":113},"trigger":{"text":"导致","start":109,"end":111},"previous":null,"subjects":[{"start":75,"end":77,"text":"钩虫"},{"start":78,"end":80,"text":"吸虫"}],"objects":[{"start":111,"end":113,"text":"死亡"}],"members":[],"qualifiers":[{"start":82,"end":94,"text":"吸附在肠壁，吸食动物血液"},{"start":107,"end":109,"text":"甚至"}]},"P35@184/1":{"unit":"P35","location":"3.1.1  疾病情况","clause":{"text":"心丝虫主要寄生在心脏和肺动脉，引起肺动脉高压、血栓","start":169,"end":194},"trigger":{"text":"引起","start":184,"end":186},"previous":null,"subjects":[{"start":169,"end":172,"text":"心丝虫"}],"objects":[{"start":186,"end":191,"text":"肺动脉高压"},{"start":192,"end":194,"text":"血栓"}],"members":[],"qualifiers":[{"start":172,"end":183,"text":"主要寄生在心脏和肺动脉"}]},"P35@198/1":{"unit":"P35","location":"3.1.1  疾病情况","clause":{"text":"心丝虫主要寄生在心脏和肺动脉，引起肺动脉高压、血栓，严重的导致心脏衰竭、腹水等","start":169,"end":208},"trigger":{"text":"导致","start":198,"end":200},"previous":null,"subjects":[{"start":169,"end":172,"text":"心丝虫"}],"objects":[{"start":200,"end":204,"text":"心脏衰竭"},{"start":205,"end":207,"text":"腹水"}],"members":[],"qualifiers":[{"start":195,"end":198,"text":"严重的"}]},"P35@218/1":{"unit":"P35","location":"3.1.1  疾病情况","clause":{"text":"幼虫会进入至肺部，引起肺部感染","start":209,"end":224},"trigger":{"text":"引起","start":218,"end":220},"previous":null,"subjects":[{"start":209,"end":211,"text":"幼虫"}],"objects":[{"start":220,"end":224,"text":"肺部感染"}],"members":[],"qualifiers":[{"start":212,"end":217,"text":"进入至肺部"}]}}},"audit":{"units":388,"focused_units":6,"occurrences":16,"empty":["P35@258","T1R5C3@0","T1R9C3@19","P128@48","P128@112","P136@8"],"requests":17,"retries":0,"seconds":151.69,"prompt_tokens":11563,"completion_tokens":5545,"reasoning_tokens":5021,"nodes":26,"edges":45,"events":10,"basis":{"direct":20,"expanded":25},"binding_status":{"needs_review":45},"rejected":[],"examples":[{"subject":"吸虫","object":"食欲下降","id":"E12","basis":"expanded"},{"subject":"吸虫","object":"精神差","id":"E18","basis":"expanded"},{"subject":"吸虫","object":"营养不良","id":"E24","basis":"expanded"},{"subject":"吸虫","object":"腹泻","id":"E30","basis":"expanded"},{"subject":"蛔虫","object":"食欲下降","id":"E08","basis":"expanded"},{"subject":"蛔虫","object":"精神差","id":"E14","basis":"expanded"},{"subject":"蛔虫","object":"营养不良","id":"E20","basis":"expanded"},{"subject":"蛔虫","object":"腹泻","id":"E26","basis":"expanded"}],"example_hits":8,"example_direct_hits":0,"baselines":{"ontology":{"total":0,"literal_matches":0,"mapped":0,"example_hits":0},"open":{"total":43,"literal_matches":3,"mapped":0,"example_hits":0}},"controls":{"run-a":{"units":388,"focused_units":6,"occurrences":16,"empty":["P35@258","T1R5C3@0","T1R9C3@19","P128@48","P128@112","P136@8"],"requests":17,"retries":0,"seconds":34.42,"prompt_tokens":11563,"completion_tokens":552,"reasoning_tokens":0,"nodes":26,"edges":45,"events":10,"basis":{"direct":20,"expanded":25},"binding_status":{"needs_review":45},"rejected":[{"focus":"P33@192","subject":"体外寄生虫","object":"贫血","reason":"object_scope:not_in_source"},{"focus":"P35@109","subject":"钩虫","object":"贫血","reason":"object_scope:not_in_source"},{"focus":"P35@109","subject":"吸虫","object":"贫血","reason":"object_scope:not_in_source"}],"examples":[{"subject":"吸虫","object":"食欲下降","id":"E12","basis":"expanded"},{"subject":"吸虫","object":"精神差","id":"E18","basis":"expanded"},{"subject":"吸虫","object":"营养不良","id":"E24","basis":"expanded"},{"subject":"吸虫","object":"腹泻","id":"E30","basis":"expanded"},{"subject":"蛔虫","object":"食欲下降","id":"E08","basis":"expanded"},{"subject":"蛔虫","object":"精神差","id":"E14","basis":"expanded"},{"subject":"蛔虫","object":"营养不良","id":"E20","basis":"expanded"},{"subject":"蛔虫","object":"腹泻","id":"E26","basis":"expanded"}],"example_hits":8,"example_direct_hits":0,"matched_primary_ids":["E01","E02","E03","E04","E05","E06","E07","E08","E09","E10","E11","E12","E13","E14","E15","E16","E17","E18","E19","E20","E21","E22","E23","E24","E25","E26","E27","E28","E29","E30","E31","E32","E33","E34","E35","E36","E37","E38","E39","E40","E41","E42","E43","E44","E45"]},"run-b":{"units":388,"focused_units":6,"occurrences":16,"empty":["P35@218","P35@258","T1R5C3@0","T1R9C3@19","P128@48","P128@112","P136@8"],"requests":17,"retries":0,"seconds":33.84,"prompt_tokens":11563,"completion_tokens":512,"reasoning_tokens":0,"nodes":24,"edges":44,"events":9,"basis":{"direct":19,"expanded":25},"binding_status":{"needs_review":44},"rejected":[{"focus":"P33@192","subject":"体外寄生虫","object":"贫血","reason":"object_scope:not_in_source"},{"focus":"P35@109","subject":"钩虫","object":"贫血","reason":"object_scope:not_in_source"},{"focus":"P35@109","subject":"吸虫","object":"贫血","reason":"object_scope:not_in_source"}],"examples":[{"subject":"吸虫","object":"食欲下降","id":"E12","basis":"expanded"},{"subject":"吸虫","object":"精神差","id":"E18","basis":"expanded"},{"subject":"吸虫","object":"营养不良","id":"E24","basis":"expanded"},{"subject":"吸虫","object":"腹泻","id":"E30","basis":"expanded"},{"subject":"蛔虫","object":"食欲下降","id":"E08","basis":"expanded"},{"subject":"蛔虫","object":"精神差","id":"E14","basis":"expanded"},{"subject":"蛔虫","object":"营养不良","id":"E20","basis":"expanded"},{"subject":"蛔虫","object":"腹泻","id":"E26","basis":"expanded"}],"example_hits":8,"example_direct_hits":0,"matched_primary_ids":["E01","E02","E03","E04","E05","E06","E07","E08","E09","E10","E11","E12","E13","E14","E15","E16","E17","E18","E19","E20","E21","E22","E23","E24","E25","E26","E27","E28","E29","E30","E31","E32","E33","E34","E35","E36","E37","E38","E39","E40","E41","E42","E43","E44"]}}}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {graph:g,audit:a}=JSON.parse($("data").textContent);
+const esc=value=>String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const nodes=Object.fromEntries(g.nodes.map(n=>[n.id,n])), edges=Object.fromEntries(g.edges.map(e=>[e.id,e]));
+const samples=a.examples.map(ex=>edges[ex.id]).filter(Boolean);
+const views=[
+  ["示例",samples],["原文直述",g.edges.filter(e=>e.basis==="direct")],
+  ["成员展开",g.edges.filter(e=>e.basis==="expanded")],["全部",g.edges]
+];
+const captions={direct:"原文直述",expanded:"成员展开"};
+const pc=g.ontology.predicate, effort=g.generation.reasoning_effort;
+const label=e=>'<span class="tag '+e.basis+'">'+captions[e.basis]+'</span>';
+const qualifiers=ev=>ev.qualifiers.map(q=>esc(q.text)).join(" · ")||"—";
+let mode=samples.length?0:3, chosen=views[mode][1][0];
+$("model").textContent="Qwen4 · "+(effort?"Thinking "+effort:"Thinking 关闭");
+$("source").textContent=g.document.name+"　·　本体 v"+g.ontology.ontology_version+"　·　类修订 "+g.ontology.class_revision;
+const metrics=[[new Set(g.edges.map(e=>e.source)).size,"病原节点"],[new Set(g.edges.map(e=>e.target)).size,"病理节点"],[g.edges.length,"候选关系"],[a.example_hits+" / "+a.examples.length,"示例命中"]];
+$("stats").innerHTML=metrics.map(([n,k])=>'<div><b>'+n+'</b><span>'+k+'</span></div>').join("");
+$("foot").textContent="已扫描 "+a.units+" 个文档单元，在 "+a.occurrences+" 处匹配已发布表达。共调用模型 "+a.requests+" 次，耗时 "+a.seconds+" 秒。所有关系均为文档候选，尚未写入工作台或发布为本体知识。";
+function mark(piece,spans){
+  let p=piece.start,s="";
+  for(const [m,style] of spans.sort((a,b)=>a[0].start-b[0].start)){
+    s+=esc(piece.text.slice(p-piece.start,m.start-piece.start))+'<mark class="'+style+'">'+esc(m.text)+'</mark>';
+    p=m.end;
+  }
+  return s+esc(piece.text.slice(p-piece.start));
+}
+function detail(){
+  const e=chosen,ev=g.evidence[e.evidence],parent=edges[e.derived_from];
+  const sub=nodes[e.source],obj=nodes[e.target];
+  let note="",extra="";
+  if(parent){
+    extra='<div class="excerpt"><span class="meta">前句列举的病原</span><blockquote>'+mark(ev.previous,[[e.subject_span,"s"]])+'</blockquote></div>';
+    note='<p class="note">原文用“'+esc(parent.subject)+'”统称描述症状。将这条关系展开到“'+esc(e.subject)+'”需要复核，原文没有逐个病原作出断言。</p>';
+  }
+  const proof=mark(ev.clause,[[parent?parent.subject_span:e.subject_span,"s"],[ev.trigger,"p"],[e.object_span,"o"]]);
+  const binding=n=>esc(n.name)+(n.active_type_id===n.class_id?"已匹配":"待核");
+  const status=e.mapping_status==="mapped"?"类型匹配":"类型待核";
+  $("detail").innerHTML='<div class="row title"><h2>原文依据</h2><div class="row"><span class="meta">'+e.id+'</span>'+label(e)+'</div></div>'+
+    '<div class="name"><strong>'+esc(e.subject)+'</strong><small>— '+esc(pc.name)+' →</small><b>'+esc(e.object)+'</b></div>'+
+    '<p class="sub">'+esc(ev.location)+'　·　'+esc(ev.unit)+'</p>'+extra+
+    '<div class="excerpt"><span class="meta">因果表述</span><blockquote>'+proof+'</blockquote></div>'+note+
+    '<dl><dt>原文限定</dt><dd>'+qualifiers(ev)+'</dd>'+
+    (parent?'<dt>来源关系</dt><dd><button id="origin">'+parent.id+' · '+esc(parent.subject)+' → '+esc(parent.object)+' ↗</button></dd>':'')+
+    '<dt>工作台</dt><dd>'+status+' · 事实待审核</dd><dt>生效类型</dt><dd>'+binding(sub)+'　'+binding(obj)+'</dd>'+
+    '<dt>原文位置</dt><dd>'+ev.unit+' · '+esc(ev.trigger.text)+' ['+ev.trigger.start+', '+ev.trigger.end+')</dd></dl>';
+  if(parent)$("origin").onclick=()=>change(1,parent);
+}
+function draw(){
+  const svg=$("network"), current=views[mode][1];
+  const w=Math.max(280,svg.clientWidth), small=w<500, nw=small?Math.min(114,w*.33):Math.min(165,w*.267);
+  const pad=small?3:14;
+  const members=k=>[...new Set(current.map(e=>e[k]))];
+  const ss=members("source"),tt=members("target"),length=Math.max(ss.length,tt.length);
+  const step=small?47:51, height=Math.max(small?286:354,step*length+64);
+  const left=pad+nw, right=w-pad-nw;
+  const y=(idx,n)=>48+(height-60)*(idx+.5)/n;
+  svg.setAttribute("viewBox","0 0 "+w+" "+height);
+  svg.setAttribute("height",height);
+  let s='<defs>';
+  for(const [k,color] of [["direct","#167c74"],["expanded","#ac6620"]]){
+    s+='<marker id="'+k+'" markerWidth="7" markerHeight="8" refX="6.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 4L0 8Z" fill="'+color+'"/></marker>';
+  }
+  s+='</defs>';
+  const heading=(x,t,c)=>'<text x="'+x+'" y="30" text-anchor="middle" fill="'+c+'" font-size="'+(small?11:13)+'">'+esc(t)+'</text>';
+  s+=heading(pad+nw/2,g.ontology.subject.name,"#00695e")+heading(w/2,pc.name+" →","#516e77")+heading(w-pad-nw/2,g.ontology.object.name,"#24589b");
+  for(const e of [...current].sort((a,b)=>Number(a===chosen)-Number(b===chosen))){
+    const a=y(ss.indexOf(e.source),ss.length),b=y(tt.indexOf(e.target),tt.length),mid=w/2;
+    const d="M"+left+" "+a+" C"+mid+" "+a+" "+mid+" "+b+" "+(right-2)+" "+b;
+    const on=e===chosen,near=e.source===chosen.source||e.target===chosen.target,ex=e.basis==="expanded";
+    const title=esc(e.subject+" → "+e.object+" · "+captions[e.basis]);
+    s+='<g data-edge="'+e.id+'" class="edge" role="button" aria-label="'+title+'"><title>'+title+'</title><path d="'+d+'" fill="none" stroke="'+(ex?"#ac6620":"#167c74")+'" stroke-width="'+(on?3:1.6)+'" opacity="'+(on?1:near?.6:.27)+'" '+(ex?'stroke-dasharray="6 4" ':'')+' marker-end="url(#'+e.basis+')"/><path d="'+d+'" stroke="transparent" stroke-width="11" fill="none"/></g>';
+  }
+  function box(id,x,cy,side){
+    const on=chosen[side]===id,subject=side==="source";
+    const color=subject?"#00695e":"#24589b",fill=on?color:subject?"#e9f7f3":"#eef4fd";
+    const name=esc(nodes[id].name),ht=small?34:38;
+    return '<g tabindex="0" role="button" aria-pressed="'+on+'" data-'+side+'="'+id+'" aria-label="'+name+'" transform="translate('+x+' '+cy+')">'+
+      '<rect width="'+nw+'" height="'+ht+'" y="'+(-ht/2)+'" rx="9" fill="'+fill+'" stroke="'+(on?color:subject?"#acdad0":"#bacfec")+'"/>'+
+      '<text x="'+(nw/2)+'" text-anchor="middle" y="5" fill="'+(on?"white":color)+'" font-size="'+(small?12:15)+'">'+name+'</text></g>';
+  }
+  ss.forEach((k,i)=>s+=box(k,pad,y(i,ss.length),"source"));
+  tt.forEach((k,i)=>s+=box(k,right,y(i,tt.length),"target"));
+  svg.innerHTML=s;
+}
+function table(){
+  const items=views[mode][1],query=$("filter").value.trim().toLowerCase();
+  const rows=items.filter(e=>[e.id,e.subject,e.object,g.evidence[e.evidence].unit].join(" ").toLowerCase().includes(query));
+  $("count").textContent=rows.length+" / "+items.length+" 条";
+  $("body").innerHTML=rows.map(e=>{
+    const ev=g.evidence[e.evidence];
+    return '<tr data-edge="'+e.id+'" class="'+(e===chosen?"pick":"")+'"><td><button aria-label="查看 '+esc(e.subject+" "+e.object)+'">'+e.id+'</button></td><td>'+esc(e.subject)+'</td><td>'+esc(e.predicate)+'</td><td>'+esc(e.object)+'</td><td>'+label(e)+'</td><td>'+esc(ev.unit)+'</td><td>'+qualifiers(ev)+'</td></tr>';
+  }).join("")||'<tr><td colspan="7">此范围内没有匹配的关系。</td></tr>';
+}
+function change(next,e){
+  if(mode!==next)$("filter").value="";
+  mode=next; chosen=e||views[next][1][0];
+  $("tabs").innerHTML=views.map(([name,set],i)=>'<button data-mode="'+i+'" aria-pressed="'+(i===mode)+'" '+(set.length?"":"disabled")+'>'+name+'<span>'+set.length+'</span></button>').join("");
+  draw();detail();table();
+}
+function choose(t){
+  const current=views[mode][1];
+  if(t.dataset.edge)return edges[t.dataset.edge];
+  for(const k of ["source","target"]){
+    const other=k==="source"?"target":"source",id=t.dataset[k];
+    if(id)return current.find(e=>e[k]===id&&e[other]===chosen[other])||current.find(e=>e[k]===id);
+  }
+}
+$("network").onclick=ev=>{
+  const t=ev.target.closest("g[role=button]");
+  if(t)change(mode,choose(t));
+};
+$("network").onkeydown=ev=>{
+  if(ev.key==="Enter"||ev.key===" "){
+    ev.preventDefault();const t=ev.target;
+    const k=t.dataset.source?"source":"target",id=t.dataset[k];
+    if(id){change(mode,choose(t));$("network").querySelector("[data-"+k+"="+id+"]").focus()}
+  }
+};
+$("tabs").onclick=ev=>{
+  const btn=ev.target.closest("button");
+  if(btn){const i=Number(btn.dataset.mode);change(i,views[i][1].includes(chosen)?chosen:null);}
+};
+$("body").onclick=ev=>{
+  const tr=ev.target.closest("tr[data-edge]");
+  if(tr){change(mode,choose(tr));$("detail").scrollIntoView({block:"nearest"});}
+};
+$("filter").oninput=table;
+window.addEventListener("resize",draw);
+change(mode);
+</script>
+</body>
+</html>

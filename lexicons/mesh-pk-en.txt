@@ -1,0 +1,66 @@
+# NLM MeSH 2026, desc2026.gz. Descriptor headings and all TermList strings for these seven records.
+# D001682
+Biological Availability
+Availability, Biological
+Availabilities, Biological
+Biological Availabilities
+Bioavailability
+Bioavailabilities
+Physiologic Availability
+Availability, Biologic
+Availabilities, Biologic
+Biologic Availabilities
+Biologic Availability
+Availability, Physiologic
+Availabilities, Physiologic
+Physiologic Availabilities
+Availability Equivalency
+Availability Equivalencies
+Equivalencies, Availability
+Equivalency, Availability
+# D006207
+Half-Life
+Half Life
+Half-Lifes
+Halflife
+Halflifes
+# D008657
+Metabolic Clearance Rate
+Clearance Rate, Metabolic
+Clearance Rates, Metabolic
+Metabolic Clearance Rates
+Rate, Metabolic Clearance
+Rates, Metabolic Clearance
+Total Body Clearance Rate
+# D019540
+Area Under Curve
+Area Under Curves
+Curve, Area Under
+Curves, Area Under
+Under Curve, Area
+Under Curves, Area
+AUC
+# D010599
+Pharmacokinetics
+Drug Kinetics
+Kinetics, Drug
+LADMER
+Liberation, Absorption, Distribution, Metabolism, Elimination, and Response
+ADMET
+ADME-Tox
+Absorption, Distribution, Metabolism, Elimination, and Toxicology
+ADME
+Absorption, Distribution, Metabolism, and Elimination
+# D014018
+Tissue Distribution
+Distributions, Tissue
+Distribution, Tissue
+Tissue Distributions
+# D004305
+Dose-Response Relationship, Drug
+Dose-Response Relationships, Drug
+Drug Dose-Response Relationship
+Drug Dose-Response Relationships
+Relationship, Drug Dose-Response
+Relationships, Drug Dose-Response
+Dose Response Relationship, Drug

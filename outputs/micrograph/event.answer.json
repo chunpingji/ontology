@@ -1,0 +1,22 @@
+{
+  "relations": [
+    {
+      "subject_type": "病原/感染对象",
+      "subjects": [
+        "肠道寄生虫"
+      ],
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "objects": [
+        "食欲下降",
+        "精神差",
+        "营养不良",
+        "腹泻",
+        "便血"
+      ],
+      "qualifiers": [
+        "主要"
+      ]
+    }
+  ]
+}

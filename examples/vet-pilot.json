@@ -1,0 +1,24 @@
+{
+  "domain": "vet",
+  "library": "research",
+  "version": "v1.2.2",
+  "predicates": [
+    {"id":"vet:ingredient","name":"含有活性成分","definition":"产品陈述中明确标注的活性成分。排除一般的包含、辅料、代号相同及产品组关系。","subject_type":"产品名称","object_type":"","zh":["活性成分为","活性成分包括"],"en":["has active ingredient","contains the active ingredient"]},
+    {"id":"vet:form","name":"具有剂型","definition":"从明确的产品名称指向该产品使用的剂型。","subject_type":"产品名称","object_type":"剂型名称","zh":["剂型为","剂型是"],"en":["has dosage form"]},
+    {"id":"vet:route","name":"采用给药途径","definition":"从产品名称指向文档明确陈述的给药途径。","subject_type":"产品名称","object_type":"给药术语","zh":["给药途径为","给药方式为"],"en":["is administered via"]},
+    {"id":"vet:treat","name":"用于治疗","definition":"文档中陈述的治疗用途，保留原文的否定、计划和适用条件。","subject_type":"","object_type":"疾病/病理概念","zh":["用以治疗"],"en":["is used to treat","is indicated for the treatment of"]},
+    {"id":"vet:prevent","name":"用于预防","definition":"文档中陈述的预防用途，保留原文的否定、计划和适用条件。","subject_type":"","object_type":"疾病/病理概念","zh":["用以预防"],"en":["is used to prevent"]},
+    {"id":"vet:location","name":"寄生于","definition":"病原或寄生虫寄居于原文明确定位的部位或宿主。","subject_type":"病原/感染对象","object_type":"","zh":["寄生在"],"en":["lives as a parasite in","parasitizes"]},
+    {"id":"vet:causes","name":"引起病理状态","definition":"文档明确陈述的病原到疾病或病理状态的因果方向。一般相关性不作因果解释。","subject_type":"病原/感染对象","object_type":"疾病/病理概念","zh":["引起","导致","诱发"],"en":["causes","induces"]},
+    {"id":"vet:class","name":"属于注册分类","definition":"药品属于某项兽药注册分类。只在两个类型均可确认时归一。","subject_type":"产品名称","object_type":"兽药注册分类","zh":["属于"],"en":["is classified under"]},
+    {"id":"vet:pathogen","name":"病原包括","definition":"疾病指向致病生物，保留原文列举限定。与病原引起疾病的表达方向相反。","subject_type":"疾病/病理概念","object_type":"病原/感染对象","zh":["主要病原包括","病原体包括"],"en":["has causative agent"]}
+  ],
+  "classes": {
+    "病原/感染对象":["心丝虫","蛔虫","绦虫","钩虫","球虫","吸虫"],
+    "疾病/病理概念":["肠道寄生虫病","猫体内外寄生虫感染","肺动脉高压","血栓","肺部感染"],
+    "剂型名称":["外用滴剂","滴剂","喷剂"],
+    "制剂组成类型":["复方制剂"],
+    "给药术语":["经皮给药","口服"]
+  },
+  "instances":{"产品名称":["EF滴剂"]}
+}

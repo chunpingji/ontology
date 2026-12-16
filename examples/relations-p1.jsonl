@@ -1,0 +1,20 @@
+{"source":"sample","unit":"P31","excerpt":"2020年宠物猫的数量为5806万只","facts":[["宠物猫的数量","为","5806万只",{"qualifier":"2020年"}]]}
+{"source":"sample","unit":"P31","excerpt":"2023年宠物猫数量为6980万只","facts":[["宠物猫数量","为","6980万只",{"qualifier":"2023年"}]]}
+{"source":"sample","unit":"P33","excerpt":"有些体外寄生虫还会充当中间宿主传播血液寄生虫病","facts":[["体外寄生虫","充当","中间宿主",{"qualifier":"有些"}],["体外寄生虫","传播","血液寄生虫病",{"qualifier":"有些"}]]}
+{"source":"sample","unit":"P33","excerpt":"严重的螨虫感染，如疥螨病和蠕形螨病，不及时治疗会漫及动物全身","facts":[["严重的螨虫感染","漫及","动物全身",{"condition":"不及时治疗","modality":"条件"}]]}
+{"source":"sample","unit":"P35","excerpt":"肠道寄生虫病是猫多发的疾病之一","facts":[["肠道寄生虫病","是","猫多发的疾病之一"]]}
+{"source":"sample","unit":"P35","excerpt":"心丝虫病经跳蚤或蚊虫叮咬传播也可感染人类","facts":[["心丝虫病","感染","人类",{"qualifier":"可"}]]}
+{"source":"sample","unit":"P37","excerpt":"猫需要防治的体内外寄生虫具有多样性","facts":[["体内外寄生虫","具有","多样性",{"qualifier":"猫需要防治的"}]]}
+{"source":"sample","unit":"P37","excerpt":"多次给药容易产生药品漏服、宠物应激等问题","facts":[["多次给药","产生","药品漏服",{"qualifier":"容易"}],["多次给药","产生","宠物应激",{"qualifier":"容易"}]]}
+{"source":"sample","unit":"P48","excerpt":"国内驱虫药品市场常年被进口产品垄断","facts":[["进口产品","垄断","国内驱虫药品市场",{"qualifier":"常年"}]]}
+{"source":"sample","unit":"P48","excerpt":"国外企业产品多呈丰富多元化的特点","facts":[["国外企业产品","呈","丰富多元化的特点",{"qualifier":["多",6]}]]}
+{"source":"sample","unit":"P87","excerpt":"不存在适口性、喂药困难等问题","pending":[[null,"存在","适口性",{"polarity":"否定"}],[null,"存在","喂药困难",{"polarity":"否定"}]]}
+{"source":"sample","unit":"P138","excerpt":"有些人兽共患病甚至威胁到人类的健康","facts":[["人兽共患病","威胁到","人类的健康",{"qualifier":"有些"}]]}
+{"source":"sample","unit":"P151","excerpt":"药品经济学在评估经济负担问题上具有至关重要的作用","facts":[["药品经济学","具有","至关重要的作用",{"qualifier":"在评估经济负担问题上"}]]}
+{"source":"sample","unit":"P41","excerpt":"目前治疗体内外寄生虫感染的药物大致有以下几类：。","facts":[]}
+{"source":"sample","unit":"P85","excerpt":"由可知我司拟开发的均有效，与进口的一致，相较于国内上市的其他滴剂，更广。","facts":[]}
+{"source":"sample","unit":"P94","excerpt":"3.3.4.1  A给药剂量选择依据","facts":[]}
+{"source":"sample","unit":"P96","excerpt":"上市用于给药剂量均为，给药周期均为。","facts":[]}
+{"source":"sample","unit":"P100","excerpt":"国内进口的；我司开发目标，因此需要对进行筛选。","facts":[]}
+{"source":"sample","unit":"P114","excerpt":"3.3.6  两种活性成分相互作用关系","facts":[]}
+{"source":"sample","unit":"P153","excerpt":"综上所述，我司拟开发，安全有效，临床给药便捷，具有很大的临床意义。","facts":[]}

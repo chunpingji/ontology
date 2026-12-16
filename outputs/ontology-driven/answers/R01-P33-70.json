@@ -1,0 +1,40 @@
+{
+  "relations": [
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "虱",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "机械性刺激",
+      "stance": "陈述",
+      "qualifiers": [
+        "主要",
+        "犬猫皮肤的"
+      ]
+    },
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "蚤",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "机械性刺激",
+      "stance": "陈述",
+      "qualifiers": [
+        "主要",
+        "犬猫皮肤的"
+      ]
+    },
+    {
+      "subject_type": "病原/感染对象",
+      "subject": "蜱虫",
+      "predicate": "引起病理状态",
+      "object_type": "疾病/病理概念",
+      "object": "机械性刺激",
+      "stance": "陈述",
+      "qualifiers": [
+        "主要",
+        "犬猫皮肤的"
+      ]
+    }
+  ]
+}

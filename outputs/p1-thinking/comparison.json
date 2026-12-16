@@ -1,0 +1,100 @@
+{
+  "segments": 59,
+  "matched_requests": 62,
+  "first": {
+    "outcomes": {
+      "on_only": 15,
+      "both": 42,
+      "off_only": 2
+    },
+    "discordant": 17,
+    "exact_p": 0.002349853515625
+  },
+  "after_retry": {
+    "outcomes": {
+      "on_only": 7,
+      "both": 52
+    },
+    "discordant": 7,
+    "exact_p": 0.015625
+  },
+  "discovery_pairs": {
+    "complete": {
+      "complete": 36,
+      "empty": 14
+    },
+    "empty": {
+      "empty": 2
+    },
+    "partial": {
+      "complete": 5,
+      "empty": 2
+    }
+  },
+  "off": {
+    "first_valid": 44,
+    "primary_valid": 52,
+    "primary_failed": [
+      "P31_0",
+      "P31_67",
+      "P37_0",
+      "P100_0",
+      "P115_0",
+      "P138_36",
+      "P138_91"
+    ],
+    "supplements": 6,
+    "supplement_failures": 0,
+    "all_valid": 52,
+    "primary_seconds": 381.3246884000073,
+    "first_seconds": 318.0617723000105,
+    "model_seconds": 439.0560274999989,
+    "segment_p50": 5.37238570000045,
+    "segment_p95": 21.394663900000523,
+    "reasoning_tokens": 0,
+    "reasoning_p50": 0,
+    "reasoning_p95": 0,
+    "reasoning_max": 0,
+    "reasoning_at_max": 80,
+    "reasoning_nonzero": 0,
+    "reported": 80,
+    "reasoning_present": 0,
+    "other_output_tokens": 13727,
+    "service_prompt_seconds": 150.89090000000002,
+    "service_decode_seconds": 170.57490000000004,
+    "timing_samples": 80,
+    "cached_prompt_tokens": 16900,
+    "finish": {
+      "stop": 80
+    }
+  },
+  "on": {
+    "first_valid": 57,
+    "primary_valid": 59,
+    "primary_failed": [],
+    "supplements": 6,
+    "supplement_failures": 0,
+    "all_valid": 59,
+    "primary_seconds": 1330.5066585000077,
+    "first_seconds": 1270.4048313000076,
+    "model_seconds": 1464.5006799000148,
+    "segment_p50": 24.893092300000717,
+    "segment_p95": 52.7749445999998,
+    "reasoning_tokens": 51559,
+    "reasoning_p50": 1041,
+    "reasoning_p95": 1041,
+    "reasoning_max": 1041,
+    "reasoning_at_max": 34,
+    "reasoning_nonzero": 67,
+    "reported": 67,
+    "reasoning_present": 67,
+    "other_output_tokens": 6293,
+    "service_prompt_seconds": 193.78289999999996,
+    "service_decode_seconds": 1170.5626000000002,
+    "timing_samples": 67,
+    "cached_prompt_tokens": 4426,
+    "finish": {
+      "stop": 67
+    }
+  }
+}

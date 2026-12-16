@@ -1,0 +1,684 @@
+{
+  "time": "2026-12-13T17:40:06+08:00",
+  "mode": "fixed_assertions",
+  "domain": "vet",
+  "task": "T-028",
+  "versions": {
+    "version": 0,
+    "classes": 108,
+    "libraries": {
+      "regulatory": "v1.0.0",
+      "research": "v1.2.2"
+    }
+  },
+  "pending": {
+    "predicate": 9,
+    "binding": 18
+  },
+  "sample": {
+    "tasks": 6,
+    "unique_documents": 1
+  },
+  "cases": [
+    {
+      "scope": "open_ie",
+      "changes": 9,
+      "warning_count": 0,
+      "total": 38,
+      "skipped": 0,
+      "before": {
+        "unmapped": 38,
+        "mapped_positions": 0
+      },
+      "after": {
+        "unmapped": 28,
+        "needs_review": 10,
+        "mapped_positions": 0
+      },
+      "delta": {
+        "same": 28,
+        "review": 10
+      },
+      "original": {
+        "unmapped": 38,
+        "mapped_positions": 0
+      }
+    },
+    {
+      "scope": "open_ie",
+      "changes": 27,
+      "warning_count": 17,
+      "total": 38,
+      "skipped": 0,
+      "before": {
+        "unmapped": 38,
+        "mapped_positions": 0
+      },
+      "after": {
+        "unmapped": 28,
+        "mapped": 9,
+        "needs_review": 1,
+        "mapped_positions": 3
+      },
+      "delta": {
+        "same": 28,
+        "added": 9,
+        "review": 1
+      },
+      "original": {
+        "unmapped": 38,
+        "mapped_positions": 0
+      }
+    },
+    {
+      "scope": "text",
+      "changes": 9,
+      "warning_count": 0,
+      "total": 50,
+      "skipped": 0,
+      "before": {
+        "unmapped": 50,
+        "mapped_positions": 0
+      },
+      "after": {
+        "unmapped": 34,
+        "needs_review": 16,
+        "mapped_positions": 0
+      },
+      "delta": {
+        "same": 34,
+        "review": 16
+      },
+      "original": {
+        "unmapped": 50,
+        "mapped_positions": 0
+      }
+    },
+    {
+      "scope": "text",
+      "changes": 27,
+      "warning_count": 17,
+      "total": 50,
+      "skipped": 0,
+      "before": {
+        "unmapped": 50,
+        "mapped_positions": 0
+      },
+      "after": {
+        "unmapped": 34,
+        "needs_review": 6,
+        "mapped": 10,
+        "mapped_positions": 4
+      },
+      "delta": {
+        "same": 34,
+        "review": 6,
+        "added": 10
+      },
+      "original": {
+        "unmapped": 50,
+        "mapped_positions": 0
+      }
+    },
+    {
+      "scope": "all",
+      "changes": 9,
+      "warning_count": 0,
+      "total": 75,
+      "skipped": 7,
+      "before": {
+        "unmapped": 68,
+        "mapped_positions": 0
+      },
+      "after": {
+        "unmapped": 52,
+        "needs_review": 16,
+        "mapped_positions": 0
+      },
+      "delta": {
+        "same": 52,
+        "review": 16
+      },
+      "original": {
+        "unmapped": 68,
+        "mapped_positions": 0
+      }
+    },
+    {
+      "scope": "all",
+      "changes": 27,
+      "warning_count": 17,
+      "total": 75,
+      "skipped": 7,
+      "before": {
+        "unmapped": 68,
+        "mapped_positions": 0
+      },
+      "after": {
+        "unmapped": 52,
+        "needs_review": 6,
+        "mapped": 10,
+        "mapped_positions": 4
+      },
+      "delta": {
+        "same": 52,
+        "review": 6,
+        "added": 10
+      },
+      "original": {
+        "unmapped": 68,
+        "mapped_positions": 0
+      }
+    }
+  ],
+  "graph": "d373bfa052c603090224fb9ed8afae7bf794a581b8d708c08dc290e15c799003",
+  "library": "research",
+  "library_version": "v1.2.2",
+  "task_version": 0,
+  "task_classes": 108,
+  "pipeline": "6",
+  "open_ie_effects": [
+    {
+      "id": "OC-33e00068b7a5454a",
+      "name": "含有活性成分",
+      "kind": "predicate",
+      "rows": 0,
+      "mapped": 0,
+      "positions": 0
+    },
+    {
+      "id": "OC-b7b310af7f0741c5",
+      "name": "具有剂型",
+      "kind": "predicate",
+      "rows": 0,
+      "mapped": 0,
+      "positions": 0
+    },
+    {
+      "id": "OC-6e63330e29c242b0",
+      "name": "采用给药途径",
+      "kind": "predicate",
+      "rows": 0,
+      "mapped": 0,
+      "positions": 0
+    },
+    {
+      "id": "OC-a56924cc9c514c80",
+      "name": "用于治疗",
+      "kind": "predicate",
+      "rows": 0,
+      "mapped": 0,
+      "positions": 0
+    },
+    {
+      "id": "OC-3f8292e8c7e54f92",
+      "name": "用于预防",
+      "kind": "predicate",
+      "rows": 0,
+      "mapped": 0,
+      "positions": 0
+    },
+    {
+      "id": "OC-d31203a1a8ae41ce",
+      "name": "寄生于",
+      "kind": "predicate",
+      "rows": 2,
+      "mapped": 2,
+      "positions": 1
+    },
+    {
+      "id": "OC-02f1a4fa146b42d1",
+      "name": "引起病理状态",
+      "kind": "predicate",
+      "rows": 3,
+      "mapped": 2,
+      "positions": 2
+    },
+    {
+      "id": "OC-5ae0190c1c07467d",
+      "name": "属于注册分类",
+      "kind": "predicate",
+      "rows": 0,
+      "mapped": 0,
+      "positions": 0
+    },
+    {
+      "id": "OC-5f19ece140a04dc1",
+      "name": "病原包括",
+      "kind": "predicate",
+      "rows": 5,
+      "mapped": 5,
+      "positions": 1
+    },
+    {
+      "id": "OC-ba11b8b6460f47ec",
+      "name": "心丝虫",
+      "kind": "binding",
+      "rows": 4,
+      "mapped": 4,
+      "positions": 2
+    },
+    {
+      "id": "OC-1f5b94493c5d465e",
+      "name": "蛔虫",
+      "kind": "binding",
+      "rows": 1,
+      "mapped": 1,
+      "positions": 1
+    },
+    {
+      "id": "OC-b2491b027ce245ca",
+      "name": "绦虫",
+      "kind": "binding",
+      "rows": 1,
+      "mapped": 1,
+      "positions": 1
+    },
+    {
+      "id": "OC-f5e171afc3844c0f",
+      "name": "钩虫",
+      "kind": "binding",
+      "rows": 1,
+      "mapped": 1,
+      "positions": 1
+    },
+    {
+      "id": "OC-4cded13e013e480a",
+      "name": "球虫",
+      "kind": "binding",
+      "rows": 1,
+      "mapped": 1,
+      "positions": 1
+    },
+    {
+      "id": "OC-bc030e69258f4479",
+      "name": "吸虫",
+      "kind": "binding",
+      "rows": 1,
+      "mapped": 1,
+      "positions": 1
+    },
+    {
+      "id": "OC-59df6b52e8f349ac",
+      "name": "肠道寄生虫病",
+      "kind": "binding",
+      "rows": 5,
+      "mapped": 5,
+      "positions": 1
+    },
+    {
+      "id": "OC-7ae69568ac3d4108",
+      "name": "猫体内外寄生虫感染",
+      "kind": "binding",
+      "rows": 0,
+      "mapped": 0,
+      "positions": 0
+    },
+    {
+      "id": "OC-fb865a585b0b44a7",
+      "name": "肺动脉高压",
+      "kind": "binding",
+      "rows": 1,
+      "mapped": 1,
+      "positions": 1
+    },
+    {
+      "id": "OC-ed40de565a4a402a",
+      "name": "血栓",
+      "kind": "binding",
+      "rows": 1,
+      "mapped": 1,
+      "positions": 1
+    },
+    {
+      "id": "OC-3cd982e027994e36",
+      "name": "肺部感染",
+      "kind": "binding",
+      "rows": 0,
+      "mapped": 0,
+      "positions": 0
+    },
+    {
+      "id": "OC-93d8806a22464a8e",
+      "name": "外用滴剂",
+      "kind": "binding",
+      "rows": 0,
+      "mapped": 0,
+      "positions": 0
+    },
+    {
+      "id": "OC-f5f507b3888f4564",
+      "name": "滴剂",
+      "kind": "binding",
+      "rows": 0,
+      "mapped": 0,
+      "positions": 0
+    },
+    {
+      "id": "OC-9df350edb0164f53",
+      "name": "喷剂",
+      "kind": "binding",
+      "rows": 0,
+      "mapped": 0,
+      "positions": 0
+    },
+    {
+      "id": "OC-bb9c3c77bc7842c1",
+      "name": "复方制剂",
+      "kind": "binding",
+      "rows": 0,
+      "mapped": 0,
+      "positions": 0
+    },
+    {
+      "id": "OC-af36dac396c6462e",
+      "name": "经皮给药",
+      "kind": "binding",
+      "rows": 0,
+      "mapped": 0,
+      "positions": 0
+    },
+    {
+      "id": "OC-2c3975b1554c4b43",
+      "name": "口服",
+      "kind": "binding",
+      "rows": 0,
+      "mapped": 0,
+      "positions": 0
+    },
+    {
+      "id": "OC-cad7e27a6b964620",
+      "name": "EF滴剂",
+      "kind": "binding",
+      "rows": 0,
+      "mapped": 0,
+      "positions": 0
+    }
+  ],
+  "affected_open_ie": [
+    {
+      "id": "F-932f3d95f7684a6b/R17",
+      "triple": [
+        "肠道寄生虫病",
+        "主要病原包括",
+        "蛔虫"
+      ],
+      "position": [
+        "F-932f3d95f7684a6b/P35",
+        16,
+        22
+      ],
+      "after": {
+        "status": "mapped",
+        "id": "PR-41ee4d3ffd034e52",
+        "name": "病原包括",
+        "reason": "",
+        "details": []
+      },
+      "change": "added",
+      "depends_on": [
+        "OC-5f19ece140a04dc1",
+        "OC-1f5b94493c5d465e",
+        "OC-59df6b52e8f349ac"
+      ]
+    },
+    {
+      "id": "F-932f3d95f7684a6b/R18",
+      "triple": [
+        "肠道寄生虫病",
+        "主要病原包括",
+        "绦虫"
+      ],
+      "position": [
+        "F-932f3d95f7684a6b/P35",
+        16,
+        22
+      ],
+      "after": {
+        "status": "mapped",
+        "id": "PR-41ee4d3ffd034e52",
+        "name": "病原包括",
+        "reason": "",
+        "details": []
+      },
+      "change": "added",
+      "depends_on": [
+        "OC-5f19ece140a04dc1",
+        "OC-b2491b027ce245ca",
+        "OC-59df6b52e8f349ac"
+      ]
+    },
+    {
+      "id": "F-932f3d95f7684a6b/R19",
+      "triple": [
+        "肠道寄生虫病",
+        "主要病原包括",
+        "钩虫"
+      ],
+      "position": [
+        "F-932f3d95f7684a6b/P35",
+        16,
+        22
+      ],
+      "after": {
+        "status": "mapped",
+        "id": "PR-41ee4d3ffd034e52",
+        "name": "病原包括",
+        "reason": "",
+        "details": []
+      },
+      "change": "added",
+      "depends_on": [
+        "OC-5f19ece140a04dc1",
+        "OC-f5e171afc3844c0f",
+        "OC-59df6b52e8f349ac"
+      ]
+    },
+    {
+      "id": "F-932f3d95f7684a6b/R20",
+      "triple": [
+        "肠道寄生虫病",
+        "主要病原包括",
+        "球虫"
+      ],
+      "position": [
+        "F-932f3d95f7684a6b/P35",
+        16,
+        22
+      ],
+      "after": {
+        "status": "mapped",
+        "id": "PR-41ee4d3ffd034e52",
+        "name": "病原包括",
+        "reason": "",
+        "details": []
+      },
+      "change": "added",
+      "depends_on": [
+        "OC-5f19ece140a04dc1",
+        "OC-4cded13e013e480a",
+        "OC-59df6b52e8f349ac"
+      ]
+    },
+    {
+      "id": "F-932f3d95f7684a6b/R21",
+      "triple": [
+        "肠道寄生虫病",
+        "主要病原包括",
+        "吸虫"
+      ],
+      "position": [
+        "F-932f3d95f7684a6b/P35",
+        16,
+        22
+      ],
+      "after": {
+        "status": "mapped",
+        "id": "PR-41ee4d3ffd034e52",
+        "name": "病原包括",
+        "reason": "",
+        "details": []
+      },
+      "change": "added",
+      "depends_on": [
+        "OC-5f19ece140a04dc1",
+        "OC-bc030e69258f4479",
+        "OC-59df6b52e8f349ac"
+      ]
+    },
+    {
+      "id": "F-932f3d95f7684a6b/R28",
+      "triple": [
+        "心丝虫",
+        "寄生在",
+        "心脏"
+      ],
+      "position": [
+        "F-932f3d95f7684a6b/P35",
+        174,
+        177
+      ],
+      "after": {
+        "status": "mapped",
+        "id": "PR-d2ea21347a7a4ce9",
+        "name": "寄生于",
+        "reason": "",
+        "details": []
+      },
+      "change": "added",
+      "depends_on": [
+        "OC-d31203a1a8ae41ce",
+        "OC-ba11b8b6460f47ec"
+      ]
+    },
+    {
+      "id": "F-932f3d95f7684a6b/R29",
+      "triple": [
+        "心丝虫",
+        "寄生在",
+        "肺动脉"
+      ],
+      "position": [
+        "F-932f3d95f7684a6b/P35",
+        174,
+        177
+      ],
+      "after": {
+        "status": "mapped",
+        "id": "PR-d2ea21347a7a4ce9",
+        "name": "寄生于",
+        "reason": "",
+        "details": []
+      },
+      "change": "added",
+      "depends_on": [
+        "OC-d31203a1a8ae41ce",
+        "OC-ba11b8b6460f47ec"
+      ]
+    },
+    {
+      "id": "F-932f3d95f7684a6b/R30",
+      "triple": [
+        "心丝虫",
+        "引起",
+        "肺动脉高压"
+      ],
+      "position": [
+        "F-932f3d95f7684a6b/P35",
+        184,
+        186
+      ],
+      "after": {
+        "status": "mapped",
+        "id": "PR-efff4887f9554651",
+        "name": "引起病理状态",
+        "reason": "",
+        "details": []
+      },
+      "change": "added",
+      "depends_on": [
+        "OC-02f1a4fa146b42d1",
+        "OC-ba11b8b6460f47ec",
+        "OC-fb865a585b0b44a7"
+      ]
+    },
+    {
+      "id": "F-932f3d95f7684a6b/R31",
+      "triple": [
+        "心丝虫",
+        "引起",
+        "血栓"
+      ],
+      "position": [
+        "F-932f3d95f7684a6b/P35",
+        184,
+        186
+      ],
+      "after": {
+        "status": "mapped",
+        "id": "PR-efff4887f9554651",
+        "name": "引起病理状态",
+        "reason": "",
+        "details": []
+      },
+      "change": "added",
+      "depends_on": [
+        "OC-02f1a4fa146b42d1",
+        "OC-ba11b8b6460f47ec",
+        "OC-ed40de565a4a402a"
+      ]
+    },
+    {
+      "id": "F-932f3d95f7684a6b/R33",
+      "triple": [
+        "幼虫",
+        "引起",
+        "肺部感染"
+      ],
+      "position": [
+        "F-932f3d95f7684a6b/P35",
+        218,
+        220
+      ],
+      "after": {
+        "status": "needs_review",
+        "id": null,
+        "name": null,
+        "reason": "实体类型缺失或不符合约束",
+        "details": [
+          "引起病理状态 · 主语缺少生效类型，要求 病原/感染对象"
+        ]
+      },
+      "change": "review",
+      "depends_on": [
+        "OC-02f1a4fa146b42d1"
+      ]
+    }
+  ],
+  "legacy": {
+    "task": "T-024",
+    "scope": "all",
+    "total": 93,
+    "skipped": 93
+  },
+  "checks": {
+    "existing_tables_unchanged": [
+      "task_docs",
+      "tasks",
+      "ontology_changes",
+      "predicate_feedback",
+      "versions",
+      "semantic_types",
+      "drafts",
+      "libraries",
+      "corpus_versions",
+      "type_events",
+      "fact_reviews",
+      "fact_annotations",
+      "fact_imports",
+      "feedback_returns"
+    ],
+    "modeling_events": 0,
+    "graph_unchanged": true
+  }
+}

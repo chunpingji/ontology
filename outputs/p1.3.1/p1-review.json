@@ -1,0 +1,724 @@
+{
+  "schema": "p1-review-v1",
+  "metadata": {
+    "source": "F-932f3d95f7684a6b",
+    "corpus_version": "CV-972221137311439a",
+    "digest": "6224709f3556d047e99274e42bba9a195ab31c34ca1cca56976271d72f6a84a4",
+    "graph": "d373bfa052c603090224fb9ed8afae7bf794a581b8d708c08dc290e15c799003",
+    "task": null,
+    "version": "p1.3.1",
+    "identity": "ac3d499957acf23e446e66ff2e2f78daf04784e116dc5e92bf9c7981a0a50a82",
+    "qwen_model": "qwen4-35b-a3b-ud-q4_k_xl",
+    "decider_model": "perplexity-ai/pplx-decider-flash-v1.3",
+    "results_sha256": "2f864c8a719a4a918c3b6986edfaddd90a72da52033fca4e77840ef20cb1e2ae"
+  },
+  "rows": [
+    {
+      "id": "F-932f3d95f7684a6b/P31_0/ids/1",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P31",
+      "evidence": "F-932f3d95f7684a6b/P31",
+      "segment": "P31_0",
+      "method": "ids",
+      "subject": {
+        "start": 17,
+        "end": 28,
+        "text": "2020年宠物猫的数量"
+      },
+      "object": {
+        "start": 29,
+        "end": 35,
+        "text": "5806万只"
+      },
+      "predicate": "为",
+      "predicate_start": 28,
+      "predicate_end": 29,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [
+        {
+          "start": 17,
+          "end": 22,
+          "text": "2020年"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P31_0/ids/2",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P31",
+      "evidence": "F-932f3d95f7684a6b/P31",
+      "segment": "P31_0",
+      "method": "ids",
+      "subject": {
+        "start": 36,
+        "end": 46,
+        "text": "2023年宠物猫数量"
+      },
+      "object": {
+        "start": 47,
+        "end": 53,
+        "text": "6980万只"
+      },
+      "predicate": "为",
+      "predicate_start": 46,
+      "predicate_end": 47,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [
+        {
+          "start": 36,
+          "end": 41,
+          "text": "2023年"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P31_0/ids/3",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P31",
+      "evidence": "F-932f3d95f7684a6b/P31",
+      "segment": "P31_0",
+      "method": "ids",
+      "subject": {
+        "start": 36,
+        "end": 46,
+        "text": "2023年宠物猫数量"
+      },
+      "object": {
+        "start": 62,
+        "end": 66,
+        "text": "6.8%"
+      },
+      "predicate": "上升",
+      "predicate_start": 60,
+      "predicate_end": 62,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [
+        {
+          "start": 54,
+          "end": 55,
+          "text": "较"
+        },
+        {
+          "start": 55,
+          "end": 60,
+          "text": "2022年"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P33_149/ids/0",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P33",
+      "evidence": "F-932f3d95f7684a6b/P33",
+      "segment": "P33_149",
+      "method": "ids",
+      "subject": {
+        "start": 149,
+        "end": 156,
+        "text": "有些体外寄生虫"
+      },
+      "object": {
+        "start": 170,
+        "end": 174,
+        "text": "动物血液"
+      },
+      "predicate": "吸食",
+      "predicate_start": 168,
+      "predicate_end": 170,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [
+        {
+          "start": 149,
+          "end": 151,
+          "text": "有些"
+        },
+        {
+          "start": 166,
+          "end": 167,
+          "text": "还"
+        },
+        {
+          "start": 167,
+          "end": 168,
+          "text": "会"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P33_149/ids/3",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P33",
+      "evidence": "F-932f3d95f7684a6b/P33",
+      "segment": "P33_149",
+      "method": "ids",
+      "subject": {
+        "start": 197,
+        "end": 204,
+        "text": "有些体外寄生虫"
+      },
+      "object": {
+        "start": 208,
+        "end": 212,
+        "text": "中间宿主"
+      },
+      "predicate": "充当",
+      "predicate_start": 206,
+      "predicate_end": 208,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [
+        {
+          "start": 197,
+          "end": 199,
+          "text": "有些"
+        },
+        {
+          "start": 204,
+          "end": 205,
+          "text": "还"
+        },
+        {
+          "start": 205,
+          "end": 206,
+          "text": "会"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P33_221/ids/0",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P33",
+      "evidence": "F-932f3d95f7684a6b/P33",
+      "segment": "P33_221",
+      "method": "ids",
+      "subject": {
+        "start": 221,
+        "end": 228,
+        "text": "严重的螨虫感染"
+      },
+      "object": {
+        "start": 247,
+        "end": 251,
+        "text": "动物全身"
+      },
+      "predicate": "漫及",
+      "predicate_start": 245,
+      "predicate_end": 247,
+      "polarity": "肯定",
+      "modality": "条件",
+      "qualifiers": [
+        {
+          "start": 239,
+          "end": 240,
+          "text": "不"
+        },
+        {
+          "start": 240,
+          "end": 242,
+          "text": "及时"
+        },
+        {
+          "start": 244,
+          "end": 245,
+          "text": "会"
+        }
+      ],
+      "conditions": [
+        {
+          "start": 239,
+          "end": 244,
+          "text": "不及时治疗"
+        }
+      ],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P35_38/ids/9",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P35",
+      "evidence": "F-932f3d95f7684a6b/P35",
+      "segment": "P35_38",
+      "method": "ids",
+      "subject": {
+        "start": 97,
+        "end": 99,
+        "text": "动物"
+      },
+      "object": {
+        "start": 101,
+        "end": 106,
+        "text": "严重的贫血"
+      },
+      "predicate": "出现",
+      "predicate_start": 99,
+      "predicate_end": 101,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [
+        {
+          "start": 101,
+          "end": 103,
+          "text": "严重"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P35_114/ids/2",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P35",
+      "evidence": "F-932f3d95f7684a6b/P35",
+      "segment": "P35_114",
+      "method": "ids",
+      "subject": {
+        "start": 124,
+        "end": 129,
+        "text": "寄生虫感染"
+      },
+      "object": {
+        "start": 148,
+        "end": 153,
+        "text": "动物的健康"
+      },
+      "predicate": "威胁",
+      "predicate_start": 145,
+      "predicate_end": 147,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [
+        {
+          "start": 142,
+          "end": 143,
+          "text": "极"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P35_236/ids/0",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P35",
+      "evidence": "F-932f3d95f7684a6b/P35",
+      "segment": "P35_236",
+      "method": "ids",
+      "subject": {
+        "start": 237,
+        "end": 241,
+        "text": "心丝虫病"
+      },
+      "object": {
+        "start": 255,
+        "end": 257,
+        "text": "人类"
+      },
+      "predicate": "感染",
+      "predicate_start": 253,
+      "predicate_end": 255,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [
+        {
+          "start": 241,
+          "end": 251,
+          "text": "经跳蚤或蚊虫叮咬传播"
+        },
+        {
+          "start": 251,
+          "end": 252,
+          "text": "也"
+        },
+        {
+          "start": 252,
+          "end": 253,
+          "text": "可"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P37_0/ids/0",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P37",
+      "evidence": "F-932f3d95f7684a6b/P37",
+      "segment": "P37_0",
+      "method": "ids",
+      "subject": {
+        "start": 8,
+        "end": 14,
+        "text": "体内外寄生虫"
+      },
+      "object": {
+        "start": 16,
+        "end": 19,
+        "text": "多样性"
+      },
+      "predicate": "具有",
+      "predicate_start": 14,
+      "predicate_end": 16,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P37_0/ids/3",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P37",
+      "evidence": "F-932f3d95f7684a6b/P37",
+      "segment": "P37_0",
+      "method": "ids",
+      "subject": {
+        "start": 66,
+        "end": 70,
+        "text": "多次给药"
+      },
+      "object": {
+        "start": 74,
+        "end": 78,
+        "text": "药品漏服"
+      },
+      "predicate": "产生",
+      "predicate_start": 72,
+      "predicate_end": 74,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [
+        {
+          "start": 64,
+          "end": 66,
+          "text": "同时"
+        },
+        {
+          "start": 66,
+          "end": 68,
+          "text": "多次"
+        },
+        {
+          "start": 70,
+          "end": 72,
+          "text": "容易"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P37_0/ids/4",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P37",
+      "evidence": "F-932f3d95f7684a6b/P37",
+      "segment": "P37_0",
+      "method": "ids",
+      "subject": {
+        "start": 66,
+        "end": 70,
+        "text": "多次给药"
+      },
+      "object": {
+        "start": 79,
+        "end": 86,
+        "text": "宠物应激等问题"
+      },
+      "predicate": "产生",
+      "predicate_start": 72,
+      "predicate_end": 74,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [
+        {
+          "start": 64,
+          "end": 66,
+          "text": "同时"
+        },
+        {
+          "start": 66,
+          "end": 68,
+          "text": "多次"
+        },
+        {
+          "start": 70,
+          "end": 72,
+          "text": "容易"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P40_74/ids/0",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P40",
+      "evidence": "F-932f3d95f7684a6b/P40",
+      "segment": "P40_74",
+      "method": "ids",
+      "subject": {
+        "start": 74,
+        "end": 76,
+        "text": "滴剂"
+      },
+      "object": {
+        "start": 101,
+        "end": 103,
+        "text": "青睐"
+      },
+      "predicate": "受",
+      "predicate_start": 92,
+      "predicate_end": 93,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [
+        {
+          "start": 89,
+          "end": 90,
+          "text": "更"
+        },
+        {
+          "start": 91,
+          "end": 92,
+          "text": "广"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P48_0/ids/2",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P48",
+      "evidence": "F-932f3d95f7684a6b/P48",
+      "segment": "P48_0",
+      "method": "ids",
+      "subject": {
+        "start": 142,
+        "end": 149,
+        "text": "一种新复方制剂"
+      },
+      "object": {
+        "start": 166,
+        "end": 176,
+        "text": "单一活性成分的抗虫谱"
+      },
+      "predicate": "扩大",
+      "predicate_start": 164,
+      "predicate_end": 166,
+      "polarity": "肯定",
+      "modality": "计划",
+      "qualifiers": [
+        {
+          "start": 166,
+          "end": 168,
+          "text": "单一"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P92_0/ids/0",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P92",
+      "evidence": "F-932f3d95f7684a6b/P92",
+      "segment": "P92_0",
+      "method": "ids",
+      "subject": {
+        "start": 17,
+        "end": 19,
+        "text": "我司"
+      },
+      "object": {
+        "start": 25,
+        "end": 27,
+        "text": "调研"
+      },
+      "predicate": "进行",
+      "predicate_start": 23,
+      "predicate_end": 25,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [
+        {
+          "start": 15,
+          "end": 17,
+          "text": "同时"
+        },
+        {
+          "start": 19,
+          "end": 23,
+          "text": "对喜好度"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P126_0/ids/1",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P126",
+      "evidence": "F-932f3d95f7684a6b/P126",
+      "segment": "P126_0",
+      "method": "ids",
+      "subject": {
+        "start": 40,
+        "end": 43,
+        "text": "极少数"
+      },
+      "object": {
+        "start": 50,
+        "end": 59,
+        "text": "局部红斑等轻微反应"
+      },
+      "predicate": "出现",
+      "predicate_start": 43,
+      "predicate_end": 45,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [
+        {
+          "start": 0,
+          "end": 30,
+          "text": "毒性研究中，对大鼠进行急性口服和急性皮肤毒性研究，研究过程中"
+        },
+        {
+          "start": 55,
+          "end": 57,
+          "text": "轻微"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P138_124/ids/0",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P138",
+      "evidence": "F-932f3d95f7684a6b/P138",
+      "segment": "P138_124",
+      "method": "ids",
+      "subject": {
+        "start": 127,
+        "end": 131,
+        "text": "国内企业"
+      },
+      "object": {
+        "start": 138,
+        "end": 145,
+        "text": "较为初级的阶段"
+      },
+      "predicate": "处于",
+      "predicate_start": 136,
+      "predicate_end": 138,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [
+        {
+          "start": 124,
+          "end": 126,
+          "text": "目前"
+        },
+        {
+          "start": 135,
+          "end": 136,
+          "text": "还"
+        },
+        {
+          "start": 138,
+          "end": 140,
+          "text": "较为"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    },
+    {
+      "id": "F-932f3d95f7684a6b/P151_0/ids/0",
+      "document": "F-932f3d95f7684a6b",
+      "corpus_version": "CV-972221137311439a",
+      "unit": "P151",
+      "evidence": "F-932f3d95f7684a6b/P151",
+      "segment": "P151_0",
+      "method": "ids",
+      "subject": {
+        "start": 0,
+        "end": 5,
+        "text": "药品经济学"
+      },
+      "object": {
+        "start": 17,
+        "end": 24,
+        "text": "至关重要的作用"
+      },
+      "predicate": "具有",
+      "predicate_start": 15,
+      "predicate_end": 17,
+      "polarity": "肯定",
+      "modality": "陈述",
+      "qualifiers": [
+        {
+          "start": 5,
+          "end": 15,
+          "text": "在评估经济负担问题上"
+        },
+        {
+          "start": 17,
+          "end": 21,
+          "text": "至关重要"
+        }
+      ],
+      "conditions": [],
+      "kind": "novel",
+      "decision": "accept"
+    }
+  ]
+}

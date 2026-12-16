@@ -1,0 +1,69 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "name": "pathogen_pathology_events",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject_type": {
+                "type": "string",
+                "enum": [
+                  "病原/感染对象"
+                ]
+              },
+              "subjects": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "predicate": {
+                "type": "string",
+                "enum": [
+                  "引起病理状态"
+                ]
+              },
+              "object_type": {
+                "type": "string",
+                "enum": [
+                  "疾病/病理概念"
+                ]
+              },
+              "objects": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "qualifiers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "subject_type",
+              "subjects",
+              "predicate",
+              "object_type",
+              "objects",
+              "qualifiers"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "relations"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

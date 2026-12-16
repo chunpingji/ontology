@@ -1,0 +1,62 @@
+{
+  "completed_utc": "2026-12-11T10:34:58+00:00",
+  "source_counts": {
+    "version": "v1.2.0",
+    "pending": 328,
+    "drafts": 0
+  },
+  "source_review_tables_unchanged": true,
+  "source_review_table_digests": [
+    "28d0f372abf3de14a42e86c138cefb14b9c73d3c00914329bba2cfd5ca98424f",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "803226c7e0fbf1883c0c98c0cdae132ff2be8f26209da55d4dc6d94748c65e3a"
+  ],
+  "cases_sha256": "7638cee13188614fc71d8f69019358f72beb389e04a88a3601954fe3a2126ccd",
+  "embedding": "Xenova/bge-small-zh-v1.5",
+  "embedding_revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+  "mode": "pairwise",
+  "health": {
+    "status": "ok",
+    "model": "perplexity-ai/pplx-decider-flash-v1.3",
+    "revision": "d06fb3f2d97e0a52325a0d463c450cf0338f44fe",
+    "device": "cuda:0",
+    "dtype": "torch.float16",
+    "torch": "2.14.0+cu126",
+    "cuda": "12.6",
+    "devices": [
+      "cuda:0",
+      "cuda:1"
+    ],
+    "locate_head_dtype": "torch.float32"
+  },
+  "cases": 25,
+  "passed": 24,
+  "metrics": {
+    "semantic": {
+      "total": 22,
+      "correct": 21,
+      "wrong_merges": 0,
+      "duplicate_new": 0
+    },
+    "faults": {
+      "total": 3,
+      "correct": 3
+    },
+    "target_retrieval": {
+      "total": 11,
+      "bm25": {
+        "top1": 7,
+        "top3": 11
+      },
+      "cosine": {
+        "top1": 10,
+        "top3": 11
+      },
+      "rrf": {
+        "top1": 9,
+        "top3": 11
+      }
+    },
+    "storage_checks_passed": 25
+  }
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Thinking 开关对照 · T-028</title>
+<style>
+:root {
+  color-scheme:light dark;
+  --foreground: light-dark(#152f3e,#edf4fc);
+  --background: light-dark(#fcfdfc,#131b20);
+  --secondary: light-dark(#526773,#bdcdd4);
+  --paper: light-dark(#f2f6f6,#1e2c34);
+  --line: light-dark(#d2dedf,#3a4d58);
+  --discovery: light-dark(#08776e,#55c9b5);
+  --judge: light-dark(#c27623,#e5ac6e);
+  --result: light-dark(#45689e,#98c1fa);
+  --risk: light-dark(#9a3d16,#f7be94);
+}
+* {box-sizing:border-box}
+body {margin:0;font:1rem/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--foreground);
+  background:var(--background);font-variant-numeric:tabular-nums}
+main {max-width:72rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+header {display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+h1,h2,h3,strong,th {font-weight:500}
+h1 {margin:.3rem 0;font-size:clamp(1.5rem,4vw,2.15rem);letter-spacing:-.02em}
+h2 {font-size:1.2rem;margin:1.3rem 0 .8rem}
+h3 {font-size:1rem;margin:.7rem 0}
+p {margin:.2rem 0}
+a {color:inherit;text-underline-offset:.3em}
+a:hover {text-decoration-thickness:2px}
+nav {display:flex;flex-wrap:wrap;gap:1.3rem}
+.label,nav,.note,footer {color:var(--secondary);font-size:.89rem}
+.label {letter-spacing:.08em}
+section {margin-top:1.4rem;border-top:1px solid var(--line)}
+.stats,.arms {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+table {width:100%;border-collapse:collapse}
+td,th {text-align:right;border-bottom:1px solid var(--line);padding:.4rem 0}
+thead th {color:var(--secondary)}
+tr>:first-child {text-align:left}
+.bar {height:1.4rem;display:flex;overflow:hidden}
+.bar span {display:block}
+.legend {display:flex;flex-wrap:wrap;gap:1rem;color:var(--secondary)}
+.legend i {display:inline-block;width:.8rem;height:.8rem;vertical-align:middle;margin-right:.4rem}
+.discover {background:var(--discovery)}
+.tokens {display:grid;grid-template-columns:auto 1fr auto;gap:.75rem;align-items:center}
+.tokens .bar {height:.9rem}
+.answer {background:var(--result)}
+.reasoning {background:repeating-linear-gradient(120deg,var(--result) 0px 2px,transparent 2px 4px)}
+.judge {background:repeating-linear-gradient(120deg,var(--judge) 0px 3px,transparent 3px 5px)}
+.bar-label {display:flex;justify-content:space-between;align-items:baseline;gap:1em;margin:.9rem 0 .3rem}
+.case-head {display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin:1.3rem 0 .8rem}
+.case-head h2 {margin:0}
+.case {border-bottom:1px solid var(--line)}
+summary {cursor:pointer}
+.line {display:grid;align-items:center;gap:.8rem;grid-template-columns:8.4rem repeat(2,minmax(0,1fr)) 6rem}
+.line.head {color:var(--secondary);font-size:.89rem;padding:.65rem .5rem;border-bottom:1px solid var(--line)}
+summary.line {padding:.8rem .5rem;list-style:none}
+summary::-webkit-details-marker {display:none}
+summary.line:hover,.case[open]>summary.line {background:var(--paper)}
+.num {text-align:right}
+.seq {font-variant-numeric:tabular-nums;white-space:nowrap}
+.seq:before {content:"＋";margin-right:.45em}
+.case[open] .seq:before {content:"−"}
+.metric {display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.metric .time {margin-left:auto}
+.bad {color:var(--risk)}
+.detail {padding:1.1rem .6rem}
+.quote {padding-left:1rem;border-left:2px solid var(--secondary);overflow-wrap:anywhere}
+ul {list-style:none;padding:0;margin:0}
+li {border-top:1px solid var(--line);padding:.55rem 0;overflow-wrap:anywhere}
+li .note {margin-top:.18rem}
+.more {padding:.7rem 0}
+.more>summary {color:var(--secondary);font-size:.9rem}
+.more>summary:before {content:"展开  "}
+.more[open]>summary:before {content:"收起  "}
+.mobile {display:none}
+footer {margin:1.6rem 0}
+@media(max-width:48rem) {
+ .stats,.arms {grid-template-columns:1fr;gap:.7rem}
+ .line {grid-template-columns:1fr auto;gap:.16rem .45rem}
+ .line.head {display:none}
+ .metric {grid-column:1/-1;gap:.6rem;font-size:.93rem}
+ .metric .time {margin-left:auto}
+ .line .num {grid-row:1;grid-column:2;font-size:.87rem;color:var(--secondary)}
+ .mobile {display:inline}
+ .case-head {gap:.4rem}
+ .case-head .note {width:100%}
+}
+@media(max-width:24rem) {td,th {font-size:.87rem} .line .num {grid-row:4;grid-column:1/-1;text-align:left}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="label">知识图谱 · T-028 · 关系抽取实验</div>
+<h1>Thinking 开关对照</h1>
+<div class="note">同一份文档 · 59 个片段 · 温度 0 · 输出上限 1,536 tokens</div></div>
+<nav><a href="#cases">逐句查看</a><a href="优先复核.csv">复核清单</a><a href="逐句对照.csv">逐句数据</a></nav>
+</header>
+<section class="stats">
+<div>
+<h2>模型调用耗时</h2>
+<div class="legend"><span><i class="discover"></i>关系发现</span><span><i class="judge"></i>四问核对</span></div>
+$bars
+<h2>Qwen4 输出 token</h2>
+$tokens
+<div class="legend"><span><i class="answer"></i>非推理部分</span><span><i class="reasoning"></i>推理部分</span></div>
+</div>
+<div>
+<h2>结构和关系质量</h2>
+<table>
+<thead><tr><th scope="col">指标</th><th scope="col">关闭</th><th scope="col">开启</th></tr></thead>
+<tbody>$metrics</tbody>
+</table>
+<p class="note">结构合规按 59 个主请求计。严格评分限于 66 个已标注片段。优先复核覆盖全部选句。</p>
+</div>
+</section>
+<section id="cases">
+<div class="case-head"><h2>逐句对照</h2><div class="note">展开片段核对原句与候选 · 每句计时含重试、补充发现和四问</div></div>
+<div class="line head"><span>原文位置</span><span>关闭</span><span>开启</span><span class="num">开启组推理</span></div>
+$entries
+</section>
+<footer>开关只作用于 Qwen4。推理 token 已包含在输出 token 中。开发复核仅依据文档表达，未经独立专家复标。实验未写入图谱。</footer>
+</main>
+</body>
+</html>

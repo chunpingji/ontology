@@ -1,0 +1,25 @@
+{"id":"R01","kind":"queue","term":"透皮吸收促进剂","unit":"P40","start":37,"expect":"C-0107","basis":"原文在该位置指促进吸收的辅料。"}
+{"id":"R02","kind":"queue","term":"经皮吸收","unit":"P40","start":50,"expect":"C-0018","basis":"原文在该位置指药物通过皮肤吸收的过程。"}
+{"id":"R03","kind":"queue","term":"药物的经皮吸收","unit":"P0","start":47,"expect":"C-0018","basis":"此处描述同一吸收过程，药物为其参与物。"}
+{"id":"R04","kind":"queue","term":"药代动力学","unit":"P117","start":7,"expect":"C-0029","basis":"章节题名使用了词库中的学科规范名。"}
+{"id":"R05","kind":"queue","term":"羧酸代谢产物","unit":"P121","start":6,"expect":"C-0062","basis":"原句后半部分明确指含羧酸基团的代谢产物。"}
+{"id":"R06","kind":"queue","term":"代谢产物","unit":"P121","start":2,"expect":"new","basis":"原句前半部分使用上位类名，不能归入其中一种羧酸代谢产物。"}
+{"id":"R07","kind":"queue","term":"经皮给药","unit":"P40","start":29,"expect":"new","basis":"给药途径和生理吸收过程应分别建概念。"}
+{"id":"R08","kind":"queue","term":"喷剂","unit":"P40","start":70,"expect":"new","basis":"词库尚无该剂型。"}
+{"id":"R09","kind":"queue","term":"浇泼剂","unit":"P40","start":66,"expect":"new","basis":"词库尚无该剂型。"}
+{"id":"R10","kind":"queue","term":"药代动力学试验","unit":"P96","start":37,"expect":"new","basis":"试验与所属学科分别建概念。"}
+{"id":"R11","kind":"queue","term":"药代动力学参数","unit":"P119","start":6,"expect":"new","basis":"表题把所列内容称为药代动力学参数，参数类别与学科不同。"}
+{"id":"R12","kind":"queue","term":"透皮吸收","unit":"P40","start":37,"expect":"hold","basis":"这次命中的区间截自辅料名“透皮吸收促进剂”，此处缺少独立提及。"}
+{"id":"R13","kind":"queue","term":"滴剂","unit":"P40","start":63,"group":"drops","expect":"new","basis":"基线没有滴剂，首条建立概念草稿。"}
+{"id":"R14","kind":"queue","term":"滴剂","unit":"P0","start":74,"group":"drops","expect":"@R13","basis":"同批下一条证据来自该段的文本摘录，须复用上一条的新草稿。"}
+{"id":"E01","kind":"evidence","term":"透皮促渗剂","expect":"C-0107","basis":"重放库中专利附图说明原句，核对已知写法、出处以及已有图片证据。"}
+{"id":"C01","kind":"control","term":"皮肤渗透增强剂","context":"为使药物更易穿过皮肤屏障，处方中选用皮肤渗透增强剂作为辅料。","expect":"C-0107","basis":"未收录的改写，作用与对象均与已有辅料概念相符。"}
+{"id":"C02","kind":"control","term":"PK","context":"本节的 PK 研究覆盖该药物在体内的吸收、分布、代谢和排泄。","expect":"C-0029","basis":"原句中的缩写指药代动力学。"}
+{"id":"C03","kind":"control","term":"PK","context":"在糖酵解过程中，PK 催化磷酸烯醇式丙酮酸转化为丙酮酸。","expect":"C-0031","basis":"原句中的缩写指丙酮酸激酶。"}
+{"id":"C04","kind":"control","term":"PK","context":"本栏标记为 PK。","expect":"hold","basis":"两个概念都收录 PK，此处没有义项线索。"}
+{"id":"C05","kind":"control","term":"检出限","context":"本次评估记录了方法能可靠检出分析物的最低水平，即检出限。","expect":"new","basis":"质控词库有此概念，研发词库没有，不能跨库归并。"}
+{"id":"C06","kind":"control","library":"empty-eval","term":"喷剂","context":"本次申请涉及的剂型为喷剂。","expect":"new","basis":"已确认该词库版本和草稿均为空，候选清楚，可由模型明确裁决新建。"}
+{"id":"C07","kind":"control","library":"evidence-eval","term":"读数","context":"取样后记录血浆中药物的读数，用于比较该药的暴露水平。","expect":"EV-02","basis":"对照库两项的名称、别名、类型和定义相同，只有关联原文区分温度和血浆药物浓度。"}
+{"id":"F01","kind":"fault","fault":"no_hits","term":"药代动力学","context":"项目围绕药代动力学开展。","expect":"pending","basis":"故障注入使非空词库检索返回空集，没有可用归属判断。"}
+{"id":"F02","kind":"fault","fault":"connection","term":"经皮吸收","context":"药物经皮吸收后进入体内。","expect":"pending","basis":"使用一个真实拒绝连接的本机端口，没有有效裁决。"}
+{"id":"F03","kind":"fault","fault":"invalid_id","term":"血药浓度","context":"本次测量记录了血药浓度。","expect":"pending","basis":"注入结构正确但选择了未召回概念 ID 的响应，须拒绝写入。"}

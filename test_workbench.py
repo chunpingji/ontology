@@ -704,8 +704,15 @@ class WorkbenchTests(unittest.TestCase):
             self.assertNotIn(
                 "veterinary", [d["id"] for d in vocabulary.pin(con, "qc", "quality")]
             )
-            self.assertTrue(vocabulary.defaults("human", "人用药品研发", "human"))
-            self.assertFalse(vocabulary.defaults("other", "通用工程", "pharma"))
+        for name, expected in [
+            ("人用药品研发", {"pharma", "human", "pk", "mesh-pk", "thu-med"}),
+            ("通用工程", set()),
+        ]:
+            domain = self.client.post("/api/domains", json={"name": name}).json()["id"]
+            with database() as con:
+                self.assertEqual(
+                    {r["id"] for r in vocabulary.pin(con, domain, None)}, expected
+                )
         self.assertEqual(
             self.client.post(
                 self.library_root + "/drafts",
@@ -819,6 +826,19 @@ class WorkbenchTests(unittest.TestCase):
         item = c.get(root).json()["items"][-1]
         url = root + "/" + item["id"]
         self.assertEqual(item["library"], "research")
+        raw = f"{url}/editions/{v1}/source"
+        self.assertEqual(c.get(raw).content, first.encode())
+        self.assertEqual(
+            c.get(raw.replace("/research/", "/regulatory/")).status_code, 404
+        )
+        self.assertEqual(
+            c.post(
+                root + "/platform",
+                data=dict(key=item["id"], source="不允许跨项目更新"),
+                files={"file": ("词表.tsv", first.encode())},
+            ).status_code,
+            422,
+        )
         self.assertEqual(
             c.get(url + "/entries", params=dict(q="C001", edition=v1)).json()["items"][
                 0

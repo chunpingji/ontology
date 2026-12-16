@@ -20,7 +20,7 @@ def concept(id, name, en, kind, definition, forms=()):
     )
 
 
-def catalog():
+def catalog(glossary_source=None):
     patent = [
         dict(
             kind="text",
@@ -40,17 +40,19 @@ def catalog():
             text="图 2 · 加入透皮促渗剂前后的人皮肤体外渗透曲线",
         ),
     ]
-    glossary = [
-        dict(
-            kind="text",
-            source="pk-aliases-zh.txt",
-            location="项目药学词表 · 第 5 行",
-            text="药动学\tNOUN",
-            start=0,
-            end=3,
-            url="/api/assets/glossary",
+    glossary = []
+    if glossary_source:
+        glossary.append(
+            dict(
+                kind="text",
+                source=glossary_source,
+                location="项目药学词表 · 第 5 行",
+                text="药动学\tNOUN",
+                start=0,
+                end=3,
+                url="/api/assets/glossary",
+            )
         )
-    ]
     return [
         concept(
             "C-0107",
@@ -166,8 +168,11 @@ def seed(con):
             ("u3", "reg", "周宁", "领域专家"),
         ],
     )
+    glossary = con.execute(
+        "SELECT name FROM lexicon_sources WHERE asset='glossary'"
+    ).fetchone()
     libraries = [
-        ("research", "vet", "研发术语库", "v1.2.0", catalog()),
+        ("research", "vet", "研发术语库", "v1.2.0", catalog(glossary and glossary[0])),
         (
             "regulatory",
             "vet",

@@ -166,6 +166,14 @@ CREATE TABLE IF NOT EXISTS lexicon_settings(
     edition TEXT NOT NULL REFERENCES lexicon_editions, enabled INTEGER NOT NULL,
     suppress INTEGER NOT NULL, revision INTEGER NOT NULL, PRIMARY KEY(domain,lexicon)
 );
+CREATE TABLE IF NOT EXISTS lexicon_defaults(
+    lexicon TEXT PRIMARY KEY REFERENCES lexicons, edition TEXT NOT NULL REFERENCES lexicon_editions,
+    domains TEXT NOT NULL, keywords TEXT NOT NULL, parser TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS lexicon_sources(
+    edition TEXT PRIMARY KEY REFERENCES lexicon_editions, name TEXT NOT NULL,
+    digest TEXT NOT NULL, content BLOB NOT NULL, parser TEXT NOT NULL, asset TEXT UNIQUE
+);
 CREATE TABLE IF NOT EXISTS standard_versions(
     id TEXT PRIMARY KEY, source TEXT NOT NULL, release TEXT NOT NULL, name TEXT NOT NULL,
     digest TEXT NOT NULL UNIQUE, created TEXT NOT NULL, content BLOB NOT NULL,
@@ -209,20 +217,26 @@ CREATE VIEW IF NOT EXISTS document_sources AS
 """
 
 
-def initialize():
+def initialize(*, install_lexicons=False):
     from .seed import seed
     from .semantic import import_labels
     from .corpus import import_existing, index_originals
-    from .vocabulary import install
 
     with database() as con:
         con.commit()
         con.execute("PRAGMA journal_mode=WAL")
         con.executescript(SCHEMA)
     with database(True) as con:
-        if not con.execute("SELECT 1 FROM domains LIMIT 1").fetchone():
+        fresh = not con.execute("SELECT 1 FROM domains LIMIT 1").fetchone()
+        first_install = con.execute(
+            "INSERT OR IGNORE INTO migrations VALUES('lexicon-sources-v1')"
+        ).rowcount
+        if first_install or install_lexicons:
+            from .lexicon_seed import install
+
+            install(con, create=fresh or install_lexicons, strict=install_lexicons)
+        if fresh:
             seed(con)
-        install(con)
         if con.execute(
             "INSERT OR IGNORE INTO migrations VALUES('semantic-labels-v1')"
         ).rowcount:

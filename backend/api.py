@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 
 from .ai_review import judge_candidate
 from .definitions import definition_origin, suggest_definition
-from .documents import PATENT_FIGURE, ROOT, digest
+from .documents import PATENT_FIGURE, digest
 from .models import model_config
 from .nlp import exact_writing, surfaces, writings
 from .relations import RULES, VERSION as GRAPH_VERSION
@@ -54,14 +54,9 @@ from .type_api import router as type_router
 @asynccontextmanager
 async def lifespan(app):
     initialize()
-    # Custom databases opt into importing the available platform references.
-    if (
-        os.getenv(
-            "WORKBENCH_INSTALL_REFERENCES", "0" if os.getenv("WORKBENCH_DB") else "1"
-        )
-        == "1"
-    ):
-        await asyncio.to_thread(standards.install_references)
+    references = os.getenv("WORKBENCH_INSTALL_REFERENCES")
+    if references == "1" or (references is None and not os.getenv("WORKBENCH_DB")):
+        await asyncio.to_thread(standards.install_references, once=references is None)
     stop = asyncio.Event()
     worker = asyncio.create_task(serve(stop))
     try:
@@ -1052,10 +1047,12 @@ def relation_detail(task: str, document: str, relation: str):
 
 @app.get("/api/assets/{asset}")
 def asset_file(asset: str):
-    paths = {
-        "patent-figure": PATENT_FIGURE,
-        "glossary": ROOT / "lexicons/pk-aliases-zh.txt",
-    }
-    if asset not in paths:
+    if asset == "patent-figure":
+        return FileResponse(PATENT_FIGURE)
+    with database() as con:
+        source = con.execute(
+            "SELECT content FROM lexicon_sources WHERE asset=?", (asset,)
+        ).fetchone()
+    if not source:
         raise KeyError("资源不存在")
-    return FileResponse(paths[asset])
+    return Response(source["content"], media_type="text/plain")

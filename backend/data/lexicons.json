@@ -1,0 +1,73 @@
+{
+  "defaults": {
+    "pharmaceutical": {
+      "domains": ["vet", "qc"],
+      "keywords": ["兽药", "人药", "人用药", "临床药", "制药", "药学"]
+    },
+    "human": {"domains": [], "keywords": ["人药", "人用药", "临床药"]},
+    "veterinary": {"domains": ["vet"], "keywords": ["兽药"]}
+  },
+  "lexicons": [
+    {
+      "id": "thu-med",
+      "name": "THUOCL 医学",
+      "description": "清华大学开放中文词库 · 医学",
+      "layer": "platform",
+      "defaults": "pharmaceutical",
+      "file": "THUOCL_medical.txt",
+      "sha256_lf": "a01f39f1677af0b6a620bbc68bf293e8e436f06248b74adb625cd61d9ad7bbcd",
+      "parser": {"format": "terms", "category": "医学"}
+    },
+    {
+      "id": "pharma",
+      "name": "制药基础词表",
+      "description": "平台编制 · 人药和兽药共用",
+      "layer": "platform",
+      "defaults": "pharmaceutical",
+      "file": "pharma-core.tsv",
+      "sha256_lf": "5ebf7240e50d4bc6b4cc32a07d24683956c5177197b62da4bf66ecb8dc25291b",
+      "parser": {"format": "table"}
+    },
+    {
+      "id": "human",
+      "name": "人药专业词表",
+      "description": "平台编制 · 人用药品与临床研究",
+      "layer": "platform",
+      "defaults": "human",
+      "file": "pharma-human.tsv",
+      "sha256_lf": "a443417289d32782ab57a4b044416b441d948db9750d98b79bc67ead865cab69",
+      "parser": {"format": "table"}
+    },
+    {
+      "id": "veterinary",
+      "name": "兽药专业词表",
+      "description": "平台编制 · 兽药研发与注册",
+      "layer": "platform",
+      "defaults": "veterinary",
+      "file": "pharma-vet.tsv",
+      "sha256_lf": "5d067a8bf97918f59e3f18d88e1680ccf25f15b18f9e191ea25fc0abc48800df",
+      "parser": {"format": "table"}
+    },
+    {
+      "id": "pk",
+      "name": "项目药学词表",
+      "description": "项目维护 · 中文药学术语及词性",
+      "layer": "project",
+      "defaults": "pharmaceutical",
+      "file": "pk-aliases-zh.txt",
+      "sha256_lf": "4de5a2550a1bcebb74a86c06360e6af25d8df7db528b6f75a1fc0c5f1cfb9649",
+      "parser": {"format": "terms", "category": "药代动力学"},
+      "asset": "glossary"
+    },
+    {
+      "id": "mesh-pk",
+      "name": "MeSH 药代写法",
+      "description": "NLM MeSH 2026 · 药代相关条目",
+      "layer": "platform",
+      "defaults": "pharmaceutical",
+      "file": "mesh-pk-en.txt",
+      "sha256_lf": "a77f23d8ba8a7ea8430097070cd6ff1be29d8f9b8dbbc319b3613e7169315d75",
+      "parser": {"format": "terms", "category": "药代动力学", "code_prefix": "# D"}
+    }
+  ]
+}

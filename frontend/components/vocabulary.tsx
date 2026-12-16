@@ -25,6 +25,8 @@ type Edition = {
   created: string;
   entry_count: number;
   digest: string;
+  source_name: string | null;
+  source_digest: string | null;
   origin: { source: string; release?: string; actor?: string; file?: string };
 };
 type Lexicon = {
@@ -32,6 +34,7 @@ type Lexicon = {
   name: string;
   description: string;
   layer: string;
+  parser: { format: string; category?: string; code_prefix?: string } | null;
   library: string | null;
   edition: string;
   number: number;
@@ -48,13 +51,15 @@ export type Lexicons = {
   proposals: number;
 };
 type Entry = [string, string, string, string, string];
+type ImportTarget = "project" | "platform" | Lexicon;
 type Preview = {
   token: string;
   total: number;
-  counts: Record<string, number>;
-  issues: { kind: string; term: string }[];
   sample: Entry[];
-};
+} & (
+  | { existing: number | null }
+  | { counts: Record<string, number>; issues: { kind: string; term: string }[] }
+);
 type Origin = {
   version: string;
   unit: string;
@@ -133,28 +138,43 @@ function Entries({ rows }: { rows: Entry[] }) {
 
 function ImportDialog({
   root,
+  target,
   refresh,
   notify,
   close,
-}: Actions & { close: () => void }) {
+}: Actions & { target: ImportTarget; close: () => void }) {
   const [preview, show] = useState<Preview>(),
     [busy, wait] = useState(false),
     [error, problem] = useState("");
+  const project = target === "project";
+  const path = root + (project ? "/import" : "/platform");
+  const checks = preview && "counts" in preview ? preview : null;
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
+    if (typeof target !== "string") form.append("key", target.id);
     wait(true);
     problem("");
     try {
       if (!preview) {
-        show(await post<Preview>(root + "/import", form));
+        show(await post<Preview>(path, form));
         return;
       }
       form.append("token", preview.token);
-      const v = await post<{ unchanged: boolean }>(root + "/import", form);
+      const v = await post<{ unchanged: boolean; key?: string; edition: string }>(
+        path,
+        form,
+      );
       refresh();
       close();
-      notify(v.unchanged ? "词表内容没有变化" : "已保存项目扩展词表");
+      if (v.key) go("lexicons", v.key, v.edition);
+      notify(
+        v.unchanged
+          ? "词表内容没有变化"
+          : project
+            ? "已保存项目扩展词表"
+            : "已保存共享词表。请核对版本并保存本领域的启用设置。",
+      );
     } catch (e) {
       problem(message(e));
       show(undefined);
@@ -173,7 +193,13 @@ function ImportDialog({
         className="concept-dialog vocab-dialog"
         aria-describedby={undefined}
       >
-        <DialogTitle>导入项目词表</DialogTitle>
+        <DialogTitle>
+          {project
+            ? "导入项目词表"
+            : target === "platform"
+              ? "新增平台词表"
+              : "导入新版 · " + target.name}
+        </DialogTitle>
         <form
           className="editor"
           onSubmit={submit}
@@ -182,7 +208,28 @@ function ImportDialog({
             problem("");
           }}
         >
-          <p>仅更新当前词库的项目扩展词表。首次导入后默认启用分词保护。</p>
+          {project ? (
+            <p>仅更新当前词库的项目扩展词表。首次导入后默认启用分词保护。</p>
+          ) : (
+            <>
+              <p>
+                原件和完整版本对所有领域可见。
+                {target === "platform"
+                  ? "新建后默认关闭，需在目标领域启用。"
+                  : "各领域仍沿用原有设置。"}
+              </p>
+              {target === "platform" && (
+                <label>
+                  词表名称
+                  <Input name="title" required maxLength={160} disabled={busy} />
+                </label>
+              )}
+              <label>
+                原件来源
+                <Input name="source" required maxLength={400} disabled={busy} />
+              </label>
+            </>
+          )}
           <label>
             UTF-8 词表
             <Input
@@ -197,35 +244,52 @@ function ImportDialog({
             TXT 每行一个写法。CSV、TSV
             可使用表头“写法、分类、编码、首选名、词性”，词性可填 NOUN 或留空。
           </small>
-          <label>
-            更新方式
-            <select name="mode" disabled={busy}>
-              <option value="append">追加 · 保留已收录写法</option>
-              <option value="replace">替换 · 文件以外的写法从新版本移除</option>
-            </select>
-          </label>
+          {typeof target !== "string" && target.parser?.format === "terms" && (
+            <small>
+              此词表的 TXT 写法归入“{target.parser.category}”。
+              {target.parser.code_prefix
+                ? `以“${target.parser.code_prefix}”开头的行标记分组编码，组内首条写法为首选名。`
+                : "第二列可填词频或 NOUN。"}
+            </small>
+          )}
+          {project && (
+            <label>
+              更新方式
+              <select name="mode" disabled={busy}>
+                <option value="append">追加 · 保留已收录写法</option>
+                <option value="replace">替换 · 文件以外的写法从新版本移除</option>
+              </select>
+            </label>
+          )}
           {preview && (
             <>
               <strong>预览 · 共 {num(preview.total)} 条写法</strong>
+              {"existing" in preview && preview.existing && (
+                <small>内容与 v{preview.existing} 相同，确认后将打开已有版本。</small>
+              )}
+              <Entries rows={preview.sample} />
+            </>
+          )}
+          {checks && (
+            <>
               <div className="vocab-info">
                 {Object.entries(kinds).map(([k, v]) => (
                   <span key={k}>
-                    {v} {preview.counts[k] || 0}
+                    {v} {checks.counts[k] || 0}
                   </span>
                 ))}
               </div>
-              <Entries rows={preview.sample} />
-              {!!preview.issues.length && (
-                <details open={!!preview.counts.conflict}>
+              {!!checks.issues.length && (
+                <details open={!!checks.counts.conflict}>
                   <summary>检查结果 · 最多显示 50 条</summary>
-                  {preview.issues.map((r, i) => (
+                  {checks.issues.map((r, i) => (
                     <p key={i}>
                       {kinds[r.kind]}　{r.term}
                     </p>
                   ))}
                 </details>
               )}
-              {!!preview.counts.conflict && (
+              {!!checks.counts.conflict && (
                 <Feedback error="同一写法存在不同属性。请修正冲突，或选择替换后重新预览。" />
               )}
               <small>
@@ -243,8 +307,14 @@ function ImportDialog({
             >
               取消
             </Button>
-            <Button type="submit" disabled={busy || !!preview?.counts.conflict}>
-              {busy ? "处理中…" : preview ? "确认导入" : "预览并检查冲突"}
+            <Button type="submit" disabled={busy || !!checks?.counts.conflict}>
+              {busy
+                ? "处理中…"
+                : preview
+                  ? "确认导入"
+                  : project
+                    ? "预览并检查冲突"
+                    : "预览完整版本"}
             </Button>
           </div>
         </form>
@@ -257,11 +327,20 @@ function Dictionary({
   root,
   library,
   item,
+  version,
+  upload,
   notify,
   refresh,
-}: Actions & { library: Library; item: Lexicon }) {
+}: Actions & {
+  library: Library;
+  item: Lexicon;
+  version: string;
+  upload: () => void;
+}) {
   const [q, search] = useState(""),
-    [selected, select] = useState(item.edition),
+    [selected, select] = useState(
+      item.versions.some((r) => r.id === version) ? version : item.edition,
+    ),
     [enabled, toggle] = useState(item.enabled),
     [suppress, exclude] = useState(item.suppress);
   const [error, problem] = useState(""),
@@ -289,6 +368,7 @@ function Dictionary({
         revision: item.revision,
       });
       refresh();
+      if (version && selected !== version) go("lexicons", item.id);
       notify("设置已保存，后续发现任务将使用新配置");
     } catch (e) {
       problem(message(e));
@@ -305,7 +385,7 @@ function Dictionary({
             {item.description} · {num(v.entry_count)} 条写法
           </p>
         </div>
-        {item.layer === "standard" && (
+        {item.layer === "standard" ? (
           <Button
             variant="outline"
             size="sm"
@@ -315,6 +395,13 @@ function Dictionary({
           >
             查看标准原件
           </Button>
+        ) : (
+          !item.library && (
+            <Button variant="outline" size="sm" disabled={busy} onClick={upload}>
+              <Upload />
+              导入新版
+            </Button>
+          )
         )}
       </div>
       <div className="vocab-settings">
@@ -362,9 +449,20 @@ function Dictionary({
           ，仅新任务生效。排除只针对完整写法，仍可发现组合术语。
         </small>
         {v.origin.release && <small>资料版本 · {v.origin.release}</small>}
-        {item.id === "std-mesh" && (
+        {v.source_name && (
           <small>
-            全量 MeSH 包含大量英文写法，启用后首次加载会增加耗时和内存占用。
+            <a
+              href={`/api${path}/editions/${v.id}/source`}
+              download
+              title={v.source_digest || undefined}
+            >
+              下载导入原件 · {v.source_name}
+            </a>
+          </small>
+        )}
+        {v.entry_count >= 100000 && (
+          <small>
+            这份词表写法较多，启用后首次加载会增加耗时和内存占用。
           </small>
         )}
         {error && <Feedback error={error} />}
@@ -728,11 +826,11 @@ export function Vocabulary(props: Props) {
   const { library, revision, initial, refresh, notify } = props;
   const root = "/libraries/" + library.id + "/lexicons";
   const { data, error } = useData<Lexicons>(root, revision);
-  const [upload, setUpload] = useState(false);
+  const [upload, setUpload] = useState<ImportTarget>();
   if (!data) return <Feedback error={error} />;
   const active =
     data.items.find((r) => r.id === initial) ||
-    data.items.find((r) => r.id === "pharma") ||
+    data.items.find((r) => r.enabled) ||
     data.items[0];
   const review = initial === "review";
   return (
@@ -759,7 +857,19 @@ export function Vocabulary(props: Props) {
             <FolderOpen />
             标准语料
           </Button>
-          <Button variant="outline" size="sm" onClick={() => setUpload(true)}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setUpload("platform")}
+          >
+            <Upload />
+            新增平台词表
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setUpload("project")}
+          >
             <Upload />
             导入项目词表
           </Button>
@@ -810,17 +920,24 @@ export function Vocabulary(props: Props) {
               <span className="vocab-on">保护并排除</span>
             </button>
           </section>
-          <Dictionary
-            key={active.id + active.revision + active.edition}
-            item={active}
-            {...{ root, library, refresh, notify }}
-          />
+          {active ? (
+            <Dictionary
+              key={active.id + active.revision + active.edition}
+              item={active}
+              version={props.version}
+              upload={() => setUpload(active)}
+              {...{ root, library, refresh, notify }}
+            />
+          ) : (
+            <Feedback text="暂无专业词表。可以新增平台词表，或为当前词库导入项目词表。" />
+          )}
         </div>
       )}
       {upload && (
         <ImportDialog
           {...{ root, refresh, notify }}
-          close={() => setUpload(false)}
+          target={upload}
+          close={() => setUpload(undefined)}
         />
       )}
     </>

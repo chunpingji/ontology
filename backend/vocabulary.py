@@ -1,60 +1,14 @@
 """Immutable dictionary editions underneath project terms and versioned concepts."""
 
 import json
-from functools import lru_cache
 
-from .documents import ROOT, digest
+from .documents import digest
 from .store import now, pack
 
-FILES = {
-    "thu-med": ("THUOCL 医学", "THUOCL_medical.txt", "清华大学开放中文词库 · 医学"),
-    "pharma": ("制药基础词表", "pharma-core.tsv", "平台编制 · 人药和兽药共用"),
-    "human": ("人药专业词表", "pharma-human.tsv", "平台编制 · 人用药品与临床研究"),
-    "veterinary": ("兽药专业词表", "pharma-vet.tsv", "平台编制 · 兽药研发与注册"),
-    "pk": ("项目药学词表", "pk-aliases-zh.txt", "项目维护 · 中文药学术语及词性"),
-    "mesh-pk": ("MeSH 药代写法", "mesh-pk-en.txt", "NLM MeSH 2026 · 药代相关条目"),
-}
 PIPELINE_VERSION = "2"
 
 
-@lru_cache(maxsize=1)
-def packages():
-    # Rows: surface, category, optional POS, standard code, preferred label.
-    result = {}
-    for key, (name, file, description) in FILES.items():
-        rows = []
-        code = preferred = ""
-        for line in (
-            (ROOT / "lexicons" / file).read_text(encoding="utf-8-sig").splitlines()
-        ):
-            if not line or line.startswith("#"):
-                if key == "mesh-pk" and line.startswith("# D"):
-                    code, preferred = line[2:].strip(), ""
-                continue
-            term, _, extra = line.partition("\t")
-            if code and not preferred:
-                preferred = term
-            category = (
-                extra
-                if file.endswith(".tsv")
-                else ("医学" if key == "thu-med" else "药代动力学")
-            )
-            rows.append(
-                [term, category, "NOUN" if extra == "NOUN" else "", code, preferred]
-            )
-        payload = pack(rows)
-        result[key] = (
-            name,
-            description,
-            file,
-            len(rows),
-            payload,
-            digest(payload.encode()),
-        )
-    return result
-
-
-def save_edition(con, key, count, payload, sha, origin):
+def save_edition(con, key, count, payload, sha, origin, *, upload=None, parser=None):
     existing = con.execute(
         "SELECT id FROM lexicon_editions WHERE lexicon=? AND digest=?", (key, sha)
     ).fetchone()
@@ -68,30 +22,19 @@ def save_edition(con, key, count, payload, sha, origin):
         "INSERT INTO lexicon_editions VALUES(?,?,?,?,?,?,?,?)",
         (edition, key, number, sha, now(), count, payload, pack(origin)),
     )
+    if upload is not None:
+        archive_source(
+            con, edition, origin["file"], upload, parser or {"format": "table"}
+        )
     return edition
 
 
-def install(con):
-    for key, (name, description, file, count, payload, sha) in packages().items():
-        layer = "project" if key == "pk" else "platform"
-        con.execute(
-            "INSERT OR IGNORE INTO lexicons VALUES(?,?,?,NULL,NULL,?)",
-            (key, name, layer, description),
-        )
-        save_edition(
-            con, key, count, payload, sha, {"file": file, "source": description}
-        )
-
-
-def defaults(domain, name, key):
-    vet = domain == "vet" or "兽药" in name
-    human = any(t in name for t in ("人药", "人用药", "临床药"))
-    pharma = vet or human or domain == "qc" or "制药" in name or "药学" in name
-    if key == "human":
-        return human
-    if key == "veterinary":
-        return vet
-    return pharma and key in FILES
+def archive_source(con, edition, name, data, parser, asset=None):
+    con.execute(
+        """INSERT INTO lexicon_sources(edition,name,digest,content,parser,asset)
+        VALUES(?,?,?,?,?,?) ON CONFLICT(edition) DO NOTHING""",
+        (edition, name, digest(data), data, pack(parser), asset),
+    )
 
 
 def catalog(con, domain, library=None):
@@ -101,27 +44,28 @@ def catalog(con, domain, library=None):
     result = []
     for r in con.execute(
         """SELECT l.*,e.id AS edition,e.number,e.entry_count,e.digest,e.origin,
-           s.enabled,s.suppress,coalesce(s.revision,0) AS revision
+           s.enabled,s.suppress,coalesce(s.revision,0) AS revision,d.domains,d.keywords,d.parser
         FROM lexicons l LEFT JOIN lexicon_settings s ON s.domain=? AND s.lexicon=l.id
-        JOIN lexicon_editions e ON e.id=coalesce(s.edition,(
+        LEFT JOIN lexicon_defaults d ON d.lexicon=l.id
+        JOIN lexicon_editions e ON e.lexicon=l.id AND e.id=coalesce(s.edition,d.edition,(
             SELECT id FROM lexicon_editions WHERE lexicon=l.id ORDER BY number DESC LIMIT 1))
         WHERE (l.domain IS NULL OR l.domain=?) AND (l.library IS NULL OR l.library=?)
         ORDER BY CASE l.layer WHEN 'platform' THEN 0 WHEN 'standard' THEN 1 ELSE 2 END,l.rowid""",
         (domain, domain, library),
     ):
-        enabled = (
-            defaults(domain, row[0], r["id"])
-            if r["enabled"] is None
-            else bool(r["enabled"])
-        )
-        result.append(
-            dict(
-                dict(r),
-                enabled=enabled,
-                suppress=bool(r["suppress"]),
-                origin=json.loads(r["origin"]),
+        item = dict(r)
+        domains, keywords = item.pop("domains"), item.pop("keywords")
+        if item["enabled"] is None and domains is not None:
+            item["enabled"] = domain in json.loads(domains) or any(
+                word in row["name"] for word in json.loads(keywords)
             )
+        item.update(
+            parser=json.loads(item["parser"]) if item["parser"] else None,
+            enabled=bool(item["enabled"]),
+            suppress=bool(item["suppress"]),
+            origin=json.loads(item["origin"]),
         )
+        result.append(item)
     return result
 
 

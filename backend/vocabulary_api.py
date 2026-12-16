@@ -3,8 +3,10 @@
 import json
 from collections import Counter
 from typing import Literal
+from urllib.parse import quote
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 from term_pipeline import normalized
@@ -37,7 +39,10 @@ def versions(con, key):
     return [
         dict(r, origin=json.loads(r["origin"]))
         for r in con.execute(
-            "SELECT id,number,created,entry_count,digest,origin FROM lexicon_editions WHERE lexicon=? ORDER BY number DESC",
+            """SELECT e.id,e.number,e.created,e.entry_count,e.digest,e.origin,
+                s.digest AS source_digest,s.name AS source_name
+            FROM lexicon_editions e LEFT JOIN lexicon_sources s ON s.edition=e.id
+            WHERE e.lexicon=? ORDER BY e.number DESC""",
             (key,),
         )
     ]
@@ -87,6 +92,27 @@ def entries(
         )
 
 
+@router.get("/{key}/editions/{edition}/source")
+def download_source(lib: str, key: str, edition: str):
+    with database() as con:
+        find(con, scope(con, lib), key)
+        source = con.execute(
+            """SELECT s.name,s.content FROM lexicon_sources s
+            JOIN lexicon_editions e ON e.id=s.edition WHERE e.lexicon=? AND e.id=?""",
+            (key, edition),
+        ).fetchone()
+        if not source:
+            raise KeyError("该版本没有已归档的词表原件")
+        return Response(
+            source["content"],
+            media_type="application/octet-stream",
+            headers={
+                "Content-Disposition": "attachment; filename*=UTF-8''"
+                + quote(source["name"], safe="")
+            },
+        )
+
+
 class Setting(BaseModel):
     edition: str
     enabled: bool
@@ -132,7 +158,7 @@ def project(con, library):
     return key, item, {normalized(r[0]): r for r in rows}
 
 
-def write_project(con, library, rows, origin):
+def write_project(con, library, rows, origin, upload=None):
     key, item, _ = project(con, library)
     con.execute(
         "INSERT OR IGNORE INTO lexicons VALUES(?,?,'project',?,?,?)",
@@ -146,7 +172,7 @@ def write_project(con, library, rows, origin):
     )
     payload = pack(list(rows.values()))
     edition = vocab.save_edition(
-        con, key, len(rows), payload, digest(payload.encode()), origin
+        con, key, len(rows), payload, digest(payload.encode()), origin, upload=upload
     )
     configure(
         con,
@@ -159,6 +185,98 @@ def write_project(con, library, rows, origin):
     return edition
 
 
+def read_upload(file, key=""):
+    name, data = standards.upload_bytes(file)
+    require(
+        name.lower().endswith((".txt", ".csv", ".tsv")), "请使用 TXT、CSV 或 TSV 词表"
+    )
+    parser = {"format": "table"}
+    if key and name.lower().endswith(".txt"):
+        with database() as con:
+            # Keep the source format stable across renames and intervening CSV uploads.
+            defaults = con.execute(
+                "SELECT parser FROM lexicon_defaults WHERE lexicon=?",
+                (key,),
+            ).fetchone()
+            if defaults:
+                parser = json.loads(defaults["parser"])
+    rows = list(standards.lexicon_rows(name, data, parser))
+    require(rows and len(rows) <= 100000, "请选择 1 至 100000 条写法")
+    return name, data, rows, parser
+
+
+@router.post("/platform")
+def platform_import(
+    lib: str,
+    file: UploadFile = File(...),
+    key: str = Form(""),
+    title: str = Form("", max_length=160),
+    source: str = Form("", max_length=400),
+    token: str = Form(""),
+):
+    """Register a shared dictionary or add a complete edition without activating it."""
+    name, data, rows, parser = read_upload(file, key)
+    title, source = title.strip(), source.strip()
+    require(source, "请填写原件来源")
+    payload = pack(rows)
+    sha, raw_sha = digest(payload.encode()), digest(data)
+    with database(bool(token)) as con:
+        library = scope(con, lib)
+        history = []
+        if key:
+            item = find(con, library, key)
+            require(
+                item["domain"] is None
+                and item["library"] is None
+                and item["layer"] in {"platform", "project"},
+                "请通过对应的项目词表或标准语料入口更新",
+            )
+            title = item["name"]
+            history = versions(con, key)
+        else:
+            require(title, "请填写词表名称")
+            require(
+                not con.execute(
+                    "SELECT 1 FROM lexicons WHERE name=? AND domain IS NULL AND library IS NULL",
+                    (title,),
+                ).fetchone(),
+                "已有同名共享词表，请选择该词表导入新版",
+                409,
+            )
+        latest = history[0]["id"] if history else None
+        signature = digest(
+            pack([lib, key, title, source, name, raw_sha, sha, latest]).encode()
+        )
+        existing = next((v for v in history if v["digest"] == sha), None)
+        if not token:
+            return dict(
+                token=signature,
+                total=len(rows),
+                sample=rows[:6],
+                existing=existing and existing["number"],
+            )
+        require(token == signature, "原件或词表版本已变化，请重新预览", 409)
+        if existing:
+            return dict(key=key, edition=existing["id"], unchanged=True)
+        if not key:
+            key = uid("lex")
+            con.execute(
+                "INSERT INTO lexicons VALUES(?,?,'platform',NULL,NULL,?)",
+                (key, title, source),
+            )
+        edition = vocab.save_edition(
+            con,
+            key,
+            len(rows),
+            payload,
+            sha,
+            dict(file=name, source=source, digest=raw_sha),
+            upload=data,
+            parser=parser,
+        )
+        return dict(key=key, edition=edition, unchanged=False)
+
+
 @router.post("/import")
 def import_file(
     lib: str,
@@ -166,12 +284,7 @@ def import_file(
     mode: Literal["append", "replace"] = Form("append"),
     token: str = Form(""),
 ):
-    name, data = standards.upload_bytes(file)
-    require(
-        name.lower().endswith((".txt", ".csv", ".tsv")), "请使用 TXT、CSV 或 TSV 词表"
-    )
-    rows = list(standards.table(name, data))
-    require(rows and len(rows) <= 100000, "请选择 1 至 100000 条项目写法")
+    name, data, rows, _ = read_upload(file)
     with database(bool(token)) as con:
         library = scope(con, lib)
         key, current, old = project(con, library)
@@ -241,6 +354,7 @@ def import_file(
                     mode=mode,
                     base=current and current["edition"],
                 ),
+                upload=data,
             )
             return dict(edition=edition, unchanged=False)
         return dict(

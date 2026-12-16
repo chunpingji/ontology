@@ -125,6 +125,43 @@ def table(name, data):
         raise HTTPException(422, "请使用格式正确的 UTF-8 表格") from exc
 
 
+def lexicon_rows(name, data, parser):
+    """Parse a table or a term list with an optional code heading per group."""
+    if parser["format"] == "table":
+        yield from table(name, data)
+        return
+    require(parser["format"] == "terms", "未知的词表格式")
+    try:
+        lines = data.decode("utf-8-sig").splitlines()
+    except UnicodeError as exc:
+        raise HTTPException(422, "请使用 UTF-8 词表") from exc
+    prefix = parser.get("code_prefix")
+    code = preferred = ""
+    for n, line in enumerate(lines, 1):
+        if not line.strip() or line.startswith("#"):
+            if prefix and line.startswith(prefix):
+                code, preferred = line[1:].strip(), ""
+            continue
+        term, _, extra = line.partition("\t")
+        require(
+            term.strip()
+            and len(term) <= 400
+            and len(code) <= 400
+            and not re.search(r"[\x00-\x1f]", term + code)
+            and (extra in {"", "NOUN"} or extra.isdecimal()),
+            f"第 {n} 行无效，请核对写法、词频或词性。多列表格请使用 CSV 或 TSV",
+        )
+        if code and not preferred:
+            preferred = term
+        yield [
+            term,
+            parser["category"],
+            "NOUN" if extra == "NOUN" else "",
+            code,
+            preferred,
+        ]
+
+
 def xml_records(data, mesh):
     # No external entity resolver. Limit expanded size and reject internal declarations.
     raw = io.BytesIO(data)
@@ -430,15 +467,23 @@ def manifest():
     return []
 
 
-def install_references():
+def install_references(*, once=False):
     """Initialize available, checksum-pinned reference files once. Never fetch from the network."""
-    items = manifest()
     with database() as con:
+        if (
+            once
+            and con.execute(
+                "SELECT 1 FROM migrations WHERE name='standard-references-v1'"
+            ).fetchone()
+        ):
+            return []
         existing = {r[0] for r in con.execute("SELECT digest FROM standard_versions")}
     imported = []
-    for item in items:
+    for item in manifest():
+        if item["digest"] in existing:
+            continue
         path = (ROOT / item["path"]).resolve()
-        if item["digest"] in existing or not path.is_file():
+        if not path.is_file():
             continue
         if not path.is_relative_to(ROOT):
             raise ValueError("标准文件必须在工作区内")
@@ -446,6 +491,8 @@ def install_references():
         if digest(data) != item["digest"]:
             raise ValueError(path.name + " 与标准来源清单的 SHA-256 不一致")
         imported.append(ingest(item["source"], item["release"], path.name, data))
+    with database(True) as con:
+        con.execute("INSERT OR IGNORE INTO migrations VALUES('standard-references-v1')")
     return imported
 
 
